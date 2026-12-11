@@ -3,13 +3,13 @@ import { ContactProfile } from '../models/contact.model';
 export const CONTACT_PROFILE: ContactProfile = {
   name: 'Dilan Calderón',
 
-  email: null,
+  email: 'dilan6517@gmail.com',
 
   githubUrl: 'https://github.com/DilanC02',
 
   githubUsername: 'DilanC02',
 
-  linkedinUrl: null,
+  linkedinUrl: 'https://www.linkedin.com/in/dilan-calder%C3%B3n-432053202/',
 
   cvUrl: null,
 
