@@ -83,7 +83,7 @@ describe('ProjectCard', () => {
     fixture.detectChanges();
 
     expect(element.querySelector('.project-description')?.textContent).toContain(
-      'Personal portfolio built with Angular'
+      'Personal portfolio built with Angular',
     );
   });
 
@@ -142,7 +142,7 @@ describe('ProjectCard', () => {
     expect(element.querySelector('.image-placeholder')).toBeTruthy();
 
     expect(element.querySelector('.image-placeholder')?.textContent).toContain(
-      'Vista previa no disponible'
+      'Vista previa no disponible',
     );
   });
 
@@ -156,7 +156,7 @@ describe('ProjectCard', () => {
     fixture.detectChanges();
 
     expect(element.querySelector('.image-placeholder')?.textContent).toContain(
-      'Preview unavailable'
+      'Preview unavailable',
     );
   });
 
@@ -220,7 +220,7 @@ describe('ProjectCard', () => {
     fixture.detectChanges();
 
     expect(element.querySelector('.project-image')?.getAttribute('alt')).toBe(
-      'Screenshot of the Developer Portfolio homepage'
+      'Screenshot of the Developer Portfolio homepage',
     );
   });
 });

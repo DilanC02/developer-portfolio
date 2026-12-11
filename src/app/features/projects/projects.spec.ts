@@ -111,7 +111,7 @@ describe('Projects', () => {
     fixture.detectChanges();
 
     const labels = Array.from(element.querySelectorAll('.filter-button')).map((button) =>
-      button.textContent?.trim()
+      button.textContent?.trim(),
     );
 
     expect(labels).toContain('All');
@@ -129,7 +129,7 @@ describe('Projects', () => {
     expect(element.querySelector('.filter-button.active')?.textContent?.trim()).toBe('Backend');
 
     expect(element.querySelector('.empty-state h3')?.textContent).toContain(
-      'No projects in this category'
+      'No projects in this category',
     );
   });
 
@@ -173,7 +173,7 @@ describe('Projects', () => {
 
   it('should display the correct project count', () => {
     expect(element.querySelector('.projects-count')?.textContent).toContain(
-      String(PROJECTS.length)
+      String(PROJECTS.length),
     );
   });
 
