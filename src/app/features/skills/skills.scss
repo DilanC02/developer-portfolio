@@ -1,0 +1,118 @@
+:host {
+  display: block;
+  height: 100%;
+}
+
+.skills-card {
+  height: 100%;
+  padding: 30px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  transition:
+    transform var(--transition),
+    border-color var(--transition);
+}
+
+.skills-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--color-primary);
+}
+
+.card-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 22px;
+  background: rgba(59, 130, 246, 0.1);
+  border: 1px solid rgba(96, 165, 250, 0.2);
+  border-radius: var(--radius-md);
+  color: var(--color-primary);
+
+  svg {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+.card-label {
+  margin-bottom: 10px;
+  color: var(--color-primary);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 1.5px;
+}
+
+h3 {
+  font-size: 1.45rem;
+}
+
+.description {
+  margin-top: 8px;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+.technologies-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.technology-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: 16px 8px;
+  gap: 5px;
+  background: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  text-align: center;
+  transition:
+    background var(--transition),
+    border-color var(--transition),
+    transform var(--transition);
+}
+
+.technology-item:hover {
+  transform: translateY(-3px);
+  background: var(--color-surface-hover);
+  border-color: var(--color-primary);
+}
+
+.technology-icon {
+  display: grid;
+  place-items: center;
+  min-width: 42px;
+  height: 42px;
+  margin-bottom: 5px;
+  font-family: var(--font-mono);
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.technology-name {
+  color: var(--color-text);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.technology-category {
+  color: var(--color-text-muted);
+  font-size: 0.7rem;
+}
+
+@media (max-width: 600px) {
+  .skills-card {
+    padding: 24px;
+  }
+
+  .technologies-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
