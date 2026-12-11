@@ -64,7 +64,7 @@ export const CONTACT_ES = {
 
   'meta.title': 'Dilan Calderón | Developer Portfolio',
   'meta.description':
-    'Portafolio personal de Dilan Calderón, estudiante de Computación interesado en el desarrollo de software y soluciones tecnológicas.',
+    'Personal portfolio of Dilan Calderón, a Computer Science student interested in software development and technological solutions.',
 } as const;
 
 export const CONTACT_EN: Record<keyof typeof CONTACT_ES, string> = {

@@ -3,11 +3,12 @@ import { LanguageCode } from './language.model';
 import { PROJECTS_ES, PROJECTS_EN } from './projects.translations';
 
 import { CONTACT_ES, CONTACT_EN } from './contact.translations';
-
+import { SEO_ES, SEO_EN } from './seo.translations';
 const ES = {
   // Common
   ...PROJECTS_ES,
   ...CONTACT_ES,
+  ...SEO_ES,
   'common.github': 'GitHub',
   'common.country': 'Ecuador',
   'common.skipContent': 'Saltar al contenido',
@@ -120,6 +121,7 @@ const EN: Record<TranslationKey, string> = {
   // Common
   ...PROJECTS_EN,
   ...CONTACT_EN,
+  ...SEO_EN,
   'common.github': 'GitHub',
   'common.country': 'Ecuador',
   'common.skipContent': 'Skip to content',

@@ -2,6 +2,8 @@ import { TestBed } from '@angular/core/testing';
 
 import { Language } from './language';
 
+import { SEO_ES, SEO_EN } from '../i18n/seo.translations';
+
 describe('Language', () => {
   let service: Language;
 
@@ -92,6 +94,7 @@ describe('Language', () => {
 
     expect(restoredService.language()).toBe('es');
   });
+
   it('should translate project labels', () => {
     service.setLanguage('en');
 
@@ -113,7 +116,9 @@ describe('Language', () => {
 
     if (!meta) {
       meta = document.createElement('meta');
+
       meta.name = 'description';
+
       document.head.appendChild(meta);
     }
 
@@ -122,9 +127,15 @@ describe('Language', () => {
     try {
       service.setLanguage('en');
 
-      expect(meta.content).toContain('Personal portfolio of Dilan Calderón');
+      expect(meta.content).toBe(SEO_EN['meta.description']);
 
-      expect(document.title).toBe(service.t('meta.title'));
+      expect(document.title).toBe(SEO_EN['meta.title']);
+
+      service.setLanguage('es');
+
+      expect(meta.content).toBe(SEO_ES['meta.description']);
+
+      expect(document.title).toBe(SEO_ES['meta.title']);
     } finally {
       document.title = originalTitle;
 
@@ -134,5 +145,47 @@ describe('Language', () => {
         meta.content = originalContent;
       }
     }
+  });
+
+  it('should provide professional SEO metadata in Spanish', () => {
+    service.setLanguage('es');
+
+    expect(service.t('meta.title')).toBe('Dilan Calderón | Developer Portfolio');
+
+    expect(service.t('meta.description')).toContain('ESPAM MFL');
+
+    expect(service.t('meta.description')).toContain('pruebas automatizadas');
+  });
+
+  it('should provide professional SEO metadata in English', () => {
+    service.setLanguage('en');
+
+    expect(service.t('meta.title')).toBe('Dilan Calderón | Developer Portfolio');
+
+    expect(service.t('meta.description')).toContain('ESPAM MFL');
+
+    expect(service.t('meta.description')).toContain('automated testing');
+  });
+
+  it('should provide non-empty metadata in both languages', () => {
+    for (const language of ['es', 'en'] as const) {
+      service.setLanguage(language);
+
+      expect(service.t('meta.title').trim().length).toBeGreaterThan(0);
+
+      expect(service.t('meta.description').trim().length).toBeGreaterThan(0);
+    }
+  });
+
+  it('should restore Spanish metadata after switching languages', () => {
+    service.setLanguage('en');
+
+    service.setLanguage('es');
+
+    expect(service.t('meta.description')).toBe(SEO_ES['meta.description']);
+
+    expect(document.documentElement.lang).toBe('es');
+
+    expect(document.title).toBe(SEO_ES['meta.title']);
   });
 });
