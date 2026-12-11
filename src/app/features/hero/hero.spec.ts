@@ -55,15 +55,54 @@ describe('Hero', () => {
 
     expect(element.querySelector('.greeting')?.textContent).toContain('Hello, my name is');
 
-    expect(element.querySelector('.role')?.textContent).toContain('Computer Science Student');
+    expect(element.querySelector('.role')?.textContent).toContain('Aspiring Software Developer');
   });
 
   it('should restore Spanish translations', () => {
     language.setLanguage('en');
+
     language.setLanguage('es');
 
     fixture.detectChanges();
 
-    expect(element.querySelector('.role')?.textContent).toContain('Estudiante de Computación');
+    expect(element.querySelector('.role')?.textContent).toContain(
+      'Desarrollador de software en formación',
+    );
+  });
+
+  it('should display professional availability', () => {
+    expect(element.querySelector('.status')?.textContent).toContain(
+      'Abierto a oportunidades profesionales',
+    );
+  });
+
+  it('should describe the academic background and development practices', () => {
+    const description = element.querySelector('.description')?.textContent;
+
+    expect(description).toContain('ESPAM MFL');
+
+    expect(description).toContain('pruebas automatizadas');
+
+    expect(description).toContain('control de versiones');
+  });
+
+  it('should translate the professional availability', () => {
+    language.setLanguage('en');
+
+    fixture.detectChanges();
+
+    expect(element.querySelector('.status')?.textContent).toContain(
+      'Open to professional opportunities',
+    );
+  });
+
+  it('should preserve the official GitHub link', () => {
+    const link = element.querySelector('a[href="https://github.com/DilanC02"]');
+
+    expect(link).toBeTruthy();
+
+    expect(link?.getAttribute('target')).toBe('_blank');
+
+    expect(link?.getAttribute('rel')).toContain('noopener');
   });
 });

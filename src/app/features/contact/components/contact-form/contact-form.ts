@@ -9,11 +9,14 @@ import {
 } from '@angular/forms';
 
 import { CONTACT_PROFILE } from '../../data/contact.data';
+
 import { ContactMessage } from '../../models/contact.model';
 
 import { Language } from '../../../../core/services/language';
 
 import { TranslationKey } from '../../../../core/i18n/translations';
+
+import { MAILTO_NAVIGATOR } from '../../../../core/services/mailto-navigator';
 
 function trimmedMinLength(minimum: number) {
   return (control: AbstractControl): ValidationErrors | null => {
@@ -32,6 +35,8 @@ function trimmedMinLength(minimum: number) {
 })
 export class ContactForm {
   private readonly fb = inject(NonNullableFormBuilder);
+
+  private readonly navigateToMailto = inject(MAILTO_NAVIGATOR);
 
   protected readonly i18n = inject(Language);
 
@@ -96,6 +101,7 @@ export class ContactForm {
 
     if (this.contactForm.invalid) {
       this.contactForm.markAllAsTouched();
+
       this.feedbackKey.set('form.invalid');
 
       return;
@@ -126,7 +132,7 @@ export class ContactForm {
 
     this.feedbackKey.set('form.completeSending');
 
-    window.location.href = mailto;
+    this.navigateToMailto(mailto);
   }
 
   protected async copyMessage(): Promise<void> {
@@ -149,6 +155,7 @@ export class ContactForm {
     this.contactForm.reset();
 
     this.feedbackKey.set(null);
+
     this.submittedData.set(null);
   }
 }

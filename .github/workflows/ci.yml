@@ -76,3 +76,9 @@ jobs:
           test -f dist/developer-portfolio/browser/favicon.svg
           test -f dist/developer-portfolio/browser/images/avatar.webp
           test -f dist/developer-portfolio/browser/images/projects/developer-portfolio.webp
+          test -s dist/developer-portfolio/browser/images/social-preview.png
+          test -s dist/developer-portfolio/browser/sitemap.xml
+          grep -F 'rel="canonical"' dist/developer-portfolio/browser/index.html
+          grep -F 'property="og:image"' dist/developer-portfolio/browser/index.html
+          grep -F 'name="twitter:card"' dist/developer-portfolio/browser/index.html
+          grep -F 'application/ld+json' dist/developer-portfolio/browser/index.html

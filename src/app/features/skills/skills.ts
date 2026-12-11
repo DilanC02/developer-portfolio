@@ -35,10 +35,28 @@ export class Skills {
       color: 'var(--color-primary)',
     },
     {
+      name: 'JavaScript',
+      abbreviation: 'JS',
+      category: 'skills.language',
+      color: '#ca8a04',
+    },
+    {
+      name: 'Python',
+      abbreviation: 'Py',
+      category: 'skills.language',
+      color: '#3776ab',
+    },
+    {
       name: 'HTML5',
       abbreviation: '5',
       category: 'skills.frontend',
       color: '#ea580c',
+    },
+    {
+      name: 'CSS3',
+      abbreviation: 'CSS',
+      category: 'skills.styles',
+      color: 'var(--color-primary)',
     },
     {
       name: 'SCSS',
@@ -57,6 +75,24 @@ export class Skills {
       abbreviation: 'GH',
       category: 'skills.platform',
       color: 'var(--color-text)',
+    },
+    {
+      name: 'Vitest',
+      abbreviation: 'VT',
+      category: 'skills.testing',
+      color: '#65a30d',
+    },
+    {
+      name: 'GitHub Actions',
+      abbreviation: 'GA',
+      category: 'skills.automation',
+      color: 'var(--color-primary)',
+    },
+    {
+      name: 'GitHub Pages',
+      abbreviation: 'GP',
+      category: 'skills.deployment',
+      color: 'var(--color-text-muted)',
     },
   ];
 }

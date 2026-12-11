@@ -262,4 +262,55 @@ describe('Contact', () => {
       'Learning and professional growth',
     );
   });
+  it('should render the official professional email link', () => {
+    recreateWithProfile({
+      email: originalProfile.email,
+    });
+
+    const email = 'dilan6517@gmail.com';
+
+    const link = element.querySelector(`a[href="mailto:${email}"]`);
+
+    expect(originalProfile.email).toBe(email);
+
+    expect(link).toBeTruthy();
+
+    expect(link?.textContent).toContain('Enviar correo');
+  });
+
+  it('should render the official LinkedIn profile link', () => {
+    recreateWithProfile({
+      linkedinUrl: originalProfile.linkedinUrl,
+    });
+
+    const linkedinUrl = 'https://www.linkedin.com/in/dilan-calder%C3%B3n-432053202/';
+
+    const link = element.querySelector(`a[href="${linkedinUrl}"]`);
+
+    expect(originalProfile.linkedinUrl).toBe(linkedinUrl);
+
+    expect(link).toBeTruthy();
+
+    expect(link?.getAttribute('target')).toBe('_blank');
+
+    expect(link?.getAttribute('rel')).toContain('noopener');
+
+    expect(link?.getAttribute('rel')).toContain('noreferrer');
+  });
+
+  it('should render the configured professional contact profile', () => {
+    recreateWithProfile({
+      email: originalProfile.email,
+      linkedinUrl: originalProfile.linkedinUrl,
+      cvUrl: originalProfile.cvUrl,
+    });
+
+    expect(element.querySelector('a[href="mailto:dilan6517@gmail.com"]')).toBeTruthy();
+
+    expect(
+      element.querySelector('a[href="https://www.linkedin.com/in/dilan-calder%C3%B3n-432053202/"]'),
+    ).toBeTruthy();
+
+    expect(element.querySelector('a[href="https://github.com/DilanC02"]')).toBeTruthy();
+  });
 });
