@@ -4,13 +4,22 @@ import {
 } from '@angular/core/testing';
 
 import { Projects } from './projects';
-import { PROJECTS } from './data/projects.data';
-import { Language } from '../../core/services/language';
+
+import {
+  PROJECTS
+} from './data/projects.data';
+
+import {
+  Language
+} from '../../core/services/language';
 
 describe('Projects', () => {
   let component: Projects;
+
   let fixture: ComponentFixture<Projects>;
+
   let element: HTMLElement;
+
   let language: Language;
 
   beforeEach(async () => {
@@ -23,6 +32,7 @@ describe('Projects', () => {
     language = TestBed.inject(Language);
 
     fixture = TestBed.createComponent(Projects);
+
     component = fixture.componentInstance;
 
     fixture.detectChanges();
@@ -54,8 +64,13 @@ describe('Projects', () => {
     }
 
     button.click();
+
     fixture.detectChanges();
   }
+
+  // ========================================
+  // EXISTING TESTS
+  // ========================================
 
   it('should create the component', () => {
     expect(component).toBeTruthy();
@@ -63,7 +78,9 @@ describe('Projects', () => {
 
   it('should render all available projects', () => {
     expect(
-      element.querySelectorAll('app-project-card').length
+      element.querySelectorAll(
+        'app-project-card'
+      ).length
     ).toBe(PROJECTS.length);
   });
 
@@ -75,7 +92,9 @@ describe('Projects', () => {
     );
 
     expect(
-      element.querySelectorAll('app-project-card').length
+      element.querySelectorAll(
+        'app-project-card'
+      ).length
     ).toBe(frontendProjects.length);
   });
 
@@ -83,7 +102,9 @@ describe('Projects', () => {
     selectFilter('Backend');
 
     expect(
-      element.querySelectorAll('app-project-card').length
+      element.querySelectorAll(
+        'app-project-card'
+      ).length
     ).toBe(0);
 
     expect(
@@ -99,10 +120,13 @@ describe('Projects', () => {
     ) as HTMLButtonElement;
 
     resetButton.click();
+
     fixture.detectChanges();
 
     expect(
-      element.querySelectorAll('app-project-card').length
+      element.querySelectorAll(
+        'app-project-card'
+      ).length
     ).toBe(PROJECTS.length);
 
     expect(
@@ -112,6 +136,7 @@ describe('Projects', () => {
 
   it('should translate the section heading', () => {
     language.setLanguage('en');
+
     fixture.detectChanges();
 
     expect(
@@ -121,13 +146,17 @@ describe('Projects', () => {
 
   it('should translate filter labels', () => {
     language.setLanguage('en');
+
     fixture.detectChanges();
 
     const labels = Array.from(
       element.querySelectorAll('.filter-button')
-    ).map(button => button.textContent?.trim());
+    ).map(
+      button => button.textContent?.trim()
+    );
 
     expect(labels).toContain('All');
+
     expect(labels).not.toContain('Todos');
   });
 
@@ -135,6 +164,7 @@ describe('Projects', () => {
     selectFilter('Backend');
 
     language.setLanguage('en');
+
     fixture.detectChanges();
 
     expect(
@@ -150,6 +180,7 @@ describe('Projects', () => {
 
   it('should reset filters in English', () => {
     language.setLanguage('en');
+
     fixture.detectChanges();
 
     selectFilter('Backend');
@@ -158,14 +189,81 @@ describe('Projects', () => {
       '.empty-state button'
     ) as HTMLButtonElement;
 
-    expect(button.textContent)
-      .toContain('View all projects');
+    expect(
+      button.textContent
+    ).toContain('View all projects');
 
     button.click();
+
     fixture.detectChanges();
 
     expect(
-      element.querySelectorAll('app-project-card').length
+      element.querySelectorAll(
+        'app-project-card'
+      ).length
     ).toBe(PROJECTS.length);
+  });
+
+  // ========================================
+  // NEW COVERAGE TESTS - V0.7.0
+  // ========================================
+
+  it('should filter projects by Python technology', () => {
+    selectFilter('Python');
+
+    const pythonProjects = PROJECTS.filter(
+      project =>
+        project.technologies.includes('Python')
+    );
+
+    expect(
+      element.querySelectorAll(
+        'app-project-card'
+      ).length
+    ).toBe(pythonProjects.length);
+  });
+
+  it('should filter full stack projects', () => {
+    selectFilter('Full Stack');
+
+    const fullStackProjects = PROJECTS.filter(
+      project =>
+        project.category === 'Full Stack'
+    );
+
+    expect(
+      element.querySelectorAll(
+        'app-project-card'
+      ).length
+    ).toBe(fullStackProjects.length);
+  });
+
+  it('should display the correct project count', () => {
+    expect(
+      element.querySelector('.projects-count')
+        ?.textContent
+    ).toContain(String(PROJECTS.length));
+  });
+
+  it('should display zero projects for an empty category', () => {
+    selectFilter('Backend');
+
+    expect(
+      element.querySelector('.projects-count')
+        ?.textContent
+    ).toContain('0');
+  });
+
+  it('should preserve the Python filter in English', () => {
+    selectFilter('Python');
+
+    language.setLanguage('en');
+
+    fixture.detectChanges();
+
+    expect(
+      element.querySelector('.filter-button.active')
+        ?.textContent?.trim()
+    ).toBe('Python');
   });
 });

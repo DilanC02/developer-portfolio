@@ -12,7 +12,7 @@ export const PROJECTS: readonly Project[] = [
     category: 'Frontend',
     status: 'En desarrollo',
 
-    image: 'images/projects/developer-portfolio.png',
+    image: 'images/projects/developer-portfolio.webp',
     imageAlt: 'portfolio.imageAlt',
 
     technologies: [

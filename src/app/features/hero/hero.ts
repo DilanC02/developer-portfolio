@@ -23,7 +23,7 @@ export class Hero {
 
   protected readonly profile = {
     name: 'Dilan Calderón',
-    avatar: 'images/avatar.png',
+    avatar: 'images/avatar.webp',
     github: 'https://github.com/DilanC02'
   };
 }

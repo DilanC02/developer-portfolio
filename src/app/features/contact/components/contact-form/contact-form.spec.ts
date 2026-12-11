@@ -3,6 +3,8 @@ import {
   TestBed
 } from '@angular/core/testing';
 
+import { vi } from 'vitest';
+
 import { ContactForm } from './contact-form';
 
 import {
@@ -15,8 +17,34 @@ describe('ContactForm', () => {
   let element: HTMLElement;
   let language: Language;
 
+  const writeText = vi.fn();
+
+  let clipboardDescriptor:
+    PropertyDescriptor | undefined;
+
   beforeEach(async () => {
     localStorage.removeItem('portfolio-language');
+
+    writeText.mockReset();
+
+    writeText.mockResolvedValue(undefined);
+
+    clipboardDescriptor =
+      Object.getOwnPropertyDescriptor(
+        navigator,
+        'clipboard'
+      );
+
+    Object.defineProperty(
+      navigator,
+      'clipboard',
+      {
+        configurable: true,
+        value: {
+          writeText
+        }
+      }
+    );
 
     await TestBed.configureTestingModule({
       imports: [ContactForm]
@@ -25,6 +53,7 @@ describe('ContactForm', () => {
     language = TestBed.inject(Language);
 
     fixture = TestBed.createComponent(ContactForm);
+
     component = fixture.componentInstance;
 
     fixture.detectChanges();
@@ -35,12 +64,30 @@ describe('ContactForm', () => {
   afterEach(() => {
     TestBed.resetTestingModule();
 
+    vi.restoreAllMocks();
+
+    if (clipboardDescriptor) {
+      Object.defineProperty(
+        navigator,
+        'clipboard',
+        clipboardDescriptor
+      );
+    } else {
+      Reflect.deleteProperty(
+        navigator,
+        'clipboard'
+      );
+    }
+
     localStorage.removeItem('portfolio-language');
 
     document.documentElement.lang = 'es';
   });
 
-  function fillField(id: string, value: string): void {
+  function fillField(
+    id: string,
+    value: string
+  ): void {
     const field = element.querySelector(
       `#${id}`
     ) as HTMLInputElement | HTMLTextAreaElement;
@@ -48,18 +95,25 @@ describe('ContactForm', () => {
     field.value = value;
 
     field.dispatchEvent(
-      new Event('input', { bubbles: true })
+      new Event('input', {
+        bubbles: true
+      })
     );
 
     field.dispatchEvent(
-      new Event('blur', { bubbles: true })
+      new Event('blur', {
+        bubbles: true
+      })
     );
 
     fixture.detectChanges();
   }
 
   function fillValidForm(): void {
-    fillField('contact-name', 'Usuario de prueba');
+    fillField(
+      'contact-name',
+      'Usuario de prueba'
+    );
 
     fillField(
       'contact-email',
@@ -92,13 +146,51 @@ describe('ContactForm', () => {
     fixture.detectChanges();
   }
 
+  function getButton(
+    text: string
+  ): HTMLButtonElement {
+    const buttons = Array.from(
+      element.querySelectorAll<HTMLButtonElement>(
+        'button'
+      )
+    );
+
+    const button = buttons.find(
+      item => item.textContent?.includes(text)
+    );
+
+    if (!button) {
+      throw new Error(
+        `Button not found: ${text}`
+      );
+    }
+
+    return button;
+  }
+
+  async function copyPreparedMessage(
+    label = 'Copiar mensaje'
+  ): Promise<void> {
+    getButton(label).click();
+
+    await fixture.whenStable();
+
+    fixture.detectChanges();
+  }
+
+  // ========================================
+  // EXISTING TESTS
+  // ========================================
+
   it('should create the component', () => {
     expect(component).toBeTruthy();
   });
 
   it('should render four form fields', () => {
     expect(
-      element.querySelectorAll('input, textarea').length
+      element.querySelectorAll(
+        'input, textarea'
+      ).length
     ).toBe(4);
   });
 
@@ -112,7 +204,10 @@ describe('ContactForm', () => {
   });
 
   it('should validate the email field', () => {
-    fillField('contact-email', 'invalid-email');
+    fillField(
+      'contact-email',
+      'invalid-email'
+    );
 
     expect(
       element.querySelector('#email-error')
@@ -121,7 +216,10 @@ describe('ContactForm', () => {
   });
 
   it('should reject a short message', () => {
-    fillField('contact-message', 'Hola');
+    fillField(
+      'contact-message',
+      'Hola'
+    );
 
     expect(
       element.querySelector('#message-error')
@@ -131,22 +229,21 @@ describe('ContactForm', () => {
 
   it('should prepare a valid message', () => {
     fillValidForm();
+
     submitForm();
 
     expect(
-      element.querySelector('.message-preview pre')
-        ?.textContent
+      element.querySelector(
+        '.message-preview pre'
+      )?.textContent
     ).toContain('Propuesta profesional');
   });
 
   it('should clear the form', () => {
     fillValidForm();
 
-    const resetButton = element.querySelector(
-      'button[type="button"]'
-    ) as HTMLButtonElement;
+    getButton('Limpiar').click();
 
-    resetButton.click();
     fixture.detectChanges();
 
     const nameInput = element.querySelector(
@@ -157,7 +254,10 @@ describe('ContactForm', () => {
   });
 
   it('should update the character counter', () => {
-    fillField('contact-message', 'Hola mundo');
+    fillField(
+      'contact-message',
+      'Hola mundo'
+    );
 
     expect(
       element.querySelector('.character-count')
@@ -167,41 +267,52 @@ describe('ContactForm', () => {
 
   it('should translate form labels', () => {
     language.setLanguage('en');
+
     fixture.detectChanges();
 
     expect(
-      element.querySelector('label[for="contact-name"]')
-        ?.textContent
+      element.querySelector(
+        'label[for="contact-name"]'
+      )?.textContent
     ).toContain('Full name');
   });
 
   it('should translate placeholders', () => {
     language.setLanguage('en');
+
     fixture.detectChanges();
 
     const input = element.querySelector(
       '#contact-name'
     ) as HTMLInputElement;
 
-    expect(input.placeholder).toBe('Your name');
+    expect(input.placeholder)
+      .toBe('Your name');
   });
 
   it('should translate validation messages', () => {
     language.setLanguage('en');
+
     fixture.detectChanges();
 
-    fillField('contact-email', 'invalid-email');
+    fillField(
+      'contact-email',
+      'invalid-email'
+    );
 
     expect(
       element.querySelector('#email-error')
         ?.textContent
-    ).toContain('Enter a valid email address');
+    ).toContain(
+      'Enter a valid email address'
+    );
   });
 
   it('should translate existing feedback', () => {
     submitForm();
 
     language.setLanguage('en');
+
     fixture.detectChanges();
 
     expect(
@@ -214,20 +325,24 @@ describe('ContactForm', () => {
     fillValidForm();
 
     language.setLanguage('en');
+
     fixture.detectChanges();
 
     const input = element.querySelector(
       '#contact-name'
     ) as HTMLInputElement;
 
-    expect(input.value).toBe('Usuario de prueba');
+    expect(input.value)
+      .toBe('Usuario de prueba');
   });
 
   it('should translate a prepared message', () => {
     fillValidForm();
+
     submitForm();
 
     language.setLanguage('en');
+
     fixture.detectChanges();
 
     const preview = element.querySelector(
@@ -237,15 +352,262 @@ describe('ContactForm', () => {
     expect(preview).toContain('Subject:');
     expect(preview).toContain('Name:');
     expect(preview).toContain('Email:');
-    expect(preview).toContain('Propuesta profesional');
+
+    expect(preview)
+      .toContain('Propuesta profesional');
   });
 
   it('should reject names padded with spaces', () => {
-    fillField('contact-name', 'A     ');
+    fillField(
+      'contact-name',
+      'A     '
+    );
 
     expect(
       element.querySelector('#name-error')
         ?.textContent
     ).toContain('3 caracteres');
+  });
+
+  // ========================================
+  // NEW COVERAGE TESTS - V0.7.0
+  // ========================================
+
+  it('should copy the prepared message', async () => {
+    fillValidForm();
+
+    submitForm();
+
+    const preview = element.querySelector(
+      '.message-preview pre'
+    )?.textContent;
+
+    await copyPreparedMessage();
+
+    expect(writeText)
+      .toHaveBeenCalledTimes(1);
+
+    expect(writeText)
+      .toHaveBeenCalledWith(preview);
+
+    expect(
+      element.querySelector('.form-feedback')
+        ?.textContent
+    ).toContain(
+      'Mensaje copiado correctamente'
+    );
+  });
+
+  it('should handle clipboard errors', async () => {
+    writeText.mockRejectedValueOnce(
+      new Error('Clipboard access denied')
+    );
+
+    fillValidForm();
+
+    submitForm();
+
+    await copyPreparedMessage();
+
+    expect(
+      element.querySelector('.form-feedback')
+        ?.textContent
+    ).toContain(
+      'No fue posible copiar automáticamente'
+    );
+  });
+
+  it('should translate clipboard success feedback', async () => {
+    fillValidForm();
+
+    submitForm();
+
+    await copyPreparedMessage();
+
+    language.setLanguage('en');
+
+    fixture.detectChanges();
+
+    expect(
+      element.querySelector('.form-feedback')
+        ?.textContent
+    ).toContain(
+      'Message copied successfully'
+    );
+  });
+
+  it('should translate clipboard error feedback', async () => {
+    writeText.mockRejectedValueOnce(
+      new Error('Clipboard unavailable')
+    );
+
+    fillValidForm();
+
+    submitForm();
+
+    language.setLanguage('en');
+
+    fixture.detectChanges();
+
+    await copyPreparedMessage('Copy message');
+
+    expect(
+      element.querySelector('.form-feedback')
+        ?.textContent
+    ).toContain(
+      'Automatic copying failed'
+    );
+  });
+
+  it('should not display a copy button before submission', () => {
+    const buttons = Array.from(
+      element.querySelectorAll('button')
+    );
+
+    expect(
+      buttons.some(button =>
+        button.textContent?.includes(
+          'Copiar mensaje'
+        )
+      )
+    ).toBe(false);
+  });
+
+  it('should clear a prepared message when resetting', () => {
+    fillValidForm();
+
+    submitForm();
+
+    expect(
+      element.querySelector('.message-preview')
+    ).toBeTruthy();
+
+    getButton('Limpiar').click();
+
+    fixture.detectChanges();
+
+    expect(
+      element.querySelector('.message-preview')
+    ).toBeNull();
+
+    expect(
+      element.querySelector('.form-feedback')
+    ).toBeNull();
+  });
+
+  it('should reject subjects padded with spaces', () => {
+    fillField(
+      'contact-subject',
+      'Hi        '
+    );
+
+    expect(
+      element.querySelector('#subject-error')
+        ?.textContent
+    ).toContain('5 caracteres');
+  });
+
+  it('should reject messages containing only whitespace', () => {
+    fillField(
+      'contact-message',
+      '                    '
+    );
+
+    expect(
+      element.querySelector('#message-error')
+        ?.textContent
+    ).toContain('15 caracteres');
+  });
+
+  it('should trim the prepared message fields', () => {
+    fillValidForm();
+
+    fillField(
+      'contact-name',
+      '  Usuario de prueba  '
+    );
+
+    fillField(
+      'contact-subject',
+      '  Propuesta profesional  '
+    );
+
+    submitForm();
+
+    const preview = element.querySelector(
+      '.message-preview pre'
+    )?.textContent;
+
+    expect(preview)
+      .toContain('Nombre: Usuario de prueba');
+
+    expect(preview)
+      .toContain('Asunto: Propuesta profesional');
+
+    expect(preview)
+      .not.toContain('Nombre:   Usuario');
+  });
+
+  it('should remove the previous preview after invalid submission', () => {
+    fillValidForm();
+
+    submitForm();
+
+    expect(
+      element.querySelector('.message-preview')
+    ).toBeTruthy();
+
+    fillField(
+      'contact-email',
+      'invalid-email'
+    );
+
+    submitForm();
+
+    expect(
+      element.querySelector('.message-preview')
+    ).toBeNull();
+
+    expect(
+      element.querySelector('.form-feedback')
+        ?.textContent
+    ).toContain('Revisa los campos');
+  });
+
+  it('should copy the message using English labels', async () => {
+    fillValidForm();
+
+    submitForm();
+
+    language.setLanguage('en');
+
+    fixture.detectChanges();
+
+    await copyPreparedMessage('Copy message');
+
+    expect(writeText)
+      .toHaveBeenCalledWith(
+        expect.stringContaining('Subject:')
+      );
+
+    expect(writeText)
+      .toHaveBeenCalledWith(
+        expect.stringContaining(
+          'Name: Usuario de prueba'
+        )
+      );
+  });
+
+  it('should reset the message character counter', () => {
+    fillValidForm();
+
+    getButton('Limpiar').click();
+
+    fixture.detectChanges();
+
+    expect(
+      element.querySelector('.character-count')
+        ?.textContent
+    ).toContain('0/1500');
   });
 });
