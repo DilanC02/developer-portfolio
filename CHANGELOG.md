@@ -9,52 +9,88 @@ El proyecto utiliza versionado semántico (SemVer).
 
 ### Planned
 
+- Sección de contacto.
+- Información profesional de contacto.
+- Descarga del currículum.
+- Enlaces a redes profesionales.
+
+## [0.4.0] - 2026-12-10
+
+### Added
+
 - Módulo independiente de proyectos.
-- Tarjetas de proyectos reutilizables.
-- Filtros por tecnologías.
-- Visualización de detalles de proyectos.
+- Interfaz TypeScript para los proyectos.
+- Catálogo centralizado de proyectos.
+- Componente ProjectCard reutilizable.
+- Filtros reactivos mediante Angular Signals.
+- Filtrado por categoría y tecnología.
+- Contador dinámico de proyectos.
+- Detalles expandibles.
+- Estados vacíos.
+- Manejo de errores de imágenes.
+- Captura real del primer proyecto.
+- Enlaces a repositorios de GitHub.
+- Soporte para enlaces de demostración opcionales.
+- Nuevas pruebas automatizadas.
+
+### Changed
+
+- Reemplazo de la sección provisional de proyectos.
+- Simplificación del componente principal.
+- Separación de responsabilidades.
+- Organización de estilos por componente.
+
+### Tested
+
+- 32 pruebas automatizadas aprobadas.
+- 9 archivos de pruebas aprobados.
+- Compilación de producción exitosa.
+- Bundle inicial de 166.48 kB.
 
 ## [0.3.0] - 2026-12-10
 
 ### Added
 
 - Sección Sobre mí.
-- Diseño Bento Grid mediante CSS Grid.
+- Diseño Bento Grid.
 - Componente About.
 - Componente Skills.
 - Componente Education.
 - Tarjeta de presentación personal.
 - Tarjeta de ubicación.
-- Tarjeta de objetivos profesionales.
+- Objetivos profesionales.
 - Tarjeta de código TypeScript.
 - Visualización de seis tecnologías.
-- Información de formación académica.
-- Nuevas pruebas automatizadas.
+- Información académica.
 
 ### Changed
 
-- Actualización de la navegación principal.
-- Adaptación del menú a nuevos tamaños de pantalla.
-- Integración de componentes del perfil profesional.
+- Actualización de la navegación.
+- Integración del perfil profesional.
 
 ### Fixed
 
 - Separación del código de producción y pruebas
   del componente Education.
+- Corrección del nombre de la captura del perfil.
+
+### Tested
+
+- 23 pruebas correspondientes a esta versión
+  verificadas en la preparación del Sprint 04.
 
 ## [0.2.0] - 2026-12-10
 
 ### Added
 
 - Arquitectura frontend basada en componentes.
-- Sistema de diseño mediante variables CSS.
+- Sistema de diseño personalizado.
 - Barra de navegación responsive.
 - Menú móvil mediante Angular Signals.
-- Sección principal de presentación.
+- Presentación personal.
 - Avatar personalizado.
-- Enlaces al perfil de GitHub.
-- Estado vacío para futuros proyectos.
-- Pie de página personalizado.
+- Enlaces a GitHub.
+- Pie de página.
 - Navegación mediante anclas.
 - Metadatos SEO iniciales.
 - Soporte para movimiento reducido.
@@ -64,7 +100,7 @@ El proyecto utiliza versionado semántico (SemVer).
 
 - Reemplazo de la interfaz predeterminada de Angular.
 - Actualización del título de la aplicación.
-- Actualización de las pruebas iniciales.
+- Actualización de pruebas iniciales.
 
 ### Fixed
 
@@ -73,7 +109,6 @@ El proyecto utiliza versionado semántico (SemVer).
 ### Tested
 
 - 9 pruebas automatizadas aprobadas.
-- 4 archivos de pruebas aprobados.
 - Compilación de producción exitosa.
 
 ## [0.1.0] - 2026-12-10
