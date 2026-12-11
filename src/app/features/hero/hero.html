@@ -1,0 +1,93 @@
+<section
+  id="inicio"
+  class="hero"
+  aria-labelledby="hero-title"
+>
+  <div class="container hero-container">
+
+    <div class="hero-content">
+
+      <div class="status">
+        <span class="status-dot" aria-hidden="true"></span>
+        Aprendiendo y construyendo
+      </div>
+
+      <p class="greeting">Hola, mi nombre es</p>
+
+      <h1 id="hero-title">
+        {{ profile.name }}<span>.</span>
+      </h1>
+
+      <h2 class="role" lang="en">
+        {{ profile.role }}
+      </h2>
+
+      <p class="description">
+        {{ profile.description }}
+      </p>
+
+      <div class="hero-actions">
+
+        <a href="#proyectos" class="btn btn-primary">
+          Explorar proyectos
+          <span aria-hidden="true">↗</span>
+        </a>
+
+        <a
+          [href]="profile.github"
+          class="btn btn-outline"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHub
+          <span aria-hidden="true">↗</span>
+        </a>
+
+      </div>
+
+      <div class="hero-details">
+        <span class="detail-item">
+          <span aria-hidden="true">📍</span>
+          Ecuador
+        </span>
+
+        <span class="detail-divider" aria-hidden="true"></span>
+
+        <span class="detail-item">
+          <span class="code-symbol" aria-hidden="true">&lt;/&gt;</span>
+          Software Development
+        </span>
+      </div>
+
+    </div>
+
+    <div class="hero-visual">
+
+      <div class="avatar-wrapper">
+        <div class="avatar-ring" aria-hidden="true"></div>
+        <div class="avatar-ring outer-ring" aria-hidden="true"></div>
+
+        <img
+          [src]="profile.avatar"
+          alt="Avatar ilustrado de Dilan Calderón"
+          class="avatar"
+          width="360"
+          height="360"
+          fetchpriority="high"
+        >
+
+        <div class="floating-code" aria-hidden="true">
+          &lt;/&gt;
+        </div>
+      </div>
+
+      <div class="visual-caption">
+        <span class="caption-line" aria-hidden="true"></span>
+        Hello, World!
+        <span class="caption-line" aria-hidden="true"></span>
+      </div>
+
+    </div>
+
+  </div>
+</section>

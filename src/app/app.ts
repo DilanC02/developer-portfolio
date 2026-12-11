@@ -1,11 +1,14 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
+
+import { Header } from './layout/header/header';
+import { Hero } from './features/hero/hero';
+import { Footer } from './layout/footer/footer';
 
 @Component({
-  imports: [],
   selector: 'app-root',
-  styleUrl: './app.scss',
+  standalone: true,
+  imports: [Header, Hero, Footer],
   templateUrl: './app.html',
+  styleUrl: './app.scss'
 })
-export class App {
-  protected readonly title = signal('developer-portfolio');
-}
+export class App {}
