@@ -1,36 +1,45 @@
-import { Component } from '@angular/core';
+import {
+  Component,
+  inject
+} from '@angular/core';
 
 import { Skills } from '../skills/skills';
+
 import { Education } from '../education/education';
+
+import {
+  Language
+} from '../../core/services/language';
+
+import {
+  TranslationKey
+} from '../../core/i18n/translations';
+
+import {
+  Reveal
+} from '../../shared/directives/reveal';
 
 @Component({
   selector: 'app-about',
   standalone: true,
-  imports: [Skills, Education],
+  imports: [
+    Skills,
+    Education,
+    Reveal
+  ],
   templateUrl: './about.html',
   styleUrl: './about.scss'
 })
 export class About {
-  protected readonly profile = {
-    name: 'Dilan Calderón',
-    role: 'Computer Science Student',
-    country: 'Ecuador',
-    description:
-      'Soy estudiante de la carrera de Computación, interesado en ' +
-      'el desarrollo de software y la creación de soluciones digitales. ' +
-      'Me motiva aprender nuevas tecnologías, resolver problemas y ' +
-      'mejorar continuamente mis habilidades como desarrollador.',
-    objective:
-      'Convertirme en un profesional capaz de diseñar y desarrollar ' +
-      'soluciones tecnológicas eficientes, seguras y de calidad.'
-  };
+  protected readonly i18n = inject(Language);
 
-  protected readonly values = [
-    'Curiosidad',
-    'Disciplina',
-    'Creatividad',
-    'Aprendizaje continuo'
-  ];
+  protected readonly values:
+    readonly TranslationKey[] = [
+      'about.curiosity',
+      'about.discipline',
+      'about.creativity',
+      'about.learning'
+    ];
 
   protected readonly developerCode = [
     'const developer = {',

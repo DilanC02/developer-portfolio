@@ -5,7 +5,7 @@
     <a
       class="logo"
       href="#inicio"
-      aria-label="Dilan Calderón - Inicio"
+      [attr.aria-label]="i18n.t('nav.homeLabel')"
       (click)="closeMenu()"
     >
       <span class="logo-symbol">&lt;</span>DC<span
@@ -13,51 +13,29 @@
       > /&gt;</span>
     </a>
 
-    <button
-      type="button"
-      class="menu-toggle"
-      aria-controls="main-navigation"
-      [attr.aria-expanded]="menuOpen()"
-      [attr.aria-label]="menuOpen() ? 'Cerrar menú' : 'Abrir menú'"
-      (click)="toggleMenu()"
-    >
-      @if (menuOpen()) {
-        <span aria-hidden="true">✕</span>
-      } @else {
-        <span aria-hidden="true">☰</span>
-      }
-    </button>
-
     <nav
       id="main-navigation"
       class="navigation"
-      aria-label="Navegación principal"
+      [attr.aria-label]="i18n.t('nav.navigation')"
       [class.open]="menuOpen()"
     >
 
-      <a href="#inicio" (click)="closeMenu()">
-        Inicio
-      </a>
+     @for (item of navigation; track item.id) {
 
-      <a href="#sobre-mi" (click)="closeMenu()">
-        Sobre mí
-      </a>
+        <a
+          [href]="item.href"
+          [class.active]="scroll.activeSection() === item.id"
+          [attr.aria-current]="
+            scroll.activeSection() === item.id
+            ? 'location'
+            : null
+            "
+          (click)="closeMenu()"
+        >
+        {{ i18n.t(item.label) }}
+        </a>
 
-      <a href="#habilidades" (click)="closeMenu()">
-        Habilidades
-      </a>
-
-      <a href="#educacion" (click)="closeMenu()">
-        Educación
-      </a>
-
-      <a href="#proyectos" (click)="closeMenu()">
-        Proyectos
-      </a>
-      
-      <a href="#contacto" (click)="closeMenu()">
-        Contacto
-      </a>
+      }
 
       <a
         class="github-link"
@@ -66,6 +44,7 @@
         rel="noopener noreferrer"
         (click)="closeMenu()"
       >
+
         <svg
           width="20"
           height="20"
@@ -85,11 +64,52 @@
           5.29-5.15 5.57.4.35.76 1.03.76 2.08v3.05c0 .3
           .2.65.78.54A11.25 11.25 0 0 0 12 .75Z"/>
         </svg>
-        GitHub
+
+        {{ i18n.t('common.github') }}
+
       </a>
 
     </nav>
 
-  </div>
+    <div class="header-actions">
 
+      <app-language-toggle></app-language-toggle>
+
+      <app-theme-toggle></app-theme-toggle>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        aria-controls="main-navigation"
+        [attr.aria-expanded]="menuOpen()"
+        [attr.aria-label]="i18n.t(
+          menuOpen()
+            ? 'nav.closeMenu'
+            : 'nav.openMenu'
+        )"
+        (click)="toggleMenu()"
+      >
+
+        @if (menuOpen()) {
+          <span aria-hidden="true">✕</span>
+        } @else {
+          <span aria-hidden="true">☰</span>
+        }
+
+      </button>
+
+    </div>
+
+  </div>
+<div
+  class="scroll-progress"
+  aria-hidden="true"
+>
+
+  <div
+    class="scroll-progress-bar"
+    [style.width.%]="scroll.progress()"
+  ></div>
+
+</div>
 </header>

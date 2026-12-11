@@ -5,15 +5,24 @@ import {
 
 import { Contact } from './contact';
 
+import {
+  Language
+} from '../../core/services/language';
+
 describe('Contact', () => {
   let component: Contact;
   let fixture: ComponentFixture<Contact>;
   let element: HTMLElement;
+  let language: Language;
 
   beforeEach(async () => {
+    localStorage.removeItem('portfolio-language');
+
     await TestBed.configureTestingModule({
       imports: [Contact]
     }).compileComponents();
+
+    language = TestBed.inject(Language);
 
     fixture = TestBed.createComponent(Contact);
     component = fixture.componentInstance;
@@ -21,6 +30,14 @@ describe('Contact', () => {
     fixture.detectChanges();
 
     element = fixture.nativeElement;
+  });
+
+  afterEach(() => {
+    TestBed.resetTestingModule();
+
+    localStorage.removeItem('portfolio-language');
+
+    document.documentElement.lang = 'es';
   });
 
   it('should create the component', () => {
@@ -57,5 +74,37 @@ describe('Contact', () => {
     expect(
       element.querySelector('app-contact-form')
     ).toBeTruthy();
+  });
+
+  it('should translate the contact heading', () => {
+    language.setLanguage('en');
+    fixture.detectChanges();
+
+    expect(
+      element.querySelector('h2')?.textContent
+    ).toContain("Let's build something together");
+  });
+
+  it('should translate the contact cards', () => {
+    language.setLanguage('en');
+    fixture.detectChanges();
+
+    const headings = Array.from(
+      element.querySelectorAll('.contact-card h3')
+    ).map(item => item.textContent?.trim());
+
+    expect(headings).toContain('Email address');
+    expect(headings).toContain('Resume');
+    expect(headings).toContain('GitHub');
+  });
+
+  it('should translate the nested contact form', () => {
+    language.setLanguage('en');
+    fixture.detectChanges();
+
+    expect(
+      element.querySelector('app-contact-form h3')
+        ?.textContent
+    ).toContain('Send me a message');
   });
 });

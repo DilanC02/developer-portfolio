@@ -5,52 +5,74 @@
 >
   <div class="container">
 
-    <div class="section-heading">
-      <p class="section-label">01 / SOBRE MÍ</p>
+    <div class="section-heading" appReveal="up">
+
+      <p class="section-label">
+        {{ i18n.t('about.label') }}
+      </p>
 
       <h2 id="about-title">
-        Más allá del código<span>.</span>
+        {{ i18n.t('about.title') }}<span>.</span>
       </h2>
 
       <p class="section-description">
-        Conoce mi perfil, formación y camino en el desarrollo
-        de software.
+        {{ i18n.t('about.subtitle') }}
       </p>
+
     </div>
 
     <div class="bento-grid">
 
       <!-- Presentación personal -->
-      <article class="bento-card biography-card">
+      <article
+  class="bento-card biography-card"
+  appReveal="up"
+  [revealDelay]="50"
+>
 
         <div class="card-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="1.7">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+          >
             <circle cx="12" cy="8" r="4"/>
             <path d="M4 21v-2a8 8 0 0 1 16 0v2"/>
           </svg>
         </div>
 
-        <p class="card-label">MI PERFIL</p>
+        <p class="card-label">
+          {{ i18n.t('about.profileLabel') }}
+        </p>
 
-        <h3>¿Quién soy?</h3>
+        <h3>{{ i18n.t('about.whoAmI') }}</h3>
 
         <p class="card-description">
-          {{ profile.description }}
+          {{ i18n.t('about.description') }}
         </p>
 
         <div class="values-list">
+
           @for (value of values; track value) {
-            <span class="value-tag">{{ value }}</span>
+            <span class="value-tag">
+              {{ i18n.t(value) }}
+            </span>
           }
+
         </div>
 
       </article>
 
       <!-- Ubicación -->
-      <article class="bento-card location-card">
+      <article
+  class="bento-card location-card"
+  appReveal="scale"
+  [revealDelay]="100"
+>
 
         <div class="globe" aria-hidden="true">
+
           <svg viewBox="0 0 200 200" fill="none">
 
             <circle
@@ -92,30 +114,47 @@
               fill-opacity=".2"
             />
 
-            <circle cx="63" cy="105" r="5"
-              fill="currentColor"/>
+            <circle
+              cx="63" cy="105" r="5"
+              fill="currentColor"
+            />
 
           </svg>
+
         </div>
 
-        <p class="card-label">MI UBICACIÓN</p>
+        <p class="card-label">
+          {{ i18n.t('about.locationLabel') }}
+        </p>
 
-        <h3>{{ profile.country }} 🇪🇨</h3>
+        <h3>
+          {{ i18n.t('common.country') }} 🇪🇨
+        </h3>
 
         <p class="location-caption">
-          Aprendiendo desde Ecuador
+          {{ i18n.t('about.locationCaption') }}
         </p>
 
       </article>
 
       <!-- Formación -->
-      <app-education></app-education>
+      <app-education
+  appReveal="up"
+  [revealDelay]="50"
+></app-education>
 
       <!-- Tecnologías -->
-      <app-skills></app-skills>
+      <app-skills
+  appReveal="up"
+  [revealDelay]="100"
+></app-skills>
 
-      <!-- Tarjeta de código -->
-      <article class="bento-card code-card">
+      <!-- Editor de código -->
+      <article
+  class="bento-card code-card"
+  appReveal="up"
+  [revealDelay]="50"
+>
 
         <div class="editor-header">
 
@@ -134,7 +173,7 @@
         </div>
 
         <div class="editor-content">
-          <pre><code>{{ developerCode }}</code></pre>
+          <pre lang="en"><code>{{ developerCode }}</code></pre>
         </div>
 
         <div class="editor-footer">
@@ -145,23 +184,37 @@
       </article>
 
       <!-- Objetivo profesional -->
-      <article class="bento-card objective-card">
+      <article
+  class="bento-card objective-card"
+  appReveal="up"
+  [revealDelay]="100"
+>
 
         <div class="card-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="1.7">
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+          >
             <circle cx="12" cy="12" r="9"/>
             <circle cx="12" cy="12" r="5"/>
             <circle cx="12" cy="12" r="1.5"/>
           </svg>
+
         </div>
 
-        <p class="card-label">MI PROPÓSITO</p>
+        <p class="card-label">
+          {{ i18n.t('about.purposeLabel') }}
+        </p>
 
-        <h3>Mi objetivo</h3>
+        <h3>
+          {{ i18n.t('about.goalTitle') }}
+        </h3>
 
         <p class="card-description">
-          {{ profile.objective }}
+          {{ i18n.t('about.objective') }}
         </p>
 
       </article>

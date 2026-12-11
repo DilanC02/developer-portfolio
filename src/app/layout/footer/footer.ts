@@ -1,4 +1,11 @@
-import { Component } from '@angular/core';
+import {
+  Component,
+  inject
+} from '@angular/core';
+
+import {
+  Language
+} from '../../core/services/language';
 
 @Component({
   selector: 'app-footer',
@@ -8,5 +15,8 @@ import { Component } from '@angular/core';
   styleUrl: './footer.scss'
 })
 export class Footer {
-  protected readonly currentYear = new Date().getFullYear();
+  protected readonly i18n = inject(Language);
+
+  protected readonly currentYear =
+    new Date().getFullYear();
 }

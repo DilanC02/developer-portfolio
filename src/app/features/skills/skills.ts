@@ -1,10 +1,21 @@
-import { Component } from '@angular/core';
+import {
+  Component,
+  inject
+} from '@angular/core';
+
+import {
+  Language
+} from '../../core/services/language';
+
+import {
+  TranslationKey
+} from '../../core/i18n/translations';
 
 interface Technology {
-  name: string;
-  abbreviation: string;
-  category: string;
-  color: string;
+  readonly name: string;
+  readonly abbreviation: string;
+  readonly category: TranslationKey;
+  readonly color: string;
 }
 
 @Component({
@@ -15,42 +26,44 @@ interface Technology {
   styleUrl: './skills.scss'
 })
 export class Skills {
-  protected readonly technologies: Technology[] = [
+  protected readonly i18n = inject(Language);
+
+  protected readonly technologies: readonly Technology[] = [
     {
       name: 'Angular',
       abbreviation: 'A',
-      category: 'Framework',
-      color: '#f43f5e'
+      category: 'skills.framework',
+      color: '#e11d48'
     },
     {
       name: 'TypeScript',
       abbreviation: 'TS',
-      category: 'Lenguaje',
-      color: '#60a5fa'
+      category: 'skills.language',
+      color: 'var(--color-primary)'
     },
     {
       name: 'HTML5',
       abbreviation: '5',
-      category: 'Frontend',
-      color: '#fb923c'
+      category: 'skills.frontend',
+      color: '#ea580c'
     },
     {
       name: 'SCSS',
       abbreviation: 'S',
-      category: 'Estilos',
-      color: '#f472b6'
+      category: 'skills.styles',
+      color: '#db2777'
     },
     {
       name: 'Git',
       abbreviation: 'Git',
-      category: 'Versionado',
-      color: '#fb923c'
+      category: 'skills.versionControl',
+      color: '#ea580c'
     },
     {
       name: 'GitHub',
       abbreviation: 'GH',
-      category: 'Plataforma',
-      color: '#f8fafc'
+      category: 'skills.platform',
+      color: 'var(--color-text)'
     }
   ];
 }

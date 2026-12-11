@@ -3,33 +3,43 @@
   class="hero"
   aria-labelledby="hero-title"
 >
+
   <div class="container hero-container">
 
-    <div class="hero-content">
+    <div class="hero-content" appReveal="up">
 
       <div class="status">
-        <span class="status-dot" aria-hidden="true"></span>
-        Aprendiendo y construyendo
+        <span
+          class="status-dot"
+          aria-hidden="true"
+        ></span>
+
+        {{ i18n.t('hero.status') }}
       </div>
 
-      <p class="greeting">Hola, mi nombre es</p>
+      <p class="greeting">
+        {{ i18n.t('hero.greeting') }}
+      </p>
 
       <h1 id="hero-title">
         {{ profile.name }}<span>.</span>
       </h1>
 
-      <h2 class="role" lang="en">
-        {{ profile.role }}
+      <h2 class="role">
+        {{ i18n.t('hero.role') }}
       </h2>
 
       <p class="description">
-        {{ profile.description }}
+        {{ i18n.t('hero.description') }}
       </p>
 
       <div class="hero-actions">
 
-        <a href="#proyectos" class="btn btn-primary">
-          Explorar proyectos
+        <a
+          href="#proyectos"
+          class="btn btn-primary"
+        >
+          {{ i18n.t('hero.projects') }}
           <span aria-hidden="true">↗</span>
         </a>
 
@@ -39,55 +49,91 @@
           target="_blank"
           rel="noopener noreferrer"
         >
-          GitHub
+          {{ i18n.t('common.github') }}
           <span aria-hidden="true">↗</span>
         </a>
 
       </div>
 
       <div class="hero-details">
+
         <span class="detail-item">
           <span aria-hidden="true">📍</span>
-          Ecuador
+          {{ i18n.t('common.country') }}
         </span>
 
-        <span class="detail-divider" aria-hidden="true"></span>
+        <span
+          class="detail-divider"
+          aria-hidden="true"
+        ></span>
 
         <span class="detail-item">
-          <span class="code-symbol" aria-hidden="true">&lt;/&gt;</span>
-          Software Development
+          <span
+            class="code-symbol"
+            aria-hidden="true"
+          >&lt;/&gt;</span>
+
+          {{ i18n.t('hero.specialty') }}
         </span>
+
       </div>
 
     </div>
 
-    <div class="hero-visual">
+    <div
+  class="hero-visual"
+  appReveal="scale"
+  [revealDelay]="120"
+>
 
       <div class="avatar-wrapper">
-        <div class="avatar-ring" aria-hidden="true"></div>
-        <div class="avatar-ring outer-ring" aria-hidden="true"></div>
+
+        <div
+          class="avatar-ring"
+          aria-hidden="true"
+        ></div>
+
+        <div
+          class="avatar-ring outer-ring"
+          aria-hidden="true"
+        ></div>
 
         <img
           [src]="profile.avatar"
-          alt="Avatar ilustrado de Dilan Calderón"
+          [alt]="i18n.t('hero.avatarAlt')"
           class="avatar"
           width="360"
           height="360"
           fetchpriority="high"
         >
 
-        <div class="floating-code" aria-hidden="true">
+        <div
+          class="floating-code"
+          aria-hidden="true"
+        >
           &lt;/&gt;
         </div>
+
       </div>
 
       <div class="visual-caption">
-        <span class="caption-line" aria-hidden="true"></span>
-        Hello, World!
-        <span class="caption-line" aria-hidden="true"></span>
+
+        <span
+          class="caption-line"
+          aria-hidden="true"
+        ></span>
+
+        <span lang="en">Hello, World!</span>
+
+        <span
+          class="caption-line"
+          aria-hidden="true"
+        ></span>
+
       </div>
 
     </div>
 
   </div>
+
 </section>

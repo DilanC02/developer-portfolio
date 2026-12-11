@@ -6,23 +6,14 @@ export const PROJECTS: readonly Project[] = [
     slug: 'developer-portfolio',
     title: 'Developer Portfolio',
 
-    description:
-      'Portafolio personal desarrollado con Angular para presentar ' +
-      'mi perfil profesional, formación académica, habilidades ' +
-      'y proyectos de software.',
-
-    details:
-      'Aplicación web desarrollada desde cero mediante una ' +
-      'arquitectura modular, componentes standalone, TypeScript ' +
-      'y un sistema de diseño personalizado. El proyecto utiliza ' +
-      'control de versiones, pruebas automatizadas y documentación ' +
-      'continua como parte de su proceso de desarrollo.',
+    description: 'portfolio.description',
+    details: 'portfolio.details',
 
     category: 'Frontend',
     status: 'En desarrollo',
 
     image: 'images/projects/developer-portfolio.png',
-    imageAlt: 'Captura de la página principal de Developer Portfolio',
+    imageAlt: 'portfolio.imageAlt',
 
     technologies: [
       'Angular',
@@ -33,12 +24,14 @@ export const PROJECTS: readonly Project[] = [
     ],
 
     features: [
-      'Arquitectura basada en componentes standalone',
-      'Diseño adaptable a dispositivos móviles',
-      'Sistema de diseño personalizado',
-      'Perfil profesional con Bento Grid',
-      'Pruebas automatizadas',
-      'Documentación y control de versiones'
+      'portfolio.feature1',
+      'portfolio.feature2',
+      'portfolio.feature3',
+      'portfolio.feature4',
+      'portfolio.feature5',
+      'portfolio.feature6',
+      'portfolio.feature7',
+      'portfolio.feature8'
     ],
 
     repositoryUrl:

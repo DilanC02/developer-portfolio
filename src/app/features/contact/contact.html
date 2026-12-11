@@ -9,17 +9,15 @@
     <div class="section-heading">
 
       <p class="section-label">
-        03 / CONTACTO
+        {{ i18n.t('contact.label') }}
       </p>
 
       <h2 id="contact-title">
-        Construyamos algo juntos<span>.</span>
+        {{ i18n.t('contact.title') }}<span>.</span>
       </h2>
 
       <p class="section-description">
-        Siempre dispuesto a aprender, compartir
-        conocimientos y enfrentar nuevos desafíos
-        tecnológicos.
+        {{ i18n.t('contact.subtitle') }}
       </p>
 
     </div>
@@ -35,7 +33,7 @@
             aria-hidden="true"
           ></span>
 
-          {{ profile.availability }}
+          {{ i18n.t('contact.availability') }}
 
         </div>
 
@@ -51,20 +49,14 @@
                 stroke="currentColor"
                 stroke-width="1.7"
               >
-                <rect
-                  x="3"
-                  y="5"
-                  width="18"
-                  height="14"
-                  rx="2"
-                />
+                <rect x="3" y="5" width="18" height="14" rx="2"/>
                 <path d="m3 7 9 6 9-6"/>
               </svg>
             </div>
 
-            <h3>Correo electrónico</h3>
+            <h3>{{ i18n.t('contact.email') }}</h3>
 
-            <p>Contacto profesional directo.</p>
+            <p>{{ i18n.t('contact.emailDescription') }}</p>
 
             @if (profile.email; as email) {
 
@@ -72,13 +64,13 @@
                 [href]="'mailto:' + email"
                 class="contact-link"
               >
-                Enviar correo ↗
+                {{ i18n.t('contact.sendEmail') }} ↗
               </a>
 
             } @else {
 
               <span class="pending-text">
-                Pendiente de configurar
+                {{ i18n.t('contact.pending') }}
               </span>
 
             }
@@ -102,7 +94,7 @@
               rel="noopener noreferrer"
               class="contact-link"
             >
-              Ver perfil ↗
+              {{ i18n.t('contact.viewProfile') }} ↗
             </a>
 
           </article>
@@ -116,7 +108,7 @@
 
             <h3>LinkedIn</h3>
 
-            <p>Red profesional.</p>
+            <p>{{ i18n.t('contact.linkedinDescription') }}</p>
 
             @if (profile.linkedinUrl; as linkedin) {
 
@@ -126,13 +118,13 @@
                 rel="noopener noreferrer"
                 class="contact-link"
               >
-                Ver perfil ↗
+                {{ i18n.t('contact.viewProfile') }} ↗
               </a>
 
             } @else {
 
               <span class="pending-text">
-                Próximamente
+                {{ i18n.t('contact.comingSoon') }}
               </span>
 
             }
@@ -161,9 +153,9 @@
 
             </div>
 
-            <h3>Currículum</h3>
+            <h3>{{ i18n.t('contact.cv') }}</h3>
 
-            <p>Perfil académico y profesional.</p>
+            <p>{{ i18n.t('contact.cvDescription') }}</p>
 
             @if (profile.cvUrl; as cvUrl) {
 
@@ -172,13 +164,13 @@
                 download="Dilan-Calderon-CV.pdf"
                 class="contact-link"
               >
-                Descargar CV ↓
+                {{ i18n.t('contact.downloadCv') }} ↓
               </a>
 
             } @else {
 
               <span class="pending-text">
-                En preparación
+                {{ i18n.t('contact.preparing') }}
               </span>
 
             }

@@ -1,3 +1,5 @@
+import { TranslationKey } from '../../../core/i18n/translations';
+
 export type ProjectCategory =
   | 'Frontend'
   | 'Backend'
@@ -17,14 +19,14 @@ export interface Project {
   readonly id: number;
   readonly slug: string;
   readonly title: string;
-  readonly description: string;
-  readonly details: string;
+  readonly description: TranslationKey;
+  readonly details: TranslationKey;
   readonly category: ProjectCategory;
   readonly status: ProjectStatus;
   readonly image: string;
-  readonly imageAlt: string;
+  readonly imageAlt: TranslationKey;
   readonly technologies: readonly string[];
-  readonly features: readonly string[];
+  readonly features: readonly TranslationKey[];
   readonly repositoryUrl: string;
   readonly demoUrl?: string;
   readonly featured: boolean;

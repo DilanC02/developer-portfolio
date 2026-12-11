@@ -1,13 +1,40 @@
-import { Component, inject, signal } from '@angular/core';
+import {
+  Component,
+  computed,
+  inject,
+  signal
+} from '@angular/core';
 
 import {
+  AbstractControl,
   NonNullableFormBuilder,
   ReactiveFormsModule,
+  ValidationErrors,
   Validators
 } from '@angular/forms';
 
 import { CONTACT_PROFILE } from '../../data/contact.data';
 import { ContactMessage } from '../../models/contact.model';
+
+import {
+  Language
+} from '../../../../core/services/language';
+
+import {
+  TranslationKey
+} from '../../../../core/i18n/translations';
+
+function trimmedMinLength(minimum: number) {
+  return (
+    control: AbstractControl
+  ): ValidationErrors | null => {
+    const value = String(control.value ?? '').trim();
+
+    return value.length >= minimum
+      ? null
+      : { trimmedMinLength: true };
+  };
+}
 
 @Component({
   selector: 'app-contact-form',
@@ -19,20 +46,43 @@ import { ContactMessage } from '../../models/contact.model';
 export class ContactForm {
   private readonly fb = inject(NonNullableFormBuilder);
 
+  protected readonly i18n = inject(Language);
+
   protected readonly profile = CONTACT_PROFILE;
 
-  protected readonly feedback = signal('');
+  private readonly feedbackKey =
+    signal<TranslationKey | null>(null);
 
-  protected readonly preparedMessage = signal('');
+  private readonly submittedData =
+    signal<ContactMessage | null>(null);
+
+  protected readonly feedback = computed(() => {
+    const key = this.feedbackKey();
+
+    return key ? this.i18n.t(key) : '';
+  });
+
+  protected readonly preparedMessage = computed(() => {
+    const data = this.submittedData();
+
+    if (!data) {
+      return '';
+    }
+
+    return [
+      `${this.i18n.t('form.subject')}: ${data.subject}`,
+      '',
+      this.createMessageBody(data)
+    ].join('\n');
+  });
 
   protected readonly contactForm = this.fb.group({
     name: [
       '',
       [
         Validators.required,
-        Validators.minLength(3),
-        Validators.maxLength(80),
-        Validators.pattern(/\S/)
+        trimmedMinLength(3),
+        Validators.maxLength(80)
       ]
     ],
 
@@ -49,9 +99,8 @@ export class ContactForm {
       '',
       [
         Validators.required,
-        Validators.minLength(5),
-        Validators.maxLength(100),
-        Validators.pattern(/\S/)
+        trimmedMinLength(5),
+        Validators.maxLength(100)
       ]
     ],
 
@@ -59,9 +108,8 @@ export class ContactForm {
       '',
       [
         Validators.required,
-        Validators.minLength(15),
-        Validators.maxLength(1500),
-        Validators.pattern(/\S/)
+        trimmedMinLength(15),
+        Validators.maxLength(1500)
       ]
     ]
   });
@@ -76,57 +124,56 @@ export class ContactForm {
     return control.invalid && control.touched;
   }
 
+  private createMessageBody(data: ContactMessage): string {
+    return [
+      `${this.i18n.t('form.senderName')}: ${data.name}`,
+      `${this.i18n.t('form.senderEmail')}: ${data.email}`,
+      '',
+      data.message
+    ].join('\n');
+  }
+
   protected submit(): void {
-    this.feedback.set('');
-    this.preparedMessage.set('');
+    this.feedbackKey.set(null);
+    this.submittedData.set(null);
 
     if (this.contactForm.invalid) {
       this.contactForm.markAllAsTouched();
-
-      this.feedback.set(
-        'Revisa los campos antes de continuar.'
-      );
+      this.feedbackKey.set('form.invalid');
 
       return;
     }
 
-    const data = this.contactForm.getRawValue();
+    const raw = this.contactForm.getRawValue();
 
-    const body = [
-      `Nombre: ${data.name.trim()}`,
-      `Correo: ${data.email.trim()}`,
-      '',
-      data.message.trim()
-    ].join('\n');
+    const data: ContactMessage = {
+      name: raw.name.trim(),
+      email: raw.email.trim(),
+      subject: raw.subject.trim(),
+      message: raw.message.trim()
+    };
 
-    this.preparedMessage.set(
-      `Asunto: ${data.subject.trim()}\n\n${body}`
-    );
+    this.submittedData.set(data);
 
     if (!this.profile.email) {
-      this.feedback.set(
-        'Mensaje preparado. El correo profesional todavía ' +
-        'no está configurado. Puedes copiar el contenido.'
-      );
+      this.feedbackKey.set('form.noEmail');
 
       return;
     }
 
-    const subject = encodeURIComponent(
-      data.subject.trim()
-    );
+    const subject = encodeURIComponent(data.subject);
 
-    const encodedBody = encodeURIComponent(body);
+    const body = encodeURIComponent(
+      this.createMessageBody(data)
+    );
 
     const mailto =
       `mailto:${this.profile.email}` +
-      `?subject=${subject}&body=${encodedBody}`;
+      `?subject=${subject}&body=${body}`;
+
+    this.feedbackKey.set('form.completeSending');
 
     window.location.href = mailto;
-
-    this.feedback.set(
-      'Completa el envío desde tu aplicación de correo.'
-    );
   }
 
   protected async copyMessage(): Promise<void> {
@@ -139,20 +186,16 @@ export class ContactForm {
     try {
       await navigator.clipboard.writeText(message);
 
-      this.feedback.set(
-        'Mensaje copiado correctamente.'
-      );
+      this.feedbackKey.set('form.copied');
     } catch {
-      this.feedback.set(
-        'No fue posible copiar automáticamente. ' +
-        'Selecciona y copia el mensaje manualmente.'
-      );
+      this.feedbackKey.set('form.copyError');
     }
   }
 
   protected resetForm(): void {
     this.contactForm.reset();
-    this.feedback.set('');
-    this.preparedMessage.set('');
+
+    this.feedbackKey.set(null);
+    this.submittedData.set(null);
   }
 }
