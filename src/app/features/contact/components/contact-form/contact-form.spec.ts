@@ -5,6 +5,9 @@ import { vi } from 'vitest';
 import { ContactForm } from './contact-form';
 
 import { Language } from '../../../../core/services/language';
+import { MAILTO_NAVIGATOR } from '../../../../core/services/mailto-navigator';
+
+import { CONTACT_PROFILE } from '../../data/contact.data';
 
 describe('ContactForm', () => {
   let component: ContactForm;
@@ -13,15 +16,25 @@ describe('ContactForm', () => {
   let language: Language;
 
   const writeText = vi.fn();
+  const navigateToMailto = vi.fn();
 
+  const originalProfile = {
+    ...CONTACT_PROFILE,
+  };
   let clipboardDescriptor: PropertyDescriptor | undefined;
 
   beforeEach(async () => {
     localStorage.removeItem('portfolio-language');
 
+    Object.assign(CONTACT_PROFILE, originalProfile, {
+      email: null,
+    });
+
     writeText.mockReset();
 
     writeText.mockResolvedValue(undefined);
+
+    navigateToMailto.mockReset();
 
     clipboardDescriptor = Object.getOwnPropertyDescriptor(navigator, 'clipboard');
 
@@ -34,6 +47,12 @@ describe('ContactForm', () => {
 
     await TestBed.configureTestingModule({
       imports: [ContactForm],
+      providers: [
+        {
+          provide: MAILTO_NAVIGATOR,
+          useValue: navigateToMailto,
+        },
+      ],
     }).compileComponents();
 
     language = TestBed.inject(Language);
@@ -49,6 +68,8 @@ describe('ContactForm', () => {
 
   afterEach(() => {
     TestBed.resetTestingModule();
+
+    Object.assign(CONTACT_PROFILE, originalProfile);
 
     vi.restoreAllMocks();
 
@@ -424,5 +445,56 @@ describe('ContactForm', () => {
     fixture.detectChanges();
 
     expect(element.querySelector('.character-count')?.textContent).toContain('0/1500');
+  });
+  it('should not navigate when the contact email is unavailable', () => {
+    fillValidForm();
+
+    submitForm();
+
+    expect(navigateToMailto).not.toHaveBeenCalled();
+
+    expect(element.querySelector('.message-preview')).toBeTruthy();
+  });
+
+  it('should prepare a correctly encoded mailto URL', () => {
+    Object.assign(CONTACT_PROFILE, {
+      email: 'developer@example.com',
+    });
+
+    fillValidForm();
+
+    fillField('contact-subject', 'Consulta & colaboración');
+
+    submitForm();
+
+    expect(navigateToMailto).toHaveBeenCalledTimes(1);
+
+    const url = new URL(navigateToMailto.mock.calls[0][0]);
+
+    expect(url.protocol).toBe('mailto:');
+
+    expect(url.pathname).toBe('developer@example.com');
+
+    expect(url.searchParams.get('subject')).toBe('Consulta & colaboración');
+
+    const body = url.searchParams.get('body');
+
+    expect(body).toContain('Usuario de prueba');
+
+    expect(body).toContain('usuario@example.com');
+
+    expect(body).toContain('Este es un mensaje de prueba para el portafolio.');
+  });
+
+  it('should not navigate when the form is invalid', () => {
+    Object.assign(CONTACT_PROFILE, {
+      email: 'developer@example.com',
+    });
+
+    submitForm();
+
+    expect(navigateToMailto).not.toHaveBeenCalled();
+
+    expect(element.querySelector('.message-preview')).toBeNull();
   });
 });
