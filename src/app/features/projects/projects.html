@@ -1,0 +1,144 @@
+<section
+  id="proyectos"
+  class="projects-section"
+  aria-labelledby="projects-title"
+>
+
+  <div class="container">
+
+    <div class="section-heading">
+
+      <p class="section-label">
+        02 / PORTAFOLIO
+      </p>
+
+      <h2 id="projects-title">
+        Mis proyectos<span>.</span>
+      </h2>
+
+      <p class="section-description">
+        Ideas convertidas en soluciones digitales.
+        Explora los proyectos que estoy construyendo
+        durante mi crecimiento profesional.
+      </p>
+
+    </div>
+
+    <div class="projects-toolbar">
+
+      <div
+        class="filters"
+        role="group"
+        aria-label="Filtrar proyectos"
+      >
+
+        @for (category of categories; track category) {
+
+          <button
+            type="button"
+            class="filter-button"
+            [class.active]="activeFilter() === category"
+            [attr.aria-pressed]="activeFilter() === category"
+            (click)="selectFilter(category)"
+          >
+            {{ category }}
+          </button>
+
+        }
+
+      </div>
+
+      <p
+        class="projects-count"
+        role="status"
+        aria-live="polite"
+      >
+        {{ projectCount() }}
+        {{ projectCount() === 1 ? 'proyecto' : 'proyectos' }}
+      </p>
+
+    </div>
+
+    @if (filteredProjects().length > 0) {
+
+      <div class="projects-grid">
+
+        @for (project of filteredProjects(); track project.id) {
+          <app-project-card
+            [project]="project"
+          ></app-project-card>
+        }
+
+      </div>
+
+      @if (activeFilter() === 'Todos') {
+
+        <div class="coming-soon">
+
+          <div class="coming-soon-icon" aria-hidden="true">
+            +
+          </div>
+
+          <div>
+
+            <h3>Esto apenas comienza</h3>
+
+            <p>
+              Nuevos proyectos se incorporarán al portafolio
+              conforme continúe aprendiendo y desarrollando
+              soluciones de software.
+            </p>
+
+          </div>
+
+        </div>
+
+      }
+
+    } @else {
+
+      <div class="empty-state">
+
+        <div class="empty-icon" aria-hidden="true">
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M3 7a2 2 0 0 1 2-2h4l2 2h8
+                 a2 2 0 0 1 2 2v9a2 2 0 0 1-2
+                 2H5a2 2 0 0 1-2-2Z"
+            />
+            <path d="M9 13h6"/>
+          </svg>
+
+        </div>
+
+        <h3>No hay proyectos en esta categoría</h3>
+
+        <p>
+          Todavía no tengo proyectos publicados para
+          {{ activeFilter() }}. Puedes explorar los
+          demás proyectos disponibles.
+        </p>
+
+        <button
+          type="button"
+          class="btn btn-outline"
+          (click)="resetFilters()"
+        >
+          Ver todos los proyectos
+        </button>
+
+      </div>
+
+    }
+
+  </div>
+
+</section>
