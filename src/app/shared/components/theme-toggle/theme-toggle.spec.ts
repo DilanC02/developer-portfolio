@@ -1,13 +1,8 @@
-import {
-  ComponentFixture,
-  TestBed
-} from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { ThemeToggle } from './theme-toggle';
 
-import {
-  Theme
-} from '../../../core/services/theme';
+import { Theme } from '../../../core/services/theme';
 
 describe('ThemeToggle', () => {
   let component: ThemeToggle;
@@ -22,7 +17,7 @@ describe('ThemeToggle', () => {
     localStorage.removeItem('portfolio-language');
 
     await TestBed.configureTestingModule({
-      imports: [ThemeToggle]
+      imports: [ThemeToggle],
     }).compileComponents();
 
     service = TestBed.inject(Theme);
@@ -42,21 +37,15 @@ describe('ThemeToggle', () => {
     localStorage.removeItem('portfolio-theme');
     localStorage.removeItem('portfolio-language');
 
-    document.documentElement.removeAttribute(
-      'data-theme'
-    );
+    document.documentElement.removeAttribute('data-theme');
 
-    document.documentElement.style.removeProperty(
-      'color-scheme'
-    );
+    document.documentElement.style.removeProperty('color-scheme');
 
     document.documentElement.lang = 'es';
   });
 
   function clickTheme(label: string): void {
-    const button = element.querySelector(
-      `button[aria-label="${label}"]`
-    ) as HTMLButtonElement;
+    const button = element.querySelector(`button[aria-label="${label}"]`) as HTMLButtonElement;
 
     button.click();
 
@@ -68,9 +57,7 @@ describe('ThemeToggle', () => {
   });
 
   it('should render three theme options', () => {
-    expect(
-      element.querySelectorAll('.theme-button').length
-    ).toBe(3);
+    expect(element.querySelectorAll('.theme-button').length).toBe(3);
   });
 
   it('should select light mode', () => {
@@ -94,16 +81,10 @@ describe('ThemeToggle', () => {
   it('should mark the selected option', () => {
     clickTheme('Modo claro');
 
-    const selected = element.querySelector(
-      '.theme-button.active'
-    );
+    const selected = element.querySelector('.theme-button.active');
 
-    expect(
-      selected?.getAttribute('aria-label')
-    ).toBe('Modo claro');
+    expect(selected?.getAttribute('aria-label')).toBe('Modo claro');
 
-    expect(
-      selected?.getAttribute('aria-pressed')
-    ).toBe('true');
+    expect(selected?.getAttribute('aria-pressed')).toBe('true');
   });
 });

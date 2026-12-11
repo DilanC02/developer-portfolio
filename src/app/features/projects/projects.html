@@ -1,36 +1,20 @@
-<section
-  id="proyectos"
-  class="projects-section"
-  aria-labelledby="projects-title"
->
+<section id="proyectos" class="projects-section" aria-labelledby="projects-title">
   <div class="container">
-
     <div class="section-heading" appReveal="up">
-
       <p class="section-label">
         {{ i18n.t('projects.label') }}
       </p>
 
-      <h2 id="projects-title">
-        {{ i18n.t('projects.title') }}<span>.</span>
-      </h2>
+      <h2 id="projects-title">{{ i18n.t('projects.title') }}<span>.</span></h2>
 
       <p class="section-description">
         {{ i18n.t('projects.subtitle') }}
       </p>
-
     </div>
 
     <div class="projects-toolbar" appReveal="up">
-
-      <div
-        class="filters"
-        role="group"
-        [attr.aria-label]="i18n.t('projects.filterLabel')"
-      >
-
+      <div class="filters" role="group" [attr.aria-label]="i18n.t('projects.filterLabel')">
         @for (category of categories; track category) {
-
           <button
             type="button"
             class="filter-button"
@@ -40,49 +24,29 @@
           >
             {{ i18n.t(filterLabels[category]) }}
           </button>
-
         }
-
       </div>
 
       <p class="projects-count" role="status">
         {{ projectCount() }}
-        {{ i18n.t(
-          projectCount() === 1
-            ? 'projects.singular'
-            : 'projects.plural'
-        ) }}
+        {{ i18n.t(projectCount() === 1 ? 'projects.singular' : 'projects.plural') }}
       </p>
-
     </div>
 
     @if (filteredProjects().length > 0) {
-
       <div class="projects-grid">
-
-        @for (
-          project of filteredProjects();
-          track project.id;
-          let index = $index
-        ) {
-
+        @for (project of filteredProjects(); track project.id; let index = $index) {
           <app-project-card
             [project]="project"
             appReveal="up"
             [revealDelay]="index * 80"
           ></app-project-card>
-
         }
-
       </div>
 
       @if (activeFilter() === 'Todos') {
-
         <div class="coming-soon" appReveal="up">
-
-          <div class="coming-soon-icon" aria-hidden="true">
-            +
-          </div>
+          <div class="coming-soon-icon" aria-hidden="true">+</div>
 
           <div>
             <h3>{{ i18n.t('projects.comingSoon') }}</h3>
@@ -91,17 +55,11 @@
               {{ i18n.t('projects.comingSoonDescription') }}
             </p>
           </div>
-
         </div>
-
       }
-
     } @else {
-
       <div class="empty-state">
-
         <div class="empty-icon" aria-hidden="true">
-
           <svg
             viewBox="0 0 24 24"
             fill="none"
@@ -115,9 +73,8 @@
                  a2 2 0 0 1 2 2v9a2 2 0 0 1-2
                  2H5a2 2 0 0 1-2-2Z"
             />
-            <path d="M9 13h6"/>
+            <path d="M9 13h6" />
           </svg>
-
         </div>
 
         <h3>{{ i18n.t('projects.emptyTitle') }}</h3>
@@ -126,17 +83,10 @@
           {{ i18n.t('projects.emptyDescription') }}
         </p>
 
-        <button
-          type="button"
-          class="btn btn-outline"
-          (click)="resetFilters()"
-        >
+        <button type="button" class="btn btn-outline" (click)="resetFilters()">
           {{ i18n.t('projects.reset') }}
         </button>
-
       </div>
-
     }
-
   </div>
 </section>

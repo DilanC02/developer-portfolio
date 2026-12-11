@@ -5,27 +5,19 @@ import {
   OnDestroy,
   PLATFORM_ID,
   inject,
-  input
+  input,
 } from '@angular/core';
 
-import {
-  DOCUMENT,
-  isPlatformBrowser
-} from '@angular/common';
+import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 
-export type RevealAnimation =
-  | 'up'
-  | 'left'
-  | 'right'
-  | 'scale';
+export type RevealAnimation = 'up' | 'left' | 'right' | 'scale';
 
 @Directive({
   selector: '[appReveal]',
-  standalone: true
+  standalone: true,
 })
 export class Reveal implements AfterViewInit, OnDestroy {
-  private readonly element =
-    inject(ElementRef<HTMLElement>);
+  private readonly element = inject(ElementRef<HTMLElement>);
 
   private readonly document = inject(DOCUMENT);
 
@@ -45,21 +37,16 @@ export class Reveal implements AfterViewInit, OnDestroy {
     const browser = this.document.defaultView;
 
     const reducedMotion =
-      browser?.matchMedia?.(
-        '(prefers-reduced-motion: reduce)'
-      )?.matches ?? false;
+      browser?.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ?? false;
 
-    if (
-      reducedMotion ||
-      typeof IntersectionObserver === 'undefined'
-    ) {
+    if (reducedMotion || typeof IntersectionObserver === 'undefined') {
       return;
     }
 
     const target = this.element.nativeElement;
 
     this.observer = new IntersectionObserver(
-      entries => {
+      (entries) => {
         for (const entry of entries) {
           if (!entry.isIntersecting) {
             continue;
@@ -72,7 +59,7 @@ export class Reveal implements AfterViewInit, OnDestroy {
       },
       {
         threshold: 0.1,
-        rootMargin: '0px 0px -20px 0px'
+        rootMargin: '0px 0px -20px 0px',
       }
     );
 
@@ -86,20 +73,11 @@ export class Reveal implements AfterViewInit, OnDestroy {
       return;
     }
 
-    const delay = Math.min(
-      500,
-      Math.max(0, this.revealDelay())
-    );
+    const delay = Math.min(500, Math.max(0, this.revealDelay()));
 
-    target.style.setProperty(
-      '--reveal-delay',
-      `${delay}ms`
-    );
+    target.style.setProperty('--reveal-delay', `${delay}ms`);
 
-    target.classList.add(
-      'reveal-animated',
-      `reveal-${this.appReveal()}`
-    );
+    target.classList.add('reveal-animated', `reveal-${this.appReveal()}`);
   }
 
   ngOnDestroy(): void {

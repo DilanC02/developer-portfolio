@@ -111,8 +111,7 @@
 html {
   scroll-behavior: smooth;
 
-  scroll-padding-top:
-    calc(var(--header-height) + 24px);
+  scroll-padding-top: calc(var(--header-height) + 24px);
 }
 
 body {
@@ -167,10 +166,7 @@ img {
 /* Layout */
 
 .container {
-  width: min(
-    100% - 48px,
-    var(--container-width)
-  );
+  width: min(100% - 48px, var(--container-width));
 
   margin-inline: auto;
 }
@@ -255,8 +251,7 @@ img {
 
   animation-duration: 600ms;
 
-  animation-timing-function:
-    cubic-bezier(0.2, 0.65, 0.3, 1);
+  animation-timing-function: cubic-bezier(0.2, 0.65, 0.3, 1);
 
   animation-delay: var(--reveal-delay);
 

@@ -133,11 +133,7 @@ app-education {
   justify-content: center;
   text-align: center;
   background:
-    radial-gradient(
-      ellipse at 50% 20%,
-      rgba(37, 99, 235, 0.13),
-      transparent 70%
-    ),
+    radial-gradient(ellipse at 50% 20%, rgba(37, 99, 235, 0.13), transparent 70%),
     var(--color-surface);
 }
 
@@ -242,11 +238,7 @@ app-education {
 
 .objective-card {
   background:
-    radial-gradient(
-      ellipse at 100% 0,
-      rgba(37, 99, 235, 0.13),
-      transparent 65%
-    ),
+    radial-gradient(ellipse at 100% 0, rgba(37, 99, 235, 0.13), transparent 65%),
     var(--color-surface);
 }
 

@@ -12,16 +12,10 @@ export const PROJECTS: readonly Project[] = [
     category: 'Frontend',
     status: 'En desarrollo',
 
-    image: 'images/projects/developer-portfolio.png',
+    image: 'images/projects/developer-portfolio.webp',
     imageAlt: 'portfolio.imageAlt',
 
-    technologies: [
-      'Angular',
-      'TypeScript',
-      'HTML5',
-      'SCSS',
-      'Vitest'
-    ],
+    technologies: ['Angular', 'TypeScript', 'HTML5', 'SCSS', 'Vitest'],
 
     features: [
       'portfolio.feature1',
@@ -31,12 +25,11 @@ export const PROJECTS: readonly Project[] = [
       'portfolio.feature5',
       'portfolio.feature6',
       'portfolio.feature7',
-      'portfolio.feature8'
+      'portfolio.feature8',
     ],
 
-    repositoryUrl:
-      'https://github.com/DilanC02/developer-portfolio',
+    repositoryUrl: 'https://github.com/DilanC02/developer-portfolio',
 
-    featured: true
-  }
+    featured: true,
+  },
 ];

@@ -1,11 +1,5 @@
-<article
-  id="habilidades"
-  class="skills-card"
-  aria-labelledby="skills-title"
->
-
+<article id="habilidades" class="skills-card" aria-labelledby="skills-title">
   <div class="card-icon" aria-hidden="true">
-
     <svg
       viewBox="0 0 24 24"
       fill="none"
@@ -14,11 +8,10 @@
       stroke-linecap="round"
       stroke-linejoin="round"
     >
-      <path d="m8 6-6 6 6 6"/>
-      <path d="m16 6 6 6-6 6"/>
-      <path d="m14 4-4 16"/>
+      <path d="m8 6-6 6 6 6" />
+      <path d="m16 6 6 6-6 6" />
+      <path d="m14 4-4 16" />
     </svg>
-
   </div>
 
   <p class="card-label">
@@ -34,16 +27,9 @@
   </p>
 
   <div class="technologies-grid">
-
     @for (technology of technologies; track technology.name) {
-
       <div class="technology-item">
-
-        <div
-          class="technology-icon"
-          [style.color]="technology.color"
-          aria-hidden="true"
-        >
+        <div class="technology-icon" [style.color]="technology.color" aria-hidden="true">
           {{ technology.abbreviation }}
         </div>
 
@@ -54,11 +40,7 @@
         <span class="technology-category">
           {{ i18n.t(technology.category) }}
         </span>
-
       </div>
-
     }
-
   </div>
-
 </article>

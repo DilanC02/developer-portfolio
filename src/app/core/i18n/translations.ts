@@ -1,13 +1,7 @@
 import { LanguageCode } from './language.model';
-import {
-  PROJECTS_ES,
-  PROJECTS_EN
-} from './projects.translations';
+import { PROJECTS_ES, PROJECTS_EN } from './projects.translations';
 
-import {
-  CONTACT_ES,
-  CONTACT_EN
-} from './contact.translations';
+import { CONTACT_ES, CONTACT_EN } from './contact.translations';
 const ES = {
   // Common
   ...PROJECTS_ES,
@@ -56,8 +50,7 @@ const ES = {
   'about.label': '01 / SOBRE MÍ',
   'about.title': 'Más allá del código',
 
-  'about.subtitle':
-    'Conoce mi perfil, formación y camino en el desarrollo de software.',
+  'about.subtitle': 'Conoce mi perfil, formación y camino en el desarrollo de software.',
 
   'about.profileLabel': 'MI PERFIL',
   'about.whoAmI': '¿Quién soy?',
@@ -93,8 +86,7 @@ const ES = {
   'skills.label': 'MIS HERRAMIENTAS',
   'skills.title': 'Stack tecnológico',
 
-  'skills.description':
-    'Tecnologías que utilizo para construir este portafolio.',
+  'skills.description': 'Tecnologías que utilizo para construir este portafolio.',
 
   'skills.framework': 'Framework',
   'skills.language': 'Lenguaje',
@@ -105,7 +97,7 @@ const ES = {
 
   // Footer
   'footer.developed': 'Diseñado y desarrollado con',
-  'footer.backHome': 'Volver al inicio'
+  'footer.backHome': 'Volver al inicio',
 } as const;
 
 export type TranslationKey = keyof typeof ES;
@@ -157,8 +149,7 @@ const EN: Record<TranslationKey, string> = {
   'about.label': '01 / ABOUT ME',
   'about.title': 'Beyond the code',
 
-  'about.subtitle':
-    'Discover my background, education and journey in software development.',
+  'about.subtitle': 'Discover my background, education and journey in software development.',
 
   'about.profileLabel': 'MY PROFILE',
   'about.whoAmI': 'Who am I?',
@@ -194,8 +185,7 @@ const EN: Record<TranslationKey, string> = {
   'skills.label': 'MY TOOLS',
   'skills.title': 'Tech stack',
 
-  'skills.description':
-    'Technologies I use to build this portfolio.',
+  'skills.description': 'Technologies I use to build this portfolio.',
 
   'skills.framework': 'Framework',
   'skills.language': 'Language',
@@ -206,15 +196,12 @@ const EN: Record<TranslationKey, string> = {
 
   // Footer
   'footer.developed': 'Designed and developed with',
-  'footer.backHome': 'Back to home'
+  'footer.backHome': 'Back to home',
 };
 
 export const TRANSLATIONS: Readonly<
-  Record<
-    LanguageCode,
-    Readonly<Record<TranslationKey, string>>
-  >
+  Record<LanguageCode, Readonly<Record<TranslationKey, string>>>
 > = {
   es: ES,
-  en: EN
+  en: EN,
 };

@@ -1,22 +1,16 @@
-import {
-  Component,
-  inject
-} from '@angular/core';
+import { Component, inject } from '@angular/core';
 
-import {
-  Language
-} from '../../core/services/language';
+import { Language } from '../../core/services/language';
 
 @Component({
   selector: 'app-footer',
   standalone: true,
   imports: [],
   templateUrl: './footer.html',
-  styleUrl: './footer.scss'
+  styleUrl: './footer.scss',
 })
 export class Footer {
   protected readonly i18n = inject(Language);
 
-  protected readonly currentYear =
-    new Date().getFullYear();
+  protected readonly currentYear = new Date().getFullYear();
 }

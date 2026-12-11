@@ -1,19 +1,10 @@
 import { TranslationKey } from '../../../core/i18n/translations';
 
-export type ProjectCategory =
-  | 'Frontend'
-  | 'Backend'
-  | 'Full Stack';
+export type ProjectCategory = 'Frontend' | 'Backend' | 'Full Stack';
 
-export type ProjectFilter =
-  | 'Todos'
-  | ProjectCategory
-  | 'Python';
+export type ProjectFilter = 'Todos' | ProjectCategory | 'Python';
 
-export type ProjectStatus =
-  | 'En desarrollo'
-  | 'Completado'
-  | 'En mantenimiento';
+export type ProjectStatus = 'En desarrollo' | 'Completado' | 'En mantenimiento';
 
 export interface Project {
   readonly id: number;

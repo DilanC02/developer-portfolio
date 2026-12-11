@@ -1,7 +1,4 @@
-import {
-  Component,
-  inject
-} from '@angular/core';
+import { Component, inject } from '@angular/core';
 
 import { Header } from './layout/header/header';
 
@@ -15,28 +12,16 @@ import { Contact } from './features/contact/contact';
 
 import { Footer } from './layout/footer/footer';
 
-import {
-  BackToTop
-} from './shared/components/back-to-top/back-to-top';
+import { BackToTop } from './shared/components/back-to-top/back-to-top';
 
-import {
-  Language
-} from './core/services/language';
+import { Language } from './core/services/language';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [
-    Header,
-    Hero,
-    About,
-    Projects,
-    Contact,
-    Footer,
-    BackToTop
-  ],
+  imports: [Header, Hero, About, Projects, Contact, Footer, BackToTop],
   templateUrl: './app.html',
-  styleUrl: './app.scss'
+  styleUrl: './app.scss',
 })
 export class App {
   protected readonly i18n = inject(Language);

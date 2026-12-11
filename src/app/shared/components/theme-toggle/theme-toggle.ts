@@ -1,27 +1,17 @@
-import {
-  Component,
-  inject
-} from '@angular/core';
+import { Component, inject } from '@angular/core';
 
-import {
-  Theme,
-  ThemeMode
-} from '../../../core/services/theme';
+import { Theme, ThemeMode } from '../../../core/services/theme';
 
-import {
-  Language
-} from '../../../core/services/language';
+import { Language } from '../../../core/services/language';
 
-import {
-  TranslationKey
-} from '../../../core/i18n/translations';
+import { TranslationKey } from '../../../core/i18n/translations';
 
 @Component({
   selector: 'app-theme-toggle',
   standalone: true,
   imports: [],
   templateUrl: './theme-toggle.html',
-  styleUrl: './theme-toggle.scss'
+  styleUrl: './theme-toggle.scss',
 })
 export class ThemeToggle {
   protected readonly theme = inject(Theme);
@@ -34,16 +24,16 @@ export class ThemeToggle {
   }[] = [
     {
       value: 'light',
-      label: 'theme.light'
+      label: 'theme.light',
     },
     {
       value: 'dark',
-      label: 'theme.dark'
+      label: 'theme.dark',
     },
     {
       value: 'system',
-      label: 'theme.system'
-    }
+      label: 'theme.system',
+    },
   ];
 
   protected selectTheme(mode: ThemeMode): void {

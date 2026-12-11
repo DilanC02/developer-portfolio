@@ -1,0 +1,7 @@
+node_modules/
+dist/
+coverage/
+.angular/
+assets-source/
+public/
+package-lock.json

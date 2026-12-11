@@ -1,44 +1,24 @@
-<section
-  id="sobre-mi"
-  class="about-section"
-  aria-labelledby="about-title"
->
+<section id="sobre-mi" class="about-section" aria-labelledby="about-title">
   <div class="container">
-
     <div class="section-heading" appReveal="up">
-
       <p class="section-label">
         {{ i18n.t('about.label') }}
       </p>
 
-      <h2 id="about-title">
-        {{ i18n.t('about.title') }}<span>.</span>
-      </h2>
+      <h2 id="about-title">{{ i18n.t('about.title') }}<span>.</span></h2>
 
       <p class="section-description">
         {{ i18n.t('about.subtitle') }}
       </p>
-
     </div>
 
     <div class="bento-grid">
-
       <!-- Presentación personal -->
-      <article
-  class="bento-card biography-card"
-  appReveal="up"
-  [revealDelay]="50"
->
-
+      <article class="bento-card biography-card" appReveal="up" [revealDelay]="50">
         <div class="card-icon" aria-hidden="true">
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.7"
-          >
-            <circle cx="12" cy="8" r="4"/>
-            <path d="M4 21v-2a8 8 0 0 1 16 0v2"/>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <circle cx="12" cy="8" r="4" />
+            <path d="M4 21v-2a8 8 0 0 1 16 0v2" />
           </svg>
         </div>
 
@@ -53,47 +33,31 @@
         </p>
 
         <div class="values-list">
-
           @for (value of values; track value) {
             <span class="value-tag">
               {{ i18n.t(value) }}
             </span>
           }
-
         </div>
-
       </article>
 
       <!-- Ubicación -->
-      <article
-  class="bento-card location-card"
-  appReveal="scale"
-  [revealDelay]="100"
->
-
+      <article class="bento-card location-card" appReveal="scale" [revealDelay]="100">
         <div class="globe" aria-hidden="true">
-
           <svg viewBox="0 0 200 200" fill="none">
-
             <circle
-              cx="100" cy="100" r="79"
+              cx="100"
+              cy="100"
+              r="79"
               fill="currentColor"
               fill-opacity=".05"
               stroke="currentColor"
               stroke-opacity=".5"
             />
 
-            <ellipse
-              cx="100" cy="100" rx="38" ry="79"
-              stroke="currentColor"
-              stroke-opacity=".35"
-            />
+            <ellipse cx="100" cy="100" rx="38" ry="79" stroke="currentColor" stroke-opacity=".35" />
 
-            <ellipse
-              cx="100" cy="100" rx="63" ry="79"
-              stroke="currentColor"
-              stroke-opacity=".2"
-            />
+            <ellipse cx="100" cy="100" rx="63" ry="79" stroke="currentColor" stroke-opacity=".2" />
 
             <path
               d="M21 100H179 M34 58H166 M34 142H166
@@ -102,74 +66,43 @@
               stroke-opacity=".3"
             />
 
-            <circle
-              cx="63" cy="105" r="20"
-              fill="currentColor"
-              fill-opacity=".1"
-            />
+            <circle cx="63" cy="105" r="20" fill="currentColor" fill-opacity=".1" />
 
-            <circle
-              cx="63" cy="105" r="11"
-              fill="currentColor"
-              fill-opacity=".2"
-            />
+            <circle cx="63" cy="105" r="11" fill="currentColor" fill-opacity=".2" />
 
-            <circle
-              cx="63" cy="105" r="5"
-              fill="currentColor"
-            />
-
+            <circle cx="63" cy="105" r="5" fill="currentColor" />
           </svg>
-
         </div>
 
         <p class="card-label">
           {{ i18n.t('about.locationLabel') }}
         </p>
 
-        <h3>
-          {{ i18n.t('common.country') }} 🇪🇨
-        </h3>
+        <h3>{{ i18n.t('common.country') }} 🇪🇨</h3>
 
         <p class="location-caption">
           {{ i18n.t('about.locationCaption') }}
         </p>
-
       </article>
 
       <!-- Formación -->
-      <app-education
-  appReveal="up"
-  [revealDelay]="50"
-></app-education>
+      <app-education appReveal="up" [revealDelay]="50"></app-education>
 
       <!-- Tecnologías -->
-      <app-skills
-  appReveal="up"
-  [revealDelay]="100"
-></app-skills>
+      <app-skills appReveal="up" [revealDelay]="100"></app-skills>
 
       <!-- Editor de código -->
-      <article
-  class="bento-card code-card"
-  appReveal="up"
-  [revealDelay]="50"
->
-
+      <article class="bento-card code-card" appReveal="up" [revealDelay]="50">
         <div class="editor-header">
-
           <div class="editor-dots" aria-hidden="true">
             <span class="dot red"></span>
             <span class="dot yellow"></span>
             <span class="dot green"></span>
           </div>
 
-          <span class="editor-filename">
-            developer.ts
-          </span>
+          <span class="editor-filename"> developer.ts </span>
 
           <span class="editor-language">TS</span>
-
         </div>
 
         <div class="editor-content">
@@ -180,29 +113,16 @@
           <span>TypeScript</span>
           <span>UTF-8</span>
         </div>
-
       </article>
 
       <!-- Objetivo profesional -->
-      <article
-  class="bento-card objective-card"
-  appReveal="up"
-  [revealDelay]="100"
->
-
+      <article class="bento-card objective-card" appReveal="up" [revealDelay]="100">
         <div class="card-icon" aria-hidden="true">
-
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.7"
-          >
-            <circle cx="12" cy="12" r="9"/>
-            <circle cx="12" cy="12" r="5"/>
-            <circle cx="12" cy="12" r="1.5"/>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <circle cx="12" cy="12" r="9" />
+            <circle cx="12" cy="12" r="5" />
+            <circle cx="12" cy="12" r="1.5" />
           </svg>
-
         </div>
 
         <p class="card-label">
@@ -216,10 +136,7 @@
         <p class="card-description">
           {{ i18n.t('about.objective') }}
         </p>
-
       </article>
-
     </div>
-
   </div>
 </section>

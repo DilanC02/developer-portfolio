@@ -1,11 +1,5 @@
-<article
-  id="educacion"
-  class="education-card"
-  aria-labelledby="education-title"
->
-
+<article id="educacion" class="education-card" aria-labelledby="education-title">
   <div class="card-icon" aria-hidden="true">
-
     <svg
       viewBox="0 0 24 24"
       fill="none"
@@ -14,11 +8,10 @@
       stroke-linecap="round"
       stroke-linejoin="round"
     >
-      <path d="m2 9 10-5 10 5-10 5L2 9Z"/>
-      <path d="M6 11v6c3 4 9 4 12 0v-6"/>
-      <path d="M22 9v7"/>
+      <path d="m2 9 10-5 10 5-10 5L2 9Z" />
+      <path d="M6 11v6c3 4 9 4 12 0v-6" />
+      <path d="M22 9v7" />
     </svg>
-
   </div>
 
   <p class="card-label">
@@ -30,7 +23,6 @@
   </h3>
 
   <div class="education-details">
-
     <p class="degree">
       {{ i18n.t('education.degree') }}
     </p>
@@ -39,32 +31,20 @@
       {{ education.institution }}
     </p>
 
-    <p
-      class="institution-description"
-      lang="es"
-    >
+    <p class="institution-description" lang="es">
       {{ education.fullName }}
     </p>
-
   </div>
 
   <div class="education-footer">
-
     <span class="education-status">
-
-      <span
-        class="status-dot"
-        aria-hidden="true"
-      ></span>
+      <span class="status-dot" aria-hidden="true"></span>
 
       {{ i18n.t('education.status') }}
-
     </span>
 
     <span class="country">
       {{ i18n.t('common.country') }}
     </span>
-
   </div>
-
 </article>
