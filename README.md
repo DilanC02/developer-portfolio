@@ -2,7 +2,7 @@
 
 Portafolio web personal de Dilan Calderón.
 
-![Version](https://img.shields.io/badge/version-0.1.0-blue)
+![Version](https://img.shields.io/badge/version-0.2.0-blue)
 ![Angular](https://img.shields.io/badge/Angular-22-DD0031)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6)
 ![Status](https://img.shields.io/badge/status-in%20development-yellow)
@@ -11,10 +11,19 @@ Portafolio web personal de Dilan Calderón.
 
 Portafolio personal desarrollado desde cero para presentar
 mi perfil profesional, formación académica, habilidades
-técnicas y proyectos de desarrollo de software.
+técnicas y futuros proyectos de software.
 
-El proyecto aplica buenas prácticas de programación,
-diseño responsive, accesibilidad y control de versiones.
+## Funcionalidades actuales
+
+- Interfaz moderna con diseño oscuro.
+- Diseño adaptable a diferentes dispositivos.
+- Navegación responsive.
+- Presentación personal.
+- Avatar personalizado.
+- Enlaces a GitHub.
+- Arquitectura modular.
+- Metadatos SEO iniciales.
+- Pruebas automatizadas.
 
 ## Tecnologías
 
@@ -22,11 +31,22 @@ diseño responsive, accesibilidad y control de versiones.
 - TypeScript
 - HTML5
 - SCSS
+- Angular Signals
+- Vitest
 - Git
 - GitHub
-- Vitest
 
-## Requisitos del entorno
+## Arquitectura
+
+El proyecto utiliza componentes standalone de Angular
+y separación de responsabilidades.
+
+- layout: navegación y pie de página.
+- features: secciones y funcionalidades.
+- public: recursos estáticos.
+- styles.scss: sistema de diseño global.
+
+## Requisitos
 
 - Node.js 24.22.0
 - npm 11.19.1
@@ -58,24 +78,26 @@ npm run build
 npm test -- --watch=false
 ```
 
-## Estado del proyecto
+Últimos resultados registrados:
 
-Versión actual: 0.1.0
-
-Proyecto en desarrollo.
+- 9 pruebas aprobadas.
+- 4 archivos de pruebas aprobados.
+- Compilación exitosa.
 
 ## Roadmap
 
 - [x] Configuración del entorno.
 - [x] Inicialización de Angular.
-- [x] Pruebas iniciales.
-- [ ] Arquitectura de componentes.
-- [ ] Sistema de diseño.
-- [ ] Barra de navegación.
-- [ ] Página de inicio.
+- [x] Arquitectura de componentes.
+- [x] Sistema de diseño inicial.
+- [x] Barra de navegación.
+- [x] Presentación personal.
+- [x] Avatar personalizado.
+- [x] Pie de página.
 - [ ] Sección sobre mí.
+- [ ] Diseño Bento Grid.
 - [ ] Sección de habilidades.
-- [ ] Sección de proyectos.
+- [ ] Módulo de proyectos.
 - [ ] Sección de educación.
 - [ ] Sección de contacto.
 - [ ] Modo oscuro y claro.
@@ -83,13 +105,23 @@ Proyecto en desarrollo.
 - [ ] Optimización y accesibilidad.
 - [ ] Despliegue en GitHub Pages.
 
+## Versionado
+
+Consultar CHANGELOG.md para conocer los cambios
+realizados en cada versión.
+
 ## Autor
 
 **Dilan Calderón**
 
 Computer Science Student | Software Development
 
+GitHub: https://github.com/DilanC02
+
 ---
 
 Desarrollado como parte de mi crecimiento profesional
 en el área de ingeniería de software.
+## Vista previa
+
+![Vista principal del portafolio](docs/screenshots/home-dark.png)
