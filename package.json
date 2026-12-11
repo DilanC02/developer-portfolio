@@ -16,7 +16,8 @@
     "audit": "npm audit",
     "audit:prod": "npm audit --omit=dev",
     "verify": "npm run test:coverage && npm run build:prod && npm run audit",
-    "build:pages": "ng build --configuration production --base-href=/developer-portfolio/"
+    "build:pages": "ng build --configuration production --base-href=/developer-portfolio/",
+    "generate:social": "python scripts/generate_social_preview.py"
   },
   "private": true,
   "packageManager": "npm@11.19.1",
