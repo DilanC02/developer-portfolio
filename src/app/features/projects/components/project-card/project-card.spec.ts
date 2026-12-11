@@ -178,9 +178,36 @@ describe('ProjectCard', () => {
   });
 
   it('should not render a demo link when unavailable', () => {
+    setProject({
+      ...PROJECTS[0],
+      demoUrl: undefined,
+    });
+
     const links = element.querySelectorAll('.project-actions a');
 
     expect(links.length).toBe(1);
+
+    expect(links[0].getAttribute('href')).toBe(PROJECTS[0].repositoryUrl);
+
+    expect(element.querySelector('.project-actions a.btn-primary')).toBeNull();
+  });
+
+  it('should render the official live portfolio link', () => {
+    const demoUrl = 'https://dilanc02.github.io/developer-portfolio/';
+
+    const link = element.querySelector('.project-actions a.btn-primary');
+
+    expect(PROJECTS[0].demoUrl).toBe(demoUrl);
+
+    expect(link).toBeTruthy();
+
+    expect(link?.getAttribute('href')).toBe(demoUrl);
+
+    expect(link?.getAttribute('target')).toBe('_blank');
+
+    expect(link?.getAttribute('rel')).toContain('noopener');
+
+    expect(link?.getAttribute('rel')).toContain('noreferrer');
   });
 
   it('should hide the featured badge when disabled', () => {
@@ -211,7 +238,9 @@ describe('ProjectCard', () => {
       status: 'En mantenimiento',
     });
 
-    expect(element.querySelector('.project-status')?.textContent).toContain('En mantenimiento');
+    const status = element.querySelector('.project-status');
+
+    expect(status?.textContent).toContain('En mantenimiento');
   });
 
   it('should translate the alternative image text', () => {
