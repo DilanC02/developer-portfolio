@@ -77,7 +77,7 @@ describe('Reveal', () => {
       'matchMedia',
       vi.fn().mockReturnValue({
         matches: false,
-      })
+      }),
     );
 
     TestBed.configureTestingModule({
@@ -168,7 +168,7 @@ describe('Reveal', () => {
       'matchMedia',
       vi.fn().mockReturnValue({
         matches: true,
-      })
+      }),
     );
 
     createFixture();

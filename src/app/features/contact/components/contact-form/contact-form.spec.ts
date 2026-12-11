@@ -71,13 +71,13 @@ describe('ContactForm', () => {
     field.dispatchEvent(
       new Event('input', {
         bubbles: true,
-      })
+      }),
     );
 
     field.dispatchEvent(
       new Event('blur', {
         bubbles: true,
-      })
+      }),
     );
 
     fixture.detectChanges();
@@ -100,7 +100,7 @@ describe('ContactForm', () => {
       new Event('submit', {
         bubbles: true,
         cancelable: true,
-      })
+      }),
     );
 
     fixture.detectChanges();
@@ -148,7 +148,7 @@ describe('ContactForm', () => {
     fillField('contact-email', 'invalid-email');
 
     expect(element.querySelector('#email-error')?.textContent).toContain(
-      'correo electrónico válido'
+      'correo electrónico válido',
     );
   });
 
@@ -164,7 +164,7 @@ describe('ContactForm', () => {
     submitForm();
 
     expect(element.querySelector('.message-preview pre')?.textContent).toContain(
-      'Propuesta profesional'
+      'Propuesta profesional',
     );
   });
 
@@ -212,7 +212,7 @@ describe('ContactForm', () => {
     fillField('contact-email', 'invalid-email');
 
     expect(element.querySelector('#email-error')?.textContent).toContain(
-      'Enter a valid email address'
+      'Enter a valid email address',
     );
   });
 
@@ -280,7 +280,7 @@ describe('ContactForm', () => {
     expect(writeText).toHaveBeenCalledWith(preview);
 
     expect(element.querySelector('.form-feedback')?.textContent).toContain(
-      'Mensaje copiado correctamente'
+      'Mensaje copiado correctamente',
     );
   });
 
@@ -294,7 +294,7 @@ describe('ContactForm', () => {
     await copyPreparedMessage();
 
     expect(element.querySelector('.form-feedback')?.textContent).toContain(
-      'No fue posible copiar automáticamente'
+      'No fue posible copiar automáticamente',
     );
   });
 
@@ -310,7 +310,7 @@ describe('ContactForm', () => {
     fixture.detectChanges();
 
     expect(element.querySelector('.form-feedback')?.textContent).toContain(
-      'Message copied successfully'
+      'Message copied successfully',
     );
   });
 
@@ -328,7 +328,7 @@ describe('ContactForm', () => {
     await copyPreparedMessage('Copy message');
 
     expect(element.querySelector('.form-feedback')?.textContent).toContain(
-      'Automatic copying failed'
+      'Automatic copying failed',
     );
   });
 

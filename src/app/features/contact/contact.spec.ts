@@ -97,7 +97,7 @@ describe('Contact', () => {
     const links = Array.from(element.querySelectorAll('a'));
 
     expect(links.some((link) => link.getAttribute('href') === 'https://github.com/DilanC02')).toBe(
-      true
+      true,
     );
   });
 
@@ -123,7 +123,7 @@ describe('Contact', () => {
     fixture.detectChanges();
 
     const headings = Array.from(element.querySelectorAll('.contact-card h3')).map((item) =>
-      item.textContent?.trim()
+      item.textContent?.trim(),
     );
 
     expect(headings).toContain('Email address');
@@ -139,7 +139,7 @@ describe('Contact', () => {
     fixture.detectChanges();
 
     expect(element.querySelector('app-contact-form h3')?.textContent).toContain(
-      'Send me a message'
+      'Send me a message',
     );
   });
 
@@ -149,7 +149,7 @@ describe('Contact', () => {
 
   it('should display pending contact information', () => {
     const pending = Array.from(element.querySelectorAll('.pending-text')).map((item) =>
-      item.textContent?.trim()
+      item.textContent?.trim(),
     );
 
     expect(pending).toContain('Pendiente de configurar');
@@ -221,7 +221,7 @@ describe('Contact', () => {
     fixture.detectChanges();
 
     const pending = Array.from(element.querySelectorAll('.pending-text')).map((item) =>
-      item.textContent?.trim()
+      item.textContent?.trim(),
     );
 
     expect(pending).toContain('Not configured yet');
@@ -245,11 +245,11 @@ describe('Contact', () => {
     fixture.detectChanges();
 
     expect(element.querySelector('a[href="mailto:developer@example.com"]')?.textContent).toContain(
-      'Send email'
+      'Send email',
     );
 
     expect(element.querySelector('a[href="documents/test-cv.pdf"]')?.textContent).toContain(
-      'Download resume'
+      'Download resume',
     );
   });
 
@@ -259,7 +259,7 @@ describe('Contact', () => {
     fixture.detectChanges();
 
     expect(element.querySelector('.availability')?.textContent).toContain(
-      'Learning and professional growth'
+      'Learning and professional growth',
     );
   });
 });

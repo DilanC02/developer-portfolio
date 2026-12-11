@@ -85,7 +85,7 @@ describe('Scroll', () => {
     expect(scrollSpy).toHaveBeenCalledWith(
       expect.objectContaining({
         top: 0,
-      })
+      }),
     );
   });
 
@@ -202,7 +202,7 @@ describe('Scroll', () => {
       'matchMedia',
       vi.fn().mockReturnValue({
         matches: false,
-      })
+      }),
     );
 
     const scrollSpy = vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
@@ -220,7 +220,7 @@ describe('Scroll', () => {
       'matchMedia',
       vi.fn().mockReturnValue({
         matches: true,
-      })
+      }),
     );
 
     const scrollSpy = vi.spyOn(window, 'scrollTo').mockImplementation(() => {});

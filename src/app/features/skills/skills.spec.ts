@@ -66,7 +66,7 @@ describe('Skills', () => {
     fixture.detectChanges();
 
     const categories = Array.from(element.querySelectorAll('.technology-category')).map((item) =>
-      item.textContent?.trim()
+      item.textContent?.trim(),
     );
 
     expect(categories).toContain('Language');
