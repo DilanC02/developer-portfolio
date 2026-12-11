@@ -88,7 +88,15 @@ describe('ProjectCard', () => {
   });
 
   it('should translate the project status', () => {
+    setProject({
+      ...PROJECTS[0],
+      status: 'En desarrollo',
+    });
+
+    expect(element.querySelector('.project-status')?.textContent).toContain('En desarrollo');
+
     language.setLanguage('en');
+
     fixture.detectChanges();
 
     expect(element.querySelector('.project-status')?.textContent).toContain('In development');
@@ -251,5 +259,18 @@ describe('ProjectCard', () => {
     expect(element.querySelector('.project-image')?.getAttribute('alt')).toBe(
       'Screenshot of the Developer Portfolio homepage',
     );
+  });
+  it('should display the official portfolio as completed', () => {
+    setProject(PROJECTS[0]);
+
+    expect(PROJECTS[0].status).toBe('Completado');
+
+    expect(element.querySelector('.project-status')?.textContent).toContain('Completado');
+
+    language.setLanguage('en');
+
+    fixture.detectChanges();
+
+    expect(element.querySelector('.project-status')?.textContent).toContain('Completed');
   });
 });
