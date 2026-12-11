@@ -1,4 +1,5 @@
 <header class="header">
+
   <div class="container header-container">
 
     <a
@@ -33,8 +34,21 @@
       aria-label="Navegación principal"
       [class.open]="menuOpen()"
     >
+
       <a href="#inicio" (click)="closeMenu()">
         Inicio
+      </a>
+
+      <a href="#sobre-mi" (click)="closeMenu()">
+        Sobre mí
+      </a>
+
+      <a href="#habilidades" (click)="closeMenu()">
+        Habilidades
+      </a>
+
+      <a href="#educacion" (click)="closeMenu()">
+        Educación
       </a>
 
       <a href="#proyectos" (click)="closeMenu()">
@@ -69,6 +83,9 @@
         </svg>
         GitHub
       </a>
+
     </nav>
+
   </div>
+
 </header>

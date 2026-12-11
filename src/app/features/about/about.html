@@ -1,0 +1,172 @@
+<section
+  id="sobre-mi"
+  class="about-section"
+  aria-labelledby="about-title"
+>
+  <div class="container">
+
+    <div class="section-heading">
+      <p class="section-label">01 / SOBRE MÍ</p>
+
+      <h2 id="about-title">
+        Más allá del código<span>.</span>
+      </h2>
+
+      <p class="section-description">
+        Conoce mi perfil, formación y camino en el desarrollo
+        de software.
+      </p>
+    </div>
+
+    <div class="bento-grid">
+
+      <!-- Presentación personal -->
+      <article class="bento-card biography-card">
+
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.7">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 21v-2a8 8 0 0 1 16 0v2"/>
+          </svg>
+        </div>
+
+        <p class="card-label">MI PERFIL</p>
+
+        <h3>¿Quién soy?</h3>
+
+        <p class="card-description">
+          {{ profile.description }}
+        </p>
+
+        <div class="values-list">
+          @for (value of values; track value) {
+            <span class="value-tag">{{ value }}</span>
+          }
+        </div>
+
+      </article>
+
+      <!-- Ubicación -->
+      <article class="bento-card location-card">
+
+        <div class="globe" aria-hidden="true">
+          <svg viewBox="0 0 200 200" fill="none">
+
+            <circle
+              cx="100" cy="100" r="79"
+              fill="currentColor"
+              fill-opacity=".05"
+              stroke="currentColor"
+              stroke-opacity=".5"
+            />
+
+            <ellipse
+              cx="100" cy="100" rx="38" ry="79"
+              stroke="currentColor"
+              stroke-opacity=".35"
+            />
+
+            <ellipse
+              cx="100" cy="100" rx="63" ry="79"
+              stroke="currentColor"
+              stroke-opacity=".2"
+            />
+
+            <path
+              d="M21 100H179 M34 58H166 M34 142H166
+                 M100 21V179"
+              stroke="currentColor"
+              stroke-opacity=".3"
+            />
+
+            <circle
+              cx="63" cy="105" r="20"
+              fill="currentColor"
+              fill-opacity=".1"
+            />
+
+            <circle
+              cx="63" cy="105" r="11"
+              fill="currentColor"
+              fill-opacity=".2"
+            />
+
+            <circle cx="63" cy="105" r="5"
+              fill="currentColor"/>
+
+          </svg>
+        </div>
+
+        <p class="card-label">MI UBICACIÓN</p>
+
+        <h3>{{ profile.country }} 🇪🇨</h3>
+
+        <p class="location-caption">
+          Aprendiendo desde Ecuador
+        </p>
+
+      </article>
+
+      <!-- Formación -->
+      <app-education></app-education>
+
+      <!-- Tecnologías -->
+      <app-skills></app-skills>
+
+      <!-- Tarjeta de código -->
+      <article class="bento-card code-card">
+
+        <div class="editor-header">
+
+          <div class="editor-dots" aria-hidden="true">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+          </div>
+
+          <span class="editor-filename">
+            developer.ts
+          </span>
+
+          <span class="editor-language">TS</span>
+
+        </div>
+
+        <div class="editor-content">
+          <pre><code>{{ developerCode }}</code></pre>
+        </div>
+
+        <div class="editor-footer">
+          <span>TypeScript</span>
+          <span>UTF-8</span>
+        </div>
+
+      </article>
+
+      <!-- Objetivo profesional -->
+      <article class="bento-card objective-card">
+
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.7">
+            <circle cx="12" cy="12" r="9"/>
+            <circle cx="12" cy="12" r="5"/>
+            <circle cx="12" cy="12" r="1.5"/>
+          </svg>
+        </div>
+
+        <p class="card-label">MI PROPÓSITO</p>
+
+        <h3>Mi objetivo</h3>
+
+        <p class="card-description">
+          {{ profile.objective }}
+        </p>
+
+      </article>
+
+    </div>
+
+  </div>
+</section>

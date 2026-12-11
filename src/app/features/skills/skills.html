@@ -1,0 +1,55 @@
+<article
+  id="habilidades"
+  class="skills-card"
+  aria-labelledby="skills-title"
+>
+
+  <div class="card-icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none"
+      stroke="currentColor" stroke-width="1.7"
+      stroke-linecap="round" stroke-linejoin="round">
+
+      <path d="m8 6-6 6 6 6"/>
+      <path d="m16 6 6 6-6 6"/>
+      <path d="m14 4-4 16"/>
+
+    </svg>
+  </div>
+
+  <p class="card-label">MIS HERRAMIENTAS</p>
+
+  <h3 id="skills-title">Stack tecnológico</h3>
+
+  <p class="description">
+    Tecnologías que utilizo para construir este portafolio.
+  </p>
+
+  <div class="technologies-grid">
+
+    @for (technology of technologies; track technology.name) {
+
+      <div class="technology-item">
+
+        <div
+          class="technology-icon"
+          [style.color]="technology.color"
+          aria-hidden="true"
+        >
+          {{ technology.abbreviation }}
+        </div>
+
+        <span class="technology-name">
+          {{ technology.name }}
+        </span>
+
+        <span class="technology-category">
+          {{ technology.category }}
+        </span>
+
+      </div>
+
+    }
+
+  </div>
+
+</article>
