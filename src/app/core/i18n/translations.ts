@@ -1,7 +1,9 @@
 import { LanguageCode } from './language.model';
+
 import { PROJECTS_ES, PROJECTS_EN } from './projects.translations';
 
 import { CONTACT_ES, CONTACT_EN } from './contact.translations';
+
 const ES = {
   // Common
   ...PROJECTS_ES,
@@ -33,33 +35,38 @@ const ES = {
   'language.select': 'Seleccionar idioma',
 
   // Hero
-  'hero.status': 'Aprendiendo y construyendo',
+  'hero.status': 'Abierto a oportunidades profesionales',
   'hero.greeting': 'Hola, mi nombre es',
-  'hero.role': 'Estudiante de Computación',
+  'hero.role': 'Desarrollador de software en formación',
 
   'hero.description':
-    'Transformando ideas en soluciones digitales mediante código, ' +
-    'creatividad y tecnología. Apasionado por el desarrollo de software ' +
-    'y el aprendizaje continuo.',
+    'Estudiante de Computación en la ESPAM MFL, enfocado en el desarrollo ' +
+    'de aplicaciones web y la creación de soluciones digitales funcionales, ' +
+    'accesibles y mantenibles. Aplico buenas prácticas de programación, ' +
+    'pruebas automatizadas y control de versiones en mis proyectos.',
 
   'hero.projects': 'Explorar proyectos',
-  'hero.specialty': 'Desarrollo de software',
+  'hero.specialty': 'Desarrollo web y software',
   'hero.avatarAlt': 'Avatar ilustrado de Dilan Calderón',
 
   // About
   'about.label': '01 / SOBRE MÍ',
   'about.title': 'Más allá del código',
 
-  'about.subtitle': 'Conoce mi perfil, formación y camino en el desarrollo de software.',
+  'about.subtitle':
+    'Conoce mi formación, conocimientos técnicos y trayectoria en el desarrollo de software.',
 
   'about.profileLabel': 'MI PERFIL',
   'about.whoAmI': '¿Quién soy?',
 
   'about.description':
-    'Soy estudiante de la carrera de Computación, interesado en ' +
-    'el desarrollo de software y la creación de soluciones digitales. ' +
-    'Me motiva aprender nuevas tecnologías, resolver problemas y ' +
-    'mejorar continuamente mis habilidades como desarrollador.',
+    'Soy estudiante de Computación en la ESPAM MFL, Ecuador. ' +
+    'Me interesa el desarrollo de software, especialmente la creación ' +
+    'de aplicaciones web y soluciones tecnológicas. Desarrollo proyectos ' +
+    'académicos y personales aplicando arquitectura modular, control ' +
+    'de versiones, pruebas automatizadas y despliegue continuo. ' +
+    'Busco seguir fortaleciendo mis conocimientos mediante proyectos reales ' +
+    'y nuevas experiencias profesionales.',
 
   'about.curiosity': 'Curiosidad',
   'about.discipline': 'Disciplina',
@@ -67,14 +74,16 @@ const ES = {
   'about.learning': 'Aprendizaje continuo',
 
   'about.locationLabel': 'MI UBICACIÓN',
-  'about.locationCaption': 'Aprendiendo desde Ecuador',
+  'about.locationCaption': 'Desarrollando desde Ecuador',
 
   'about.purposeLabel': 'MI PROPÓSITO',
   'about.goalTitle': 'Mi objetivo',
 
   'about.objective':
-    'Convertirme en un profesional capaz de diseñar y desarrollar ' +
-    'soluciones tecnológicas eficientes, seguras y de calidad.',
+    'Crecer profesionalmente en el desarrollo de software, contribuir ' +
+    'a proyectos tecnológicos reales y formar parte de equipos donde ' +
+    'pueda aportar mis conocimientos, aprender de otros profesionales ' +
+    'y construir soluciones eficientes, seguras y de calidad.',
 
   // Education
   'education.label': 'MI FORMACIÓN',
@@ -86,7 +95,9 @@ const ES = {
   'skills.label': 'MIS HERRAMIENTAS',
   'skills.title': 'Stack tecnológico',
 
-  'skills.description': 'Tecnologías que utilizo para construir este portafolio.',
+  'skills.description':
+    'Tecnologías y herramientas que utilizo en mis proyectos académicos ' +
+    'y personales, desde el desarrollo hasta las pruebas y el despliegue.',
 
   'skills.framework': 'Framework',
   'skills.language': 'Lenguaje',
@@ -94,6 +105,9 @@ const ES = {
   'skills.styles': 'Estilos',
   'skills.versionControl': 'Versionado',
   'skills.platform': 'Plataforma',
+  'skills.testing': 'Pruebas',
+  'skills.automation': 'CI/CD',
+  'skills.deployment': 'Despliegue',
 
   // Footer
   'footer.developed': 'Diseñado y desarrollado con',
@@ -110,6 +124,7 @@ const EN: Record<TranslationKey, string> = {
   'common.country': 'Ecuador',
   'common.skipContent': 'Skip to content',
   'common.backToTop': 'Back to top',
+
   // Navigation
   'nav.home': 'Home',
   'nav.about': 'About me',
@@ -132,33 +147,36 @@ const EN: Record<TranslationKey, string> = {
   'language.select': 'Select language',
 
   // Hero
-  'hero.status': 'Learning and building',
+  'hero.status': 'Open to professional opportunities',
   'hero.greeting': 'Hello, my name is',
-  'hero.role': 'Computer Science Student',
+  'hero.role': 'Aspiring Software Developer',
 
   'hero.description':
-    'Turning ideas into digital solutions through code, ' +
-    'creativity and technology. Passionate about software development ' +
-    'and continuous learning.',
+    'Computer Science student at ESPAM MFL, focused on web application ' +
+    'development and building functional, accessible and maintainable ' +
+    'digital solutions. I apply good programming practices, automated ' +
+    'testing and version control in my projects.',
 
   'hero.projects': 'Explore projects',
-  'hero.specialty': 'Software Development',
+  'hero.specialty': 'Web and Software Development',
   'hero.avatarAlt': 'Illustrated avatar of Dilan Calderón',
 
   // About
   'about.label': '01 / ABOUT ME',
   'about.title': 'Beyond the code',
 
-  'about.subtitle': 'Discover my background, education and journey in software development.',
+  'about.subtitle': 'Discover my education, technical skills and journey in software development.',
 
   'about.profileLabel': 'MY PROFILE',
   'about.whoAmI': 'Who am I?',
 
   'about.description':
-    'I am a Computer Science student interested in software ' +
-    'development and building digital solutions. I am motivated ' +
-    'to learn new technologies, solve problems and continuously ' +
-    'improve my skills as a developer.',
+    'I am a Computer Science student at ESPAM MFL, Ecuador. ' +
+    'I am interested in software development, particularly building ' +
+    'web applications and technological solutions. I develop academic ' +
+    'and personal projects using modular architecture, version control, ' +
+    'automated testing and continuous deployment. I aim to strengthen ' +
+    'my knowledge through real-world projects and new professional experiences.',
 
   'about.curiosity': 'Curiosity',
   'about.discipline': 'Discipline',
@@ -166,14 +184,16 @@ const EN: Record<TranslationKey, string> = {
   'about.learning': 'Continuous learning',
 
   'about.locationLabel': 'MY LOCATION',
-  'about.locationCaption': 'Learning from Ecuador',
+  'about.locationCaption': 'Developing from Ecuador',
 
   'about.purposeLabel': 'MY PURPOSE',
   'about.goalTitle': 'My goal',
 
   'about.objective':
-    'Become a professional capable of designing and developing ' +
-    'efficient, secure and high-quality technological solutions.',
+    'Grow professionally in software development, contribute to real-world ' +
+    'technology projects and become part of teams where I can apply ' +
+    'my knowledge, learn from other professionals and build efficient, ' +
+    'secure and high-quality solutions.',
 
   // Education
   'education.label': 'MY EDUCATION',
@@ -185,7 +205,9 @@ const EN: Record<TranslationKey, string> = {
   'skills.label': 'MY TOOLS',
   'skills.title': 'Tech stack',
 
-  'skills.description': 'Technologies I use to build this portfolio.',
+  'skills.description':
+    'Technologies and tools I use in my academic and personal projects, ' +
+    'from development to testing and deployment.',
 
   'skills.framework': 'Framework',
   'skills.language': 'Language',
@@ -193,6 +215,9 @@ const EN: Record<TranslationKey, string> = {
   'skills.styles': 'Styling',
   'skills.versionControl': 'Version control',
   'skills.platform': 'Platform',
+  'skills.testing': 'Testing',
+  'skills.automation': 'CI/CD',
+  'skills.deployment': 'Deployment',
 
   // Footer
   'footer.developed': 'Designed and developed with',
