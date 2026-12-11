@@ -6,7 +6,7 @@ in this file.
 The project follows an incremental versioned development
 process.
 
-## [1.0.0] - Unreleased
+## [1.0.0] - 2026-12-11
 
 ### Added
 
