@@ -3,9 +3,10 @@
   <div class="project-image-wrapper">
 
     @if (!imageFailed()) {
+
       <img
         [src]="project().image"
-        [alt]="project().imageAlt"
+        [alt]="i18n.t(project().imageAlt)"
         class="project-image"
         width="800"
         height="450"
@@ -13,18 +14,23 @@
         decoding="async"
         (error)="handleImageError()"
       >
+
     } @else {
+
       <div class="image-placeholder">
         <span aria-hidden="true">&lt;/&gt;</span>
-        <p>Vista previa no disponible</p>
+        <p>{{ i18n.t('projects.imageError') }}</p>
       </div>
+
     }
 
     @if (project().featured) {
+
       <span class="featured-badge">
         <span aria-hidden="true">★</span>
-        Destacado
+        {{ i18n.t('projects.featured') }}
       </span>
+
     }
 
   </div>
@@ -43,7 +49,7 @@
         [class.maintenance]="project().status === 'En mantenimiento'"
       >
         <span class="status-dot" aria-hidden="true"></span>
-        {{ project().status }}
+        {{ i18n.t(statusLabels[project().status]) }}
       </span>
 
     </div>
@@ -53,18 +59,20 @@
     </h3>
 
     <p class="project-description">
-      {{ project().description }}
+      {{ i18n.t(project().description) }}
     </p>
 
     <div
       class="technologies"
-      aria-label="Tecnologías utilizadas"
+      [attr.aria-label]="i18n.t('projects.technologies')"
     >
+
       @for (technology of project().technologies; track technology) {
         <span class="technology-tag">
           {{ technology }}
         </span>
       }
+
     </div>
 
     <div class="project-actions">
@@ -74,8 +82,11 @@
         target="_blank"
         rel="noopener noreferrer"
         class="btn btn-outline"
-        [attr.aria-label]="'Código fuente de ' + project().title"
+        [attr.aria-label]="
+          i18n.t('projects.source') + ': ' + project().title
+        "
       >
+
         <svg
           viewBox="0 0 24 24"
           width="18"
@@ -96,18 +107,21 @@
           .2.65.78.54A11.25 11.25 0 0 0 12 .75Z"/>
         </svg>
 
-        Código fuente
+        {{ i18n.t('projects.source') }}
+
       </a>
 
       @if (project().demoUrl; as demoUrl) {
+
         <a
           [href]="demoUrl"
           target="_blank"
           rel="noopener noreferrer"
           class="btn btn-primary"
         >
-          Demo ↗
+          {{ i18n.t('projects.demo') }} ↗
         </a>
+
       }
 
       <button
@@ -117,7 +131,11 @@
         [attr.aria-controls]="'details-' + project().slug"
         (click)="toggleDetails()"
       >
-        {{ detailsOpen() ? 'Cerrar detalles' : 'Ver detalles' }}
+        {{ i18n.t(
+          detailsOpen()
+            ? 'projects.hideDetails'
+            : 'projects.viewDetails'
+        ) }}
 
         <span
           class="details-arrow"
@@ -136,20 +154,21 @@
       [hidden]="!detailsOpen()"
     >
 
-      <h4>Acerca del proyecto</h4>
+      <h4>{{ i18n.t('projects.about') }}</h4>
 
-      <p>{{ project().details }}</p>
+      <p>{{ i18n.t(project().details) }}</p>
 
-      <h4>Características principales</h4>
+      <h4>{{ i18n.t('projects.features') }}</h4>
 
       <ul class="features-list">
+
         @for (feature of project().features; track feature) {
-          <li>{{ feature }}</li>
+          <li>{{ i18n.t(feature) }}</li>
         }
+
       </ul>
 
     </div>
 
   </div>
-
 </article>

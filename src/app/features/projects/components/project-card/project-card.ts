@@ -1,6 +1,22 @@
-import { Component, input, signal } from '@angular/core';
+import {
+  Component,
+  inject,
+  input,
+  signal
+} from '@angular/core';
 
-import { Project } from '../../models/project.model';
+import {
+  Project,
+  ProjectStatus
+} from '../../models/project.model';
+
+import {
+  Language
+} from '../../../../core/services/language';
+
+import {
+  TranslationKey
+} from '../../../../core/i18n/translations';
 
 @Component({
   selector: 'app-project-card',
@@ -10,11 +26,20 @@ import { Project } from '../../models/project.model';
   styleUrl: './project-card.scss'
 })
 export class ProjectCard {
+  protected readonly i18n = inject(Language);
+
   readonly project = input.required<Project>();
 
   protected readonly detailsOpen = signal(false);
 
   protected readonly imageFailed = signal(false);
+
+  protected readonly statusLabels:
+    Record<ProjectStatus, TranslationKey> = {
+      'En desarrollo': 'projects.development',
+      'Completado': 'projects.completed',
+      'En mantenimiento': 'projects.maintenance'
+    };
 
   protected toggleDetails(): void {
     this.detailsOpen.update(value => !value);

@@ -1,4 +1,11 @@
-import { Component } from '@angular/core';
+import {
+  Component,
+  inject
+} from '@angular/core';
+
+import {
+  Language
+} from '../../core/services/language';
 
 @Component({
   selector: 'app-education',
@@ -8,13 +15,13 @@ import { Component } from '@angular/core';
   styleUrl: './education.scss'
 })
 export class Education {
+  protected readonly i18n = inject(Language);
+
   protected readonly education = {
     institution: 'ESPAM MFL',
+
     fullName:
       'Escuela Superior Politécnica Agropecuaria de Manabí ' +
-      'Manuel Félix López',
-    degree: 'Computación',
-    status: 'En curso',
-    country: 'Ecuador'
+      'Manuel Félix López'
   };
 }

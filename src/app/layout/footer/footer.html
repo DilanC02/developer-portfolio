@@ -1,11 +1,13 @@
 <footer class="footer">
+
   <div class="container footer-container">
 
     <div class="footer-brand">
+
       <a
         href="#inicio"
         class="logo"
-        aria-label="Volver al inicio"
+        [attr.aria-label]="i18n.t('footer.backHome')"
       >
         &lt;DC /&gt;
       </a>
@@ -13,10 +15,11 @@
       <p>
         © {{ currentYear }} Dilan Calderón.
       </p>
+
     </div>
 
     <p class="footer-message">
-      Diseñado y desarrollado con
+      {{ i18n.t('footer.developed') }}
       <span>Angular.</span>
     </p>
 
@@ -30,4 +33,5 @@
     </a>
 
   </div>
+
 </footer>

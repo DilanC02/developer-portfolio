@@ -16,12 +16,9 @@
       </svg>
     </div>
 
-    <h3>Envíame un mensaje</h3>
+    <h3>{{ i18n.t('form.title') }}</h3>
 
-    <p>
-      ¿Tienes una propuesta, una idea o quieres
-      colaborar conmigo?
-    </p>
+    <p>{{ i18n.t('form.description') }}</p>
 
   </div>
 
@@ -33,17 +30,18 @@
 
     <div class="form-grid">
 
+      <!-- Nombre -->
       <div class="form-field">
 
         <label for="contact-name">
-          Nombre completo
+          {{ i18n.t('form.name') }}
         </label>
 
         <input
           id="contact-name"
           type="text"
           formControlName="name"
-          placeholder="Tu nombre"
+          [placeholder]="i18n.t('form.namePlaceholder')"
           autocomplete="name"
           maxlength="80"
           [class.invalid]="isInvalid('name')"
@@ -54,24 +52,24 @@
 
         <span id="name-error" class="field-error">
           @if (isInvalid('name')) {
-            Introduce un nombre válido de al menos
-            3 caracteres.
+            {{ i18n.t('form.nameError') }}
           }
         </span>
 
       </div>
 
+      <!-- Correo -->
       <div class="form-field">
 
         <label for="contact-email">
-          Correo electrónico
+          {{ i18n.t('form.email') }}
         </label>
 
         <input
           id="contact-email"
           type="email"
           formControlName="email"
-          placeholder="correo@ejemplo.com"
+          [placeholder]="i18n.t('form.emailPlaceholder')"
           autocomplete="email"
           maxlength="120"
           [class.invalid]="isInvalid('email')"
@@ -82,23 +80,24 @@
 
         <span id="email-error" class="field-error">
           @if (isInvalid('email')) {
-            Introduce un correo electrónico válido.
+            {{ i18n.t('form.emailError') }}
           }
         </span>
 
       </div>
 
+      <!-- Asunto -->
       <div class="form-field full-width">
 
         <label for="contact-subject">
-          Asunto
+          {{ i18n.t('form.subject') }}
         </label>
 
         <input
           id="contact-subject"
           type="text"
           formControlName="subject"
-          placeholder="Motivo de contacto"
+          [placeholder]="i18n.t('form.subjectPlaceholder')"
           maxlength="100"
           [class.invalid]="isInvalid('subject')"
           [attr.aria-invalid]="isInvalid('subject')"
@@ -108,22 +107,23 @@
 
         <span id="subject-error" class="field-error">
           @if (isInvalid('subject')) {
-            El asunto debe tener al menos 5 caracteres.
+            {{ i18n.t('form.subjectError') }}
           }
         </span>
 
       </div>
 
+      <!-- Mensaje -->
       <div class="form-field full-width">
 
         <label for="contact-message">
-          Mensaje
+          {{ i18n.t('form.message') }}
         </label>
 
         <textarea
           id="contact-message"
           formControlName="message"
-          placeholder="Cuéntame sobre tu propuesta..."
+          [placeholder]="i18n.t('form.messagePlaceholder')"
           rows="6"
           maxlength="1500"
           [class.invalid]="isInvalid('message')"
@@ -136,8 +136,7 @@
 
           <span id="message-error" class="field-error">
             @if (isInvalid('message')) {
-              El mensaje debe tener al menos
-              15 caracteres.
+              {{ i18n.t('form.messageError') }}
             }
           </span>
 
@@ -157,9 +156,12 @@
         type="submit"
         class="btn btn-primary"
       >
-        {{ profile.email
-          ? 'Abrir correo'
-          : 'Preparar mensaje' }}
+        {{ i18n.t(
+          profile.email
+            ? 'form.openEmail'
+            : 'form.prepare'
+        ) }}
+
         <span aria-hidden="true">↗</span>
       </button>
 
@@ -168,7 +170,7 @@
         class="btn btn-outline"
         (click)="resetForm()"
       >
-        Limpiar
+        {{ i18n.t('form.clear') }}
       </button>
 
     </div>
@@ -185,7 +187,7 @@
 
       <div class="message-preview">
 
-        <h4>Mensaje preparado</h4>
+        <h4>{{ i18n.t('form.prepared') }}</h4>
 
         <pre>{{ preparedMessage() }}</pre>
 
@@ -194,7 +196,7 @@
           class="btn btn-outline"
           (click)="copyMessage()"
         >
-          Copiar mensaje
+          {{ i18n.t('form.copy') }}
         </button>
 
       </div>
@@ -202,8 +204,7 @@
     }
 
     <p class="privacy-note">
-      Este formulario no almacena tus datos ni realiza
-      envíos automáticos.
+      {{ i18n.t('form.privacy') }}
     </p>
 
   </form>

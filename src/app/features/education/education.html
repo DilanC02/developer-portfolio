@@ -6,35 +6,43 @@
 
   <div class="card-icon" aria-hidden="true">
 
-    <svg viewBox="0 0 24 24" fill="none"
-      stroke="currentColor" stroke-width="1.7"
-      stroke-linecap="round" stroke-linejoin="round">
-
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.7"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
       <path d="m2 9 10-5 10 5-10 5L2 9Z"/>
       <path d="M6 11v6c3 4 9 4 12 0v-6"/>
       <path d="M22 9v7"/>
-
     </svg>
 
   </div>
 
-  <p class="card-label">MI FORMACIÓN</p>
+  <p class="card-label">
+    {{ i18n.t('education.label') }}
+  </p>
 
   <h3 id="education-title">
-    Formación académica
+    {{ i18n.t('education.title') }}
   </h3>
 
   <div class="education-details">
 
     <p class="degree">
-      {{ education.degree }}
+      {{ i18n.t('education.degree') }}
     </p>
 
     <p class="institution">
       {{ education.institution }}
     </p>
 
-    <p class="institution-description">
+    <p
+      class="institution-description"
+      lang="es"
+    >
       {{ education.fullName }}
     </p>
 
@@ -43,12 +51,18 @@
   <div class="education-footer">
 
     <span class="education-status">
-      <span class="status-dot" aria-hidden="true"></span>
-      {{ education.status }}
+
+      <span
+        class="status-dot"
+        aria-hidden="true"
+      ></span>
+
+      {{ i18n.t('education.status') }}
+
     </span>
 
     <span class="country">
-      {{ education.country }}
+      {{ i18n.t('common.country') }}
     </span>
 
   </div>
