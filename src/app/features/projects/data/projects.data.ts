@@ -29,6 +29,7 @@ export const PROJECTS: readonly Project[] = [
     ],
 
     repositoryUrl: 'https://github.com/DilanC02/developer-portfolio',
+    demoUrl: 'https://dilanc02.github.io/developer-portfolio/',
 
     featured: true,
   },
