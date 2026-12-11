@@ -5,13 +5,13 @@
 [![Deployment](https://github.com/DilanC02/developer-portfolio/actions/workflows/deploy.yml/badge.svg?branch=main)](https://github.com/DilanC02/developer-portfolio/actions/workflows/deploy.yml)
 
 [![Live Demo](https://img.shields.io/badge/Live-Demo-2563eb)](https://dilanc02.github.io/developer-portfolio/)
-![Version](https://img.shields.io/badge/version-0.9.0-blue)
+![Version](https://img.shields.io/badge/version-1.0.0-blue)
 ![Angular](https://img.shields.io/badge/Angular-22-DD0031)
 ![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6)
 ![SCSS](https://img.shields.io/badge/SCSS-Styles-CC6699)
-![Tests](https://img.shields.io/badge/tests-200%20passed-brightgreen)
-![Coverage](https://img.shields.io/badge/coverage-98.04%25-brightgreen)
-![Status](https://img.shields.io/badge/status-in%20development-orange)
+![Tests](https://img.shields.io/badge/tests-218%20passed-brightgreen)
+![Coverage](https://img.shields.io/badge/coverage-98.58%25-brightgreen)
+![Status](https://img.shields.io/badge/status-stable-brightgreen)
 
 ## Overview
 
@@ -43,6 +43,7 @@ Interested in software engineering, web development,
 application architecture and technological solutions.
 
 - GitHub: [DilanC02](https://github.com/DilanC02)
+- LinkedIn: [Dilan Calderón](https://www.linkedin.com/in/dilan-calder%C3%B3n-432053202/)
 - Country: Ecuador
 - University: ESPAM MFL
 
@@ -52,7 +53,7 @@ application architecture and technological solutions.
 
 - Personal introduction and professional avatar.
 - Academic background.
-- Technical skills and technologies.
+- Twelve technologies covering development, testing and deployment.
 - Professional interests and objectives.
 - Responsive Bento Grid layout.
 
@@ -74,8 +75,8 @@ application architecture and technological solutions.
 - Message preview generation.
 - Clipboard integration.
 - GitHub profile integration.
-- Optional email, LinkedIn and resume links.
-- Email client integration when configured.
+- Professional email and LinkedIn links; optional resume link (pending).
+- Email client integration with encoded mailto URLs and isolated navigation tests.
 
 The contact form operates on the client side.
 It does not automatically send emails or store messages
@@ -105,6 +106,14 @@ on a remote server.
 - Prettier code formatting.
 - Dependency vulnerability auditing.
 - Automated verification scripts.
+
+### SEO and Social Sharing
+
+- Static canonical URL, Open Graph and Twitter Card metadata.
+- ProfilePage and Person JSON-LD structured data.
+- Sitemap for the single public page.
+- Bilingual page title and description; static Spanish social metadata.
+- Reproducible social preview generation with Python and Pillow.
 
 ## Technology Stack
 
@@ -146,8 +155,10 @@ developer-portfolio/
 │   └── screenshots/
 ├── public/
 │   ├── images/
-│   └── favicon.svg
+│   ├── favicon.svg
+│   └── sitemap.xml
 ├── scripts/
+│   ├── generate_social_preview.py
 │   ├── optimize_images.py
 │   └── requirements.txt
 ├── src/
@@ -206,7 +217,7 @@ The project was developed and tested using:
 - Node.js 24.22.0
 - npm 11.19.1
 - Angular CLI 22.3.1
-- Python 3.13 for image optimization
+- Python 3.13 for image optimization and social preview generation
 
 ### Clone the Repository
 
@@ -243,11 +254,14 @@ http://localhost:4200
 | `npm run test:ci`         | Run tests without watch mode            |
 | `npm run test:coverage`   | Generate code coverage                  |
 | `npm run optimize:images` | Optimize source images                  |
+| `npm run generate:social` | Generate the social preview PNG         |
 | `npm run format`          | Format source code                      |
 | `npm run format:check`    | Validate code formatting                |
 | `npm run audit`           | Audit project dependencies              |
 | `npm run audit:prod`      | Audit production dependencies           |
 | `npm run verify`          | Run coverage, build and security checks |
+
+Generate the social preview after installing the Python requirements with `npm run generate:social`.
 
 ## Production Build
 
@@ -294,8 +308,8 @@ The application contains unit and component tests covering:
 
 | Metric                                             | Result |
 | -------------------------------------------------- | -----: |
-| Application version                                |  0.9.0 |
-| Automated tests passed                             |    200 |
+| Application version                                |  1.0.0 |
+| Automated tests passed                             |    218 |
 | Test files passed                                  |     18 |
 | Automated tests failed                             |      0 |
 | Sprint 07 local acceptance checks passed           |     16 |
@@ -303,14 +317,16 @@ The application contains unit and component tests covering:
 | Live demo integration checks passed                |      6 |
 | Formatting warnings                                |      0 |
 
+Sprint 09 manual checks: contact 10/10, profile and skills 12/12, SEO 10/10, GitHub profile configuration 7/7, final functional audit 31/31 (70/70 cumulative checks, including repeated checks).
+
 ### Code Coverage
 
 | Metric     | Required | Actual |
 | ---------- | -------: | -----: |
-| Statements |      95% | 98.26% |
-| Branches   |      90% | 93.97% |
-| Functions  |      95% | 97.59% |
-| Lines      |      95% | 98.04% |
+| Statements |      95% | 98.68% |
+| Branches   |      90% | 94.31% |
+| Functions  |      95% | 96.47% |
+| Lines      |      95% | 98.58% |
 
 Run the coverage report:
 
@@ -328,11 +344,11 @@ coverage/developer-portfolio/index.html
 
 | Metric          | Sprint 07 Baseline | Current |
 | --------------- | -----------------: | ------: |
-| Statements      |             91.64% |  98.26% |
-| Branches        |             84.94% |  93.97% |
-| Functions       |             81.92% |  97.59% |
-| Lines           |             91.31% |  98.04% |
-| Automated tests |                130 |     200 |
+| Statements      |             91.64% |  98.68% |
+| Branches        |             84.94% |  94.31% |
+| Functions       |             81.92% |  96.47% |
+| Lines           |             91.31% |  98.58% |
+| Automated tests |                130 |     218 |
 
 ### Verification Pipeline
 
@@ -370,8 +386,7 @@ using Python and Pillow.
 
 Original images remain available in `assets-source/`.
 
-Only optimized images are included in the production
-public image directory.
+The two optimized WebP images are included in production, alongside a separate 1200 × 630 PNG social preview (43,504 bytes).
 
 ### Reproduce Image Optimization
 
@@ -394,12 +409,26 @@ generates WebP versions for production.
 
 | Resource                |  Raw Size |
 | ----------------------- | --------: |
-| JavaScript              | 272.93 kB |
+| JavaScript              | 275.37 kB |
 | CSS                     |   4.20 kB |
-| Initial bundle          | 277.13 kB |
-| Estimated transfer size |  68.56 kB |
+| Initial bundle          | 279.57 kB |
+| Estimated transfer size |  69.11 kB |
 
-### Lighthouse Results
+### v1.0.0 Candidate Lighthouse Results
+
+Local production build, December 11, 2026:
+
+| Run    | Mobile performance | Desktop performance |
+| ------ | -----------------: | ------------------: |
+| 1      |                 94 |                  94 |
+| 2      |                 94 |                  95 |
+| 3      |                 90 |                  95 |
+| Median |                 94 |                  95 |
+| Mean   |              92.67 |               94.67 |
+
+Accessibility, Best Practices and SEO scored 100 in all six runs. Seven of eight median targets (95) were met; mobile performance of 94 was accepted as an exception. Public v1.0.0 results are pending.
+
+### Historical Lighthouse Results (Sprint 07)
 
 Local production-build audits conducted during Sprint 07
 reported the following results:
@@ -429,7 +458,7 @@ the final source formatting changes. Results may vary
 depending on hardware, browser, network conditions
 and hosting infrastructure.
 
-### Public Deployment Lighthouse Results
+### Historical Public Deployment Lighthouse Results (v0.9.0 preparation)
 
 Measured on December 11, 2026, before the final live-demo link change:
 
@@ -452,8 +481,7 @@ These laboratory measurements are not a guarantee of future performance.
 
 ## Screenshots
 
-The following screenshots document the visual evolution
-of the application across development iterations.
+The seven interface screenshots below are historical development captures, not screenshots of the final v1.0.0 interface. The social preview is the current release candidate asset.
 
 ### Dark Mode
 
@@ -483,6 +511,10 @@ of the application across development iterations.
 
 ![Mobile Experience](docs/screenshots/home-mobile.png)
 
+### Social Preview
+
+![Social preview](public/images/social-preview.png)
+
 ## Development Workflow
 
 The project follows an incremental development approach
@@ -504,10 +536,10 @@ including `feat`, `fix`, `perf`, `style` and `docs`.
 
 ## Continuous Integration and Deployment
 
-- `.github/workflows/ci.yml`: runs formatting checks, tests with coverage thresholds, production compilation, dependency audits and static asset checks on configured branch pushes and pull requests to `main`.
-- `.github/workflows/deploy.yml`: validates and builds the application for GitHub Pages, uploads the compiled artifact and deploys it from `main` after validation succeeds.
+- `.github/workflows/ci.yml`: runs formatting checks, tests with coverage thresholds, production compilation, dependency audits and static asset and SEO metadata checks on configured branch pushes and pull requests to `main`.
+- `.github/workflows/deploy.yml`: validates and builds the application for GitHub Pages, checks SEO assets and metadata, uploads the compiled artifact and deploys it from `main` after validation succeeds.
 - The Pages build uses `--base-href=/developer-portfolio/`; the conventional production build retains the root base path.
-- A branch protection rule has been created for `main`. Its enforcement is to be verified with the release pull request.
+- A branch protection rule exists for `main`; CI checks passed on the release candidate branch.
 
 ```bash
 npm run build:pages
@@ -517,22 +549,24 @@ Public URL: https://dilanc02.github.io/developer-portfolio/
 
 ## Roadmap
 
-| Version | Milestone                      | Status    |
-| ------- | ------------------------------ | --------- |
-| 0.1.0   | Project initialization         | Completed |
-| 0.2.0   | Main interface                 | Completed |
-| 0.3.0   | Professional profile           | Completed |
-| 0.4.0   | Project showcase               | Completed |
-| 0.5.0   | Contact section                | Completed |
-| 0.6.0   | User experience improvements   | Completed |
-| 0.7.0   | Performance and code quality   | Completed |
-| 0.9.0   | CI/CD and automated deployment | Current   |
-| 1.0.0   | First stable public release    | Planned   |
+| Version | Milestone                      | Status            |
+| ------- | ------------------------------ | ----------------- |
+| 0.1.0   | Project initialization         | Completed         |
+| 0.2.0   | Main interface                 | Completed         |
+| 0.3.0   | Professional profile           | Completed         |
+| 0.4.0   | Project showcase               | Completed         |
+| 0.5.0   | Contact section                | Completed         |
+| 0.6.0   | User experience improvements   | Completed         |
+| 0.7.0   | Performance and code quality   | Completed         |
+| 0.9.0   | CI/CD and automated deployment | Completed         |
+| 1.0.0   | First stable public release    | Release candidate |
+| 1.1.0   | Downloadable resume            | Planned           |
+| 1.2.0   | Additional real projects       | Planned           |
 
 ## Current Limitations
 
 - The contact form does not use a backend service.
-- Professional email and LinkedIn links are pending.
+- The mailto form requires a configured email client; messages are not sent automatically.
 - The downloadable resume is pending.
 - Additional real-world projects will be added over time.
 
