@@ -4,6 +4,7 @@ import { Header } from './layout/header/header';
 import { Hero } from './features/hero/hero';
 import { About } from './features/about/about';
 import { Projects } from './features/projects/projects';
+import { Contact } from './features/contact/contact';
 import { Footer } from './layout/footer/footer';
 
 @Component({
@@ -14,6 +15,7 @@ import { Footer } from './layout/footer/footer';
     Hero,
     About,
     Projects,
+    Contact,
     Footer
   ],
   templateUrl: './app.html',

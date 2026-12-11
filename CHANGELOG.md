@@ -9,17 +9,64 @@ El proyecto utiliza versionado semántico (SemVer).
 
 ### Planned
 
-- Sección de contacto.
-- Información profesional de contacto.
-- Descarga del currículum.
-- Enlaces a redes profesionales.
+- Sistema de temas oscuro y claro.
+- Persistencia de preferencias.
+- Internacionalización español e inglés.
+- Animaciones y transiciones.
+- Favicon personalizado.
+- Configuración del correo profesional.
+- Incorporación del currículum y LinkedIn.
+
+## [0.5.0] - 2026-12-10
+
+### Added
+
+- Módulo independiente de contacto.
+- Componente Contact.
+- Componente ContactForm.
+- Modelo de información profesional.
+- Modelo de mensajes de contacto.
+- Configuración centralizada de contacto.
+- Formularios reactivos mediante Angular Reactive Forms.
+- Validación de campos obligatorios.
+- Validación de correo electrónico.
+- Validación de longitud de campos.
+- Mensajes de validación.
+- Contador de caracteres.
+- Preparación de mensajes.
+- Copia de mensajes al portapapeles.
+- Restablecimiento del formulario.
+- Soporte configurable para enlaces mailto.
+- Soporte configurable para LinkedIn.
+- Soporte configurable para descarga de currículum.
+- Captura de la sección de contacto.
+- Trece nuevas pruebas automatizadas.
+
+### Changed
+
+- Actualización de la navegación principal.
+- Ajuste del punto de adaptación del menú móvil.
+- Integración del módulo de contacto.
+
+### Tested
+
+- 45 pruebas automatizadas aprobadas.
+- 11 archivos de pruebas aprobados.
+- Compilación de producción exitosa.
+- Bundle inicial de 241.99 kB.
+
+### Pending
+
+- Configuración del correo profesional.
+- Incorporación de LinkedIn.
+- Incorporación del currículum PDF.
 
 ## [0.4.0] - 2026-12-10
 
 ### Added
 
 - Módulo independiente de proyectos.
-- Interfaz TypeScript para los proyectos.
+- Modelo TypeScript de proyectos.
 - Catálogo centralizado de proyectos.
 - Componente ProjectCard reutilizable.
 - Filtros reactivos mediante Angular Signals.
@@ -30,7 +77,7 @@ El proyecto utiliza versionado semántico (SemVer).
 - Manejo de errores de imágenes.
 - Captura real del primer proyecto.
 - Enlaces a repositorios de GitHub.
-- Soporte para enlaces de demostración opcionales.
+- Soporte para demostraciones opcionales.
 - Nuevas pruebas automatizadas.
 
 ### Changed
@@ -38,7 +85,6 @@ El proyecto utiliza versionado semántico (SemVer).
 - Reemplazo de la sección provisional de proyectos.
 - Simplificación del componente principal.
 - Separación de responsabilidades.
-- Organización de estilos por componente.
 
 ### Tested
 
@@ -76,8 +122,7 @@ El proyecto utiliza versionado semántico (SemVer).
 
 ### Tested
 
-- 23 pruebas correspondientes a esta versión
-  verificadas en la preparación del Sprint 04.
+- 23 pruebas automatizadas aprobadas.
 
 ## [0.2.0] - 2026-12-10
 
@@ -99,8 +144,7 @@ El proyecto utiliza versionado semántico (SemVer).
 ### Changed
 
 - Reemplazo de la interfaz predeterminada de Angular.
-- Actualización del título de la aplicación.
-- Actualización de pruebas iniciales.
+- Actualización de las pruebas iniciales.
 
 ### Fixed
 
