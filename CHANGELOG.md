@@ -6,6 +6,56 @@ in this file.
 The project follows an incremental versioned development
 process.
 
+## [0.9.0] - 2026-12-11
+
+### Added
+
+- GitHub Actions continuous integration workflow for formatting, automated tests, coverage, builds, dependency audits and asset validation.
+- Automated GitHub Pages deployment workflow with separate build and deployment jobs.
+- `build:pages` npm script with the repository-specific Angular base path.
+- Public HTTPS portfolio and live demo link on the project card.
+- Automated test for the official live demo URL.
+- Dynamic CI and deployment badges and a live demo badge in the README.
+- Public deployment documentation and production Lighthouse measurements.
+- A branch protection rule for `main`.
+
+### Changed
+
+- Centralized Prettier configuration at the repository root.
+- Standardized line endings using `.gitattributes`.
+- Updated the optional demo link test to explicitly simulate a project without a demo.
+- Increased automated tests from 199 to 200.
+- Updated documentation for the public hosting and CI/CD architecture.
+
+### Quality Assurance
+
+| Metric                                      | Result |
+| ------------------------------------------- | -----: |
+| Automated tests passed                      |    200 |
+| Test files passed                           |     18 |
+| Initial public deployment acceptance checks |  10/10 |
+| Local demo integration checks               |    6/6 |
+| Statements                                  | 98.26% |
+| Branches                                    | 93.97% |
+| Functions                                   | 97.59% |
+| Lines                                       | 98.04% |
+| Formatting warnings                         |      0 |
+| npm audit vulnerabilities                   |      0 |
+
+### Performance
+
+- Initial production bundle: 277.13 kB (JavaScript 272.93 kB, CSS 4.20 kB).
+- Estimated transfer size: 68.56 kB.
+- Public Lighthouse performance medians: mobile 93, desktop 95 (three runs each).
+- Accessibility, Best Practices and SEO: 100 on both devices in the initial public audit.
+- Lighthouse measurements precede the live demo link change; mobile performance remains two points below the internal target of 95.
+
+### Deployment
+
+- Public URL: https://dilanc02.github.io/developer-portfolio/
+- Initial deployment and public acceptance checks completed.
+- Final release deployment and branch protection enforcement are to be verified after the release pull request.
+
 ## [0.7.0] - 2026-12-11
 
 ### Added

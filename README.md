@@ -1,10 +1,15 @@
 # Developer Portfolio — Dilan Calderón
 
-![Version](https://img.shields.io/badge/version-0.7.0-blue)
+[![Continuous Integration](https://github.com/DilanC02/developer-portfolio/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/DilanC02/developer-portfolio/actions/workflows/ci.yml)
+
+[![Deployment](https://github.com/DilanC02/developer-portfolio/actions/workflows/deploy.yml/badge.svg?branch=main)](https://github.com/DilanC02/developer-portfolio/actions/workflows/deploy.yml)
+
+[![Live Demo](https://img.shields.io/badge/Live-Demo-2563eb)](https://dilanc02.github.io/developer-portfolio/)
+![Version](https://img.shields.io/badge/version-0.9.0-blue)
 ![Angular](https://img.shields.io/badge/Angular-22-DD0031)
 ![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6)
 ![SCSS](https://img.shields.io/badge/SCSS-Styles-CC6699)
-![Tests](https://img.shields.io/badge/tests-199%20passed-brightgreen)
+![Tests](https://img.shields.io/badge/tests-200%20passed-brightgreen)
 ![Coverage](https://img.shields.io/badge/coverage-98.04%25-brightgreen)
 ![Status](https://img.shields.io/badge/status-in%20development-orange)
 
@@ -21,6 +26,12 @@ automated testing and web performance.
 It is being developed incrementally through versioned
 iterations, following professional software development
 and version control practices.
+
+## Live Demo
+
+[Visit the published portfolio](https://dilanc02.github.io/developer-portfolio/).
+
+Hosted on GitHub Pages over HTTPS, with automated deployment from `main`.
 
 ## About the Developer
 
@@ -51,7 +62,7 @@ application architecture and technological solutions.
 - Technology and category filters.
 - Expandable project descriptions.
 - Repository links.
-- Optional live demonstration links.
+- Optional live demonstration links, including the deployed portfolio.
 - Project status indicators.
 - Image loading fallback.
 - Optimized WebP project previews.
@@ -97,24 +108,26 @@ on a remote server.
 
 ## Technology Stack
 
-| Technology | Purpose |
-| --- | --- |
-| Angular 22 | Frontend framework |
-| TypeScript 6 | Application development |
-| HTML5 | Semantic structure |
-| SCSS | Responsive styling and design system |
-| Angular Signals | Reactive state management |
-| Angular Reactive Forms | Form management |
-| RxJS | Reactive programming support |
-| Vitest 5 | Automated testing |
-| V8 Coverage | Code coverage reporting |
-| jsdom | DOM testing environment |
-| Prettier | Code formatting |
-| Python | Image optimization |
-| Pillow | Image processing |
-| Git | Version control |
-| GitHub | Repository management |
-| Lighthouse | Web quality auditing |
+| Technology             | Purpose                               |
+| ---------------------- | ------------------------------------- |
+| Angular 22             | Frontend framework                    |
+| TypeScript 6           | Application development               |
+| HTML5                  | Semantic structure                    |
+| SCSS                   | Responsive styling and design system  |
+| Angular Signals        | Reactive state management             |
+| Angular Reactive Forms | Form management                       |
+| RxJS                   | Reactive programming support          |
+| Vitest 5               | Automated testing                     |
+| V8 Coverage            | Code coverage reporting               |
+| jsdom                  | DOM testing environment               |
+| Prettier               | Code formatting                       |
+| Python                 | Image optimization                    |
+| Pillow                 | Image processing                      |
+| Git                    | Version control                       |
+| GitHub                 | Repository management                 |
+| GitHub Actions         | Continuous integration and deployment |
+| GitHub Pages           | Public static hosting                 |
+| Lighthouse             | Web quality auditing                  |
 
 ## Application Architecture
 
@@ -123,6 +136,10 @@ with standalone Angular components.
 
 ```text
 developer-portfolio/
+├── .github/
+│   └── workflows/
+│       ├── ci.yml
+│       └── deploy.yml
 ├── assets-source/
 │   └── images/
 ├── docs/
@@ -155,9 +172,10 @@ developer-portfolio/
 │   ├── index.html
 │   ├── main.ts
 │   └── styles.scss
+├── .gitattributes
 ├── .gitignore
 ├── .prettierignore
-├── .prettierrc.json
+├── .prettierrc
 ├── angular.json
 ├── package.json
 ├── package-lock.json
@@ -167,16 +185,17 @@ developer-portfolio/
 
 ### Architecture Responsibilities
 
-| Layer | Responsibility |
-| --- | --- |
-| Core | Global services and internationalization |
-| Features | Independent portfolio sections |
-| Layout | Navigation and page structure |
-| Shared | Reusable components and directives |
-| Public | Production-ready static resources |
-| Assets Source | Original, unoptimized images |
-| Scripts | Development automation |
-| Docs | Project documentation and screenshots |
+| Layer         | Responsibility                           |
+| ------------- | ---------------------------------------- |
+| Core          | Global services and internationalization |
+| Features      | Independent portfolio sections           |
+| Layout        | Navigation and page structure            |
+| Shared        | Reusable components and directives       |
+| Public        | Production-ready static resources        |
+| Assets Source | Original, unoptimized images             |
+| Scripts       | Development automation                   |
+| Docs          | Project documentation and screenshots    |
+| Workflows     | Automated quality checks and deployment  |
 
 ## Getting Started
 
@@ -214,20 +233,21 @@ http://localhost:4200
 
 ## Available Scripts
 
-| Command | Description |
-| --- | --- |
-| `npm start` | Start the development server |
-| `npm run build` | Build the application |
-| `npm run build:prod` | Generate a production build |
-| `npm test` | Run automated tests |
-| `npm run test:ci` | Run tests without watch mode |
-| `npm run test:coverage` | Generate code coverage |
-| `npm run optimize:images` | Optimize source images |
-| `npm run format` | Format source code |
-| `npm run format:check` | Validate code formatting |
-| `npm run audit` | Audit project dependencies |
-| `npm run audit:prod` | Audit production dependencies |
-| `npm run verify` | Run coverage, build and security checks |
+| Command                   | Description                             |
+| ------------------------- | --------------------------------------- |
+| `npm start`               | Start the development server            |
+| `npm run build`           | Build the application                   |
+| `npm run build:prod`      | Generate a production build             |
+| `npm run build:pages`     | Build for the GitHub Pages subdirectory |
+| `npm test`                | Run automated tests                     |
+| `npm run test:ci`         | Run tests without watch mode            |
+| `npm run test:coverage`   | Generate code coverage                  |
+| `npm run optimize:images` | Optimize source images                  |
+| `npm run format`          | Format source code                      |
+| `npm run format:check`    | Validate code formatting                |
+| `npm run audit`           | Audit project dependencies              |
+| `npm run audit:prod`      | Audit production dependencies           |
+| `npm run verify`          | Run coverage, build and security checks |
 
 ## Production Build
 
@@ -272,23 +292,25 @@ The application contains unit and component tests covering:
 
 ### Test Results
 
-| Metric | Result |
-| --- | ---: |
-| Application version | 0.7.0 |
-| Automated tests passed | 199 |
-| Test files passed | 18 |
-| Automated tests failed | 0 |
-| Manual acceptance checks passed | 16 |
-| Formatting warnings | 0 |
+| Metric                                             | Result |
+| -------------------------------------------------- | -----: |
+| Application version                                |  0.9.0 |
+| Automated tests passed                             |    200 |
+| Test files passed                                  |     18 |
+| Automated tests failed                             |      0 |
+| Sprint 07 local acceptance checks passed           |     16 |
+| Initial public deployment acceptance checks passed |     10 |
+| Live demo integration checks passed                |      6 |
+| Formatting warnings                                |      0 |
 
 ### Code Coverage
 
-| Metric | Required | Actual |
-| --- | ---: | ---: |
-| Statements | 95% | 98.26% |
-| Branches | 90% | 93.97% |
-| Functions | 95% | 97.59% |
-| Lines | 95% | 98.04% |
+| Metric     | Required | Actual |
+| ---------- | -------: | -----: |
+| Statements |      95% | 98.26% |
+| Branches   |      90% | 93.97% |
+| Functions  |      95% | 97.59% |
+| Lines      |      95% | 98.04% |
 
 Run the coverage report:
 
@@ -304,13 +326,13 @@ coverage/developer-portfolio/index.html
 
 ### Coverage Evolution
 
-| Metric | Sprint 07 Baseline | Current |
-| --- | ---: | ---: |
-| Statements | 91.64% | 98.26% |
-| Branches | 84.94% | 93.97% |
-| Functions | 81.92% | 97.59% |
-| Lines | 91.31% | 98.04% |
-| Automated tests | 130 | 199 |
+| Metric          | Sprint 07 Baseline | Current |
+| --------------- | -----------------: | ------: |
+| Statements      |             91.64% |  98.26% |
+| Branches        |             84.94% |  93.97% |
+| Functions       |             81.92% |  97.59% |
+| Lines           |             91.31% |  98.04% |
+| Automated tests |                130 |     200 |
 
 ### Verification Pipeline
 
@@ -340,11 +362,11 @@ application security vulnerabilities.
 Production images are generated from original PNG assets
 using Python and Pillow.
 
-| Image | Original | Optimized | Reduction |
-| --- | ---: | ---: | ---: |
-| Professional avatar | 1,823,402 B | 48,804 B | 97.32% |
-| Project preview | 437,311 B | 39,224 B | 91.03% |
-| Total | 2,260,713 B | 88,028 B | 96.11% |
+| Image               |    Original | Optimized | Reduction |
+| ------------------- | ----------: | --------: | --------: |
+| Professional avatar | 1,823,402 B |  48,804 B |    97.32% |
+| Project preview     |   437,311 B |  39,224 B |    91.03% |
+| Total               | 2,260,713 B |  88,028 B |    96.11% |
 
 Original images remain available in `assets-source/`.
 
@@ -370,34 +392,34 @@ generates WebP versions for production.
 
 ### Production Bundle
 
-| Resource | Raw Size |
-| --- | ---: |
-| JavaScript | 272.87 kB |
-| CSS | 4.20 kB |
-| Initial bundle | 277.07 kB |
-| Estimated transfer size | 68.52 kB |
+| Resource                |  Raw Size |
+| ----------------------- | --------: |
+| JavaScript              | 272.93 kB |
+| CSS                     |   4.20 kB |
+| Initial bundle          | 277.13 kB |
+| Estimated transfer size |  68.56 kB |
 
 ### Lighthouse Results
 
 Local production-build audits conducted during Sprint 07
 reported the following results:
 
-| Category | Mobile | Desktop |
-| --- | ---: | ---: |
-| Performance (median) | 100 | 100 |
-| Accessibility | 100 | 100 |
-| Best Practices | 100 | 100 |
-| SEO | 100 | 100 |
+| Category             | Mobile | Desktop |
+| -------------------- | -----: | ------: |
+| Performance (median) |    100 |     100 |
+| Accessibility        |    100 |     100 |
+| Best Practices       |    100 |     100 |
+| SEO                  |    100 |     100 |
 
 Repeated performance measurements:
 
-| Run | Mobile | Desktop |
-| --- | ---: | ---: |
-| 1 | 95 | 91 |
-| 2 | 100 | 100 |
-| 3 | 100 | 100 |
-| Median | 100 | 100 |
-| Mean | 98.33 | 97.00 |
+| Run    | Mobile | Desktop |
+| ------ | -----: | ------: |
+| 1      |     95 |      91 |
+| 2      |    100 |     100 |
+| 3      |    100 |     100 |
+| Median |    100 |     100 |
+| Mean   |  98.33 |   97.00 |
 
 The accessibility, best practices and SEO scores were
 recorded in a separate audit.
@@ -406,6 +428,27 @@ These are local laboratory measurements obtained before
 the final source formatting changes. Results may vary
 depending on hardware, browser, network conditions
 and hosting infrastructure.
+
+### Public Deployment Lighthouse Results
+
+Measured on December 11, 2026, before the final live-demo link change:
+
+| Category                           | Mobile | Desktop |
+| ---------------------------------- | -----: | ------: |
+| Performance (median of three runs) |     93 |      95 |
+| Accessibility                      |    100 |     100 |
+| Best Practices                     |    100 |     100 |
+| SEO                                |    100 |     100 |
+
+| Performance run | Mobile | Desktop |
+| --------------- | -----: | ------: |
+| 1               |     93 |      95 |
+| 2               |     93 |      95 |
+| 3               |     94 |      95 |
+
+Accessibility, Best Practices and SEO were measured in the initial public audit.
+The mobile performance median is two points below the internal target of 95.
+These laboratory measurements are not a guarantee of future performance.
 
 ## Screenshots
 
@@ -459,28 +502,39 @@ The workflow includes:
 Commit messages follow a conventional prefix structure,
 including `feat`, `fix`, `perf`, `style` and `docs`.
 
+## Continuous Integration and Deployment
+
+- `.github/workflows/ci.yml`: runs formatting checks, tests with coverage thresholds, production compilation, dependency audits and static asset checks on configured branch pushes and pull requests to `main`.
+- `.github/workflows/deploy.yml`: validates and builds the application for GitHub Pages, uploads the compiled artifact and deploys it from `main` after validation succeeds.
+- The Pages build uses `--base-href=/developer-portfolio/`; the conventional production build retains the root base path.
+- A branch protection rule has been created for `main`. Its enforcement is to be verified with the release pull request.
+
+```bash
+npm run build:pages
+```
+
+Public URL: https://dilanc02.github.io/developer-portfolio/
+
 ## Roadmap
 
-| Version | Milestone | Status |
-| --- | --- | --- |
-| 0.1.0 | Project initialization | Completed |
-| 0.2.0 | Main interface | Completed |
-| 0.3.0 | Professional profile | Completed |
-| 0.4.0 | Project showcase | Completed |
-| 0.5.0 | Contact section | Completed |
-| 0.6.0 | User experience improvements | Completed |
-| 0.7.0 | Performance and code quality | Current |
-| 0.9.0 | CI/CD and automated deployment | Planned |
-| 1.0.0 | First stable public release | Planned |
+| Version | Milestone                      | Status    |
+| ------- | ------------------------------ | --------- |
+| 0.1.0   | Project initialization         | Completed |
+| 0.2.0   | Main interface                 | Completed |
+| 0.3.0   | Professional profile           | Completed |
+| 0.4.0   | Project showcase               | Completed |
+| 0.5.0   | Contact section                | Completed |
+| 0.6.0   | User experience improvements   | Completed |
+| 0.7.0   | Performance and code quality   | Completed |
+| 0.9.0   | CI/CD and automated deployment | Current   |
+| 1.0.0   | First stable public release    | Planned   |
 
 ## Current Limitations
 
-- The public deployment is pending.
 - The contact form does not use a backend service.
 - Professional email and LinkedIn links are pending.
 - The downloadable resume is pending.
 - Additional real-world projects will be added over time.
-- GitHub Actions integration is planned for a future version.
 
 ## Version History
 
