@@ -1,38 +1,25 @@
-import {
-  Component,
-  computed,
-  inject,
-  signal
-} from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 
 import {
   AbstractControl,
   NonNullableFormBuilder,
   ReactiveFormsModule,
   ValidationErrors,
-  Validators
+  Validators,
 } from '@angular/forms';
 
 import { CONTACT_PROFILE } from '../../data/contact.data';
 import { ContactMessage } from '../../models/contact.model';
 
-import {
-  Language
-} from '../../../../core/services/language';
+import { Language } from '../../../../core/services/language';
 
-import {
-  TranslationKey
-} from '../../../../core/i18n/translations';
+import { TranslationKey } from '../../../../core/i18n/translations';
 
 function trimmedMinLength(minimum: number) {
-  return (
-    control: AbstractControl
-  ): ValidationErrors | null => {
+  return (control: AbstractControl): ValidationErrors | null => {
     const value = String(control.value ?? '').trim();
 
-    return value.length >= minimum
-      ? null
-      : { trimmedMinLength: true };
+    return value.length >= minimum ? null : { trimmedMinLength: true };
   };
 }
 
@@ -41,7 +28,7 @@ function trimmedMinLength(minimum: number) {
   standalone: true,
   imports: [ReactiveFormsModule],
   templateUrl: './contact-form.html',
-  styleUrl: './contact-form.scss'
+  styleUrl: './contact-form.scss',
 })
 export class ContactForm {
   private readonly fb = inject(NonNullableFormBuilder);
@@ -50,11 +37,9 @@ export class ContactForm {
 
   protected readonly profile = CONTACT_PROFILE;
 
-  private readonly feedbackKey =
-    signal<TranslationKey | null>(null);
+  private readonly feedbackKey = signal<TranslationKey | null>(null);
 
-  private readonly submittedData =
-    signal<ContactMessage | null>(null);
+  private readonly submittedData = signal<ContactMessage | null>(null);
 
   protected readonly feedback = computed(() => {
     const key = this.feedbackKey();
@@ -72,46 +57,18 @@ export class ContactForm {
     return [
       `${this.i18n.t('form.subject')}: ${data.subject}`,
       '',
-      this.createMessageBody(data)
+      this.createMessageBody(data),
     ].join('\n');
   });
 
   protected readonly contactForm = this.fb.group({
-    name: [
-      '',
-      [
-        Validators.required,
-        trimmedMinLength(3),
-        Validators.maxLength(80)
-      ]
-    ],
+    name: ['', [Validators.required, trimmedMinLength(3), Validators.maxLength(80)]],
 
-    email: [
-      '',
-      [
-        Validators.required,
-        Validators.email,
-        Validators.maxLength(120)
-      ]
-    ],
+    email: ['', [Validators.required, Validators.email, Validators.maxLength(120)]],
 
-    subject: [
-      '',
-      [
-        Validators.required,
-        trimmedMinLength(5),
-        Validators.maxLength(100)
-      ]
-    ],
+    subject: ['', [Validators.required, trimmedMinLength(5), Validators.maxLength(100)]],
 
-    message: [
-      '',
-      [
-        Validators.required,
-        trimmedMinLength(15),
-        Validators.maxLength(1500)
-      ]
-    ]
+    message: ['', [Validators.required, trimmedMinLength(15), Validators.maxLength(1500)]],
   });
 
   protected get controls() {
@@ -129,7 +86,7 @@ export class ContactForm {
       `${this.i18n.t('form.senderName')}: ${data.name}`,
       `${this.i18n.t('form.senderEmail')}: ${data.email}`,
       '',
-      data.message
+      data.message,
     ].join('\n');
   }
 
@@ -150,7 +107,7 @@ export class ContactForm {
       name: raw.name.trim(),
       email: raw.email.trim(),
       subject: raw.subject.trim(),
-      message: raw.message.trim()
+      message: raw.message.trim(),
     };
 
     this.submittedData.set(data);
@@ -163,13 +120,9 @@ export class ContactForm {
 
     const subject = encodeURIComponent(data.subject);
 
-    const body = encodeURIComponent(
-      this.createMessageBody(data)
-    );
+    const body = encodeURIComponent(this.createMessageBody(data));
 
-    const mailto =
-      `mailto:${this.profile.email}` +
-      `?subject=${subject}&body=${body}`;
+    const mailto = `mailto:${this.profile.email}` + `?subject=${subject}&body=${body}`;
 
     this.feedbackKey.set('form.completeSending');
 

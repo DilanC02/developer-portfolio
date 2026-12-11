@@ -1,20 +1,12 @@
-import {
-  ComponentFixture,
-  TestBed
-} from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { signal } from '@angular/core';
 
 import { Header } from './header';
 
-import {
-  Language
-} from '../../core/services/language';
+import { Language } from '../../core/services/language';
 
-import {
-  Scroll,
-  SectionId
-} from '../../core/services/scroll';
+import { Scroll, SectionId } from '../../core/services/scroll';
 
 describe('Header', () => {
   let component: Header;
@@ -28,7 +20,7 @@ describe('Header', () => {
 
   const scrollMock = {
     activeSection: activeSection.asReadonly(),
-    progress: progress.asReadonly()
+    progress: progress.asReadonly(),
   };
 
   beforeEach(async () => {
@@ -43,9 +35,9 @@ describe('Header', () => {
       providers: [
         {
           provide: Scroll,
-          useValue: scrollMock
-        }
-      ]
+          useValue: scrollMock,
+        },
+      ],
     }).compileComponents();
 
     language = TestBed.inject(Language);
@@ -67,19 +59,13 @@ describe('Header', () => {
 
     document.documentElement.lang = 'es';
 
-    document.documentElement.removeAttribute(
-      'data-theme'
-    );
+    document.documentElement.removeAttribute('data-theme');
 
-    document.documentElement.style.removeProperty(
-      'color-scheme'
-    );
+    document.documentElement.style.removeProperty('color-scheme');
   });
 
   function getMenuButton(): HTMLButtonElement {
-    const button = element.querySelector<HTMLButtonElement>(
-      'button[aria-expanded]'
-    );
+    const button = element.querySelector<HTMLButtonElement>('button[aria-expanded]');
 
     if (!button) {
       throw new Error('Menu button not found');
@@ -88,17 +74,11 @@ describe('Header', () => {
     return button;
   }
 
-  function getNavigationLink(
-    section: SectionId
-  ): HTMLAnchorElement {
-    const link = element.querySelector<HTMLAnchorElement>(
-      `a[href="#${section}"]`
-    );
+  function getNavigationLink(section: SectionId): HTMLAnchorElement {
+    const link = element.querySelector<HTMLAnchorElement>(`a[href="#${section}"]`);
 
     if (!link) {
-      throw new Error(
-        `Navigation link not found: ${section}`
-      );
+      throw new Error(`Navigation link not found: ${section}`);
     }
 
     return link;
@@ -115,32 +95,24 @@ describe('Header', () => {
       'habilidades',
       'educacion',
       'proyectos',
-      'contacto'
+      'contacto',
     ];
 
     for (const section of sections) {
-      expect(
-        getNavigationLink(section)
-      ).toBeTruthy();
+      expect(getNavigationLink(section)).toBeTruthy();
     }
   });
 
   it('should include the theme selector', () => {
-    expect(
-      element.querySelector('app-theme-toggle')
-    ).toBeTruthy();
+    expect(element.querySelector('app-theme-toggle')).toBeTruthy();
   });
 
   it('should include the language selector', () => {
-    expect(
-      element.querySelector('app-language-toggle')
-    ).toBeTruthy();
+    expect(element.querySelector('app-language-toggle')).toBeTruthy();
   });
 
   it('should keep the mobile menu closed initially', () => {
-    expect(
-      getMenuButton().getAttribute('aria-expanded')
-    ).toBe('false');
+    expect(getMenuButton().getAttribute('aria-expanded')).toBe('false');
   });
 
   it('should open the mobile menu', () => {
@@ -150,9 +122,7 @@ describe('Header', () => {
 
     fixture.detectChanges();
 
-    expect(
-      button.getAttribute('aria-expanded')
-    ).toBe('true');
+    expect(button.getAttribute('aria-expanded')).toBe('true');
   });
 
   it('should close the mobile menu', () => {
@@ -164,9 +134,7 @@ describe('Header', () => {
     button.click();
     fixture.detectChanges();
 
-    expect(
-      button.getAttribute('aria-expanded')
-    ).toBe('false');
+    expect(button.getAttribute('aria-expanded')).toBe('false');
   });
 
   it('should close the menu after selecting a section', () => {
@@ -178,19 +146,13 @@ describe('Header', () => {
 
     const link = getNavigationLink('proyectos');
 
-    link.addEventListener(
-      'click',
-      event => event.preventDefault(),
-      { once: true }
-    );
+    link.addEventListener('click', (event) => event.preventDefault(), { once: true });
 
     link.click();
 
     fixture.detectChanges();
 
-    expect(
-      button.getAttribute('aria-expanded')
-    ).toBe('false');
+    expect(button.getAttribute('aria-expanded')).toBe('false');
   });
 
   it('should highlight the active section', () => {
@@ -200,13 +162,9 @@ describe('Header', () => {
 
     const link = getNavigationLink('proyectos');
 
-    expect(
-      link.classList.contains('active')
-    ).toBe(true);
+    expect(link.classList.contains('active')).toBe(true);
 
-    expect(
-      link.getAttribute('aria-current')
-    ).toBe('location');
+    expect(link.getAttribute('aria-current')).toBe('location');
   });
 
   it('should remove the previous active section', () => {
@@ -216,15 +174,9 @@ describe('Header', () => {
     activeSection.set('contacto');
     fixture.detectChanges();
 
-    expect(
-      getNavigationLink('proyectos')
-        .classList.contains('active')
-    ).toBe(false);
+    expect(getNavigationLink('proyectos').classList.contains('active')).toBe(false);
 
-    expect(
-      getNavigationLink('contacto')
-        .classList.contains('active')
-    ).toBe(true);
+    expect(getNavigationLink('contacto').classList.contains('active')).toBe(true);
   });
 
   it('should update the reading progress', () => {
@@ -232,9 +184,7 @@ describe('Header', () => {
 
     fixture.detectChanges();
 
-    const bar = element.querySelector<HTMLElement>(
-      '.scroll-progress-bar'
-    );
+    const bar = element.querySelector<HTMLElement>('.scroll-progress-bar');
 
     expect(bar?.style.width).toBe('65%');
   });
@@ -244,13 +194,9 @@ describe('Header', () => {
 
     fixture.detectChanges();
 
-    expect(
-      getNavigationLink('proyectos').textContent
-    ).toContain('Projects');
+    expect(getNavigationLink('proyectos').textContent).toContain('Projects');
 
-    expect(
-      getNavigationLink('contacto').textContent
-    ).toContain('Contact');
+    expect(getNavigationLink('contacto').textContent).toContain('Contact');
   });
 
   it('should translate the mobile menu label', () => {
@@ -260,16 +206,12 @@ describe('Header', () => {
 
     const button = getMenuButton();
 
-    expect(
-      button.getAttribute('aria-label')
-    ).toBe('Open menu');
+    expect(button.getAttribute('aria-label')).toBe('Open menu');
 
     button.click();
 
     fixture.detectChanges();
 
-    expect(
-      button.getAttribute('aria-label')
-    ).toBe('Close menu');
+    expect(button.getAttribute('aria-label')).toBe('Close menu');
   });
 });

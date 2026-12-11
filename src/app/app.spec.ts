@@ -4,7 +4,7 @@ import { App } from './app';
 describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [App]
+      imports: [App],
     }).compileComponents();
   });
 
@@ -23,8 +23,7 @@ describe('App', () => {
 
     const element: HTMLElement = fixture.nativeElement;
 
-    expect(element.querySelector('h1')?.textContent)
-      .toContain('Dilan Calderón');
+    expect(element.querySelector('h1')?.textContent).toContain('Dilan Calderón');
   });
 
   it('should render the header', () => {
@@ -33,8 +32,7 @@ describe('App', () => {
 
     const element: HTMLElement = fixture.nativeElement;
 
-    expect(element.querySelector('app-header'))
-      .toBeTruthy();
+    expect(element.querySelector('app-header')).toBeTruthy();
   });
 
   it('should render the hero section', () => {
@@ -43,8 +41,7 @@ describe('App', () => {
 
     const element: HTMLElement = fixture.nativeElement;
 
-    expect(element.querySelector('app-hero'))
-      .toBeTruthy();
+    expect(element.querySelector('app-hero')).toBeTruthy();
   });
 
   it('should render the footer', () => {
@@ -53,8 +50,7 @@ describe('App', () => {
 
     const element: HTMLElement = fixture.nativeElement;
 
-    expect(element.querySelector('app-footer'))
-      .toBeTruthy();
+    expect(element.querySelector('app-footer')).toBeTruthy();
   });
 
   it('should provide a projects section', () => {
@@ -63,7 +59,6 @@ describe('App', () => {
 
     const element: HTMLElement = fixture.nativeElement;
 
-    expect(element.querySelector('#proyectos'))
-      .toBeTruthy();
+    expect(element.querySelector('#proyectos')).toBeTruthy();
   });
 });

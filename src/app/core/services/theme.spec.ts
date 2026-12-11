@@ -9,11 +9,8 @@ describe('Theme', () => {
 
   const storageKey = 'portfolio-theme';
 
-  function createSystemPreference(
-    matches: boolean
-  ) {
-    const listeners =
-      new Set<(event: MediaQueryListEvent) => void>();
+  function createSystemPreference(matches: boolean) {
+    const listeners = new Set<(event: MediaQueryListEvent) => void>();
 
     const mediaQuery = {
       matches,
@@ -22,39 +19,26 @@ describe('Theme', () => {
 
       onchange: null,
 
-      addEventListener: vi.fn(
-        (
-          type: string,
-          listener: (event: MediaQueryListEvent) => void
-        ) => {
-          if (type === 'change') {
-            listeners.add(listener);
-          }
+      addEventListener: vi.fn((type: string, listener: (event: MediaQueryListEvent) => void) => {
+        if (type === 'change') {
+          listeners.add(listener);
         }
-      ),
+      }),
 
-      removeEventListener: vi.fn(
-        (
-          type: string,
-          listener: (event: MediaQueryListEvent) => void
-        ) => {
-          if (type === 'change') {
-            listeners.delete(listener);
-          }
+      removeEventListener: vi.fn((type: string, listener: (event: MediaQueryListEvent) => void) => {
+        if (type === 'change') {
+          listeners.delete(listener);
         }
-      ),
+      }),
 
       addListener: vi.fn(),
 
       removeListener: vi.fn(),
 
-      dispatchEvent: vi.fn()
+      dispatchEvent: vi.fn(),
     };
 
-    vi.stubGlobal(
-      'matchMedia',
-      vi.fn().mockReturnValue(mediaQuery)
-    );
+    vi.stubGlobal('matchMedia', vi.fn().mockReturnValue(mediaQuery));
 
     return {
       mediaQuery,
@@ -62,18 +46,16 @@ describe('Theme', () => {
       changePreference(dark: boolean): void {
         mediaQuery.matches = dark;
 
-        const event = new Event(
-          'change'
-        ) as MediaQueryListEvent;
+        const event = new Event('change') as MediaQueryListEvent;
 
         Object.defineProperty(event, 'matches', {
-          value: dark
+          value: dark,
         });
 
         for (const listener of listeners) {
           listener(event);
         }
-      }
+      },
     };
   }
 
@@ -93,13 +75,9 @@ describe('Theme', () => {
 
     localStorage.removeItem(storageKey);
 
-    document.documentElement.removeAttribute(
-      'data-theme'
-    );
+    document.documentElement.removeAttribute('data-theme');
 
-    document.documentElement.style.removeProperty(
-      'color-scheme'
-    );
+    document.documentElement.style.removeProperty('color-scheme');
   });
 
   it('should create the service', () => {
@@ -115,18 +93,14 @@ describe('Theme', () => {
 
     expect(service.mode()).toBe('light');
 
-    expect(
-      service.resolvedTheme()
-    ).toBe('light');
+    expect(service.resolvedTheme()).toBe('light');
   });
 
   it('should enable dark mode', () => {
     service.setMode('light');
     service.setMode('dark');
 
-    expect(
-      service.resolvedTheme()
-    ).toBe('dark');
+    expect(service.resolvedTheme()).toBe('dark');
   });
 
   it('should toggle between light and dark', () => {
@@ -146,9 +120,7 @@ describe('Theme', () => {
 
     expect(service.mode()).toBe('system');
 
-    expect(['light', 'dark']).toContain(
-      service.resolvedTheme()
-    );
+    expect(['light', 'dark']).toContain(service.resolvedTheme());
   });
 
   it('should apply the theme to the document', () => {
@@ -156,11 +128,7 @@ describe('Theme', () => {
 
     TestBed.tick();
 
-    expect(
-      document.documentElement.getAttribute(
-        'data-theme'
-      )
-    ).toBe('light');
+    expect(document.documentElement.getAttribute('data-theme')).toBe('light');
   });
 
   it('should save the theme preference', () => {
@@ -168,45 +136,31 @@ describe('Theme', () => {
 
     TestBed.tick();
 
-    expect(
-      localStorage.getItem(storageKey)
-    ).toBe('light');
+    expect(localStorage.getItem(storageKey)).toBe('light');
   });
 
   it('should restore a saved preference', () => {
     TestBed.resetTestingModule();
 
-    localStorage.setItem(
-      storageKey,
-      'light'
-    );
+    localStorage.setItem(storageKey, 'light');
 
     TestBed.configureTestingModule({});
 
-    const restoredService =
-      TestBed.inject(Theme);
+    const restoredService = TestBed.inject(Theme);
 
-    expect(
-      restoredService.mode()
-    ).toBe('light');
+    expect(restoredService.mode()).toBe('light');
   });
 
   it('should ignore an invalid stored theme', () => {
     TestBed.resetTestingModule();
 
-    localStorage.setItem(
-      storageKey,
-      'invalid'
-    );
+    localStorage.setItem(storageKey, 'invalid');
 
     TestBed.configureTestingModule({});
 
-    const restoredService =
-      TestBed.inject(Theme);
+    const restoredService = TestBed.inject(Theme);
 
-    expect(
-      restoredService.mode()
-    ).toBe('dark');
+    expect(restoredService.mode()).toBe('dark');
   });
 
   it('should use the light system preference', () => {
@@ -220,9 +174,7 @@ describe('Theme', () => {
 
     service.setMode('system');
 
-    expect(
-      service.resolvedTheme()
-    ).toBe('light');
+    expect(service.resolvedTheme()).toBe('light');
   });
 
   it('should use the dark system preference', () => {
@@ -236,16 +188,13 @@ describe('Theme', () => {
 
     service.setMode('system');
 
-    expect(
-      service.resolvedTheme()
-    ).toBe('dark');
+    expect(service.resolvedTheme()).toBe('dark');
   });
 
   it('should react to system preference changes', () => {
     TestBed.resetTestingModule();
 
-    const system =
-      createSystemPreference(false);
+    const system = createSystemPreference(false);
 
     TestBed.configureTestingModule({});
 
@@ -253,28 +202,21 @@ describe('Theme', () => {
 
     service.setMode('system');
 
-    expect(
-      service.resolvedTheme()
-    ).toBe('light');
+    expect(service.resolvedTheme()).toBe('light');
 
     system.changePreference(true);
 
-    expect(
-      service.resolvedTheme()
-    ).toBe('dark');
+    expect(service.resolvedTheme()).toBe('dark');
 
     system.changePreference(false);
 
-    expect(
-      service.resolvedTheme()
-    ).toBe('light');
+    expect(service.resolvedTheme()).toBe('light');
   });
 
   it('should preserve manual mode after system changes', () => {
     TestBed.resetTestingModule();
 
-    const system =
-      createSystemPreference(false);
+    const system = createSystemPreference(false);
 
     TestBed.configureTestingModule({});
 
@@ -286,30 +228,23 @@ describe('Theme', () => {
 
     expect(service.mode()).toBe('light');
 
-    expect(
-      service.resolvedTheme()
-    ).toBe('light');
+    expect(service.resolvedTheme()).toBe('light');
   });
 
   it('should remove the system listener when destroyed', () => {
     TestBed.resetTestingModule();
 
-    const system =
-      createSystemPreference(true);
+    const system = createSystemPreference(true);
 
     TestBed.configureTestingModule({});
 
     service = TestBed.inject(Theme);
 
-    expect(
-      system.mediaQuery.addEventListener
-    ).toHaveBeenCalled();
+    expect(system.mediaQuery.addEventListener).toHaveBeenCalled();
 
     TestBed.resetTestingModule();
 
-    expect(
-      system.mediaQuery.removeEventListener
-    ).toHaveBeenCalled();
+    expect(system.mediaQuery.removeEventListener).toHaveBeenCalled();
   });
 
   it('should update the document color scheme', () => {
@@ -317,17 +252,13 @@ describe('Theme', () => {
 
     TestBed.tick();
 
-    expect(
-      document.documentElement.style.colorScheme
-    ).toBe('light');
+    expect(document.documentElement.style.colorScheme).toBe('light');
 
     service.setMode('dark');
 
     TestBed.tick();
 
-    expect(
-      document.documentElement.style.colorScheme
-    ).toBe('dark');
+    expect(document.documentElement.style.colorScheme).toBe('dark');
   });
 
   it('should persist system mode', () => {
@@ -335,8 +266,6 @@ describe('Theme', () => {
 
     TestBed.tick();
 
-    expect(
-      localStorage.getItem(storageKey)
-    ).toBe('system');
+    expect(localStorage.getItem(storageKey)).toBe('system');
   });
 });

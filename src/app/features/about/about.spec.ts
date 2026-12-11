@@ -1,13 +1,8 @@
-import {
-  ComponentFixture,
-  TestBed
-} from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { About } from './about';
 
-import {
-  Language
-} from '../../core/services/language';
+import { Language } from '../../core/services/language';
 
 describe('About', () => {
   let component: About;
@@ -19,7 +14,7 @@ describe('About', () => {
     localStorage.removeItem('portfolio-language');
 
     await TestBed.configureTestingModule({
-      imports: [About]
+      imports: [About],
     }).compileComponents();
 
     language = TestBed.inject(Language);
@@ -45,33 +40,23 @@ describe('About', () => {
   });
 
   it('should render the about section', () => {
-    expect(
-      element.querySelector('#sobre-mi')
-    ).toBeTruthy();
+    expect(element.querySelector('#sobre-mi')).toBeTruthy();
   });
 
   it('should render the about heading', () => {
-    expect(
-      element.querySelector('h2')?.textContent
-    ).toContain('Más allá del código');
+    expect(element.querySelector('h2')?.textContent).toContain('Más allá del código');
   });
 
   it('should include the education component', () => {
-    expect(
-      element.querySelector('app-education')
-    ).toBeTruthy();
+    expect(element.querySelector('app-education')).toBeTruthy();
   });
 
   it('should include the skills component', () => {
-    expect(
-      element.querySelector('app-skills')
-    ).toBeTruthy();
+    expect(element.querySelector('app-skills')).toBeTruthy();
   });
 
   it('should display the developer code', () => {
-    expect(
-      element.querySelector('code')?.textContent
-    ).toContain('Dilan Calderón');
+    expect(element.querySelector('code')?.textContent).toContain('Dilan Calderón');
   });
 
   it('should translate the heading to English', () => {
@@ -79,9 +64,7 @@ describe('About', () => {
 
     fixture.detectChanges();
 
-    expect(
-      element.querySelector('h2')?.textContent
-    ).toContain('Beyond the code');
+    expect(element.querySelector('h2')?.textContent).toContain('Beyond the code');
   });
 
   it('should translate personal values', () => {
@@ -89,13 +72,9 @@ describe('About', () => {
 
     fixture.detectChanges();
 
-    expect(
-      element.querySelector('.values-list')?.textContent
-    ).toContain('Curiosity');
+    expect(element.querySelector('.values-list')?.textContent).toContain('Curiosity');
 
-    expect(
-      element.querySelector('.values-list')?.textContent
-    ).toContain('Discipline');
+    expect(element.querySelector('.values-list')?.textContent).toContain('Discipline');
   });
 
   it('should translate nested components', () => {
@@ -103,12 +82,8 @@ describe('About', () => {
 
     fixture.detectChanges();
 
-    expect(
-      element.querySelector('app-education h3')?.textContent
-    ).toContain('Education');
+    expect(element.querySelector('app-education h3')?.textContent).toContain('Education');
 
-    expect(
-      element.querySelector('app-skills h3')?.textContent
-    ).toContain('Tech stack');
+    expect(element.querySelector('app-skills h3')?.textContent).toContain('Tech stack');
   });
 });

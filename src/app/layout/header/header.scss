@@ -178,8 +178,7 @@
 
     transform: scaleX(0);
 
-    transition:
-      transform var(--transition);
+    transition: transform var(--transition);
   }
 
   &.active::after {
@@ -207,11 +206,7 @@
   height: 100%;
   width: 0;
 
-  background: linear-gradient(
-    90deg,
-    var(--color-primary-dark),
-    var(--color-secondary)
-  );
+  background: linear-gradient(90deg, var(--color-primary-dark), var(--color-secondary));
 
   transition: width 80ms linear;
 }

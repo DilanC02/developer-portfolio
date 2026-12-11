@@ -1,27 +1,14 @@
-import {
-  ComponentFixture,
-  TestBed
-} from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import {
-  signal
-} from '@angular/core';
+import { signal } from '@angular/core';
 
-import {
-  vi
-} from 'vitest';
+import { vi } from 'vitest';
 
-import {
-  BackToTop
-} from './back-to-top';
+import { BackToTop } from './back-to-top';
 
-import {
-  Scroll
-} from '../../../core/services/scroll';
+import { Scroll } from '../../../core/services/scroll';
 
-import {
-  Language
-} from '../../../core/services/language';
+import { Language } from '../../../core/services/language';
 
 describe('BackToTop', () => {
   let fixture: ComponentFixture<BackToTop>;
@@ -36,13 +23,11 @@ describe('BackToTop', () => {
 
   const scrollMock = {
     canGoToTop: visible.asReadonly(),
-    scrollToTop: vi.fn()
+    scrollToTop: vi.fn(),
   };
 
   beforeEach(async () => {
-    localStorage.removeItem(
-      'portfolio-language'
-    );
+    localStorage.removeItem('portfolio-language');
 
     visible.set(false);
 
@@ -53,16 +38,14 @@ describe('BackToTop', () => {
       providers: [
         {
           provide: Scroll,
-          useValue: scrollMock
-        }
-      ]
+          useValue: scrollMock,
+        },
+      ],
     }).compileComponents();
 
     language = TestBed.inject(Language);
 
-    fixture = TestBed.createComponent(
-      BackToTop
-    );
+    fixture = TestBed.createComponent(BackToTop);
 
     component = fixture.componentInstance;
 
@@ -74,9 +57,7 @@ describe('BackToTop', () => {
   afterEach(() => {
     TestBed.resetTestingModule();
 
-    localStorage.removeItem(
-      'portfolio-language'
-    );
+    localStorage.removeItem('portfolio-language');
 
     document.documentElement.lang = 'es';
   });
@@ -86,9 +67,7 @@ describe('BackToTop', () => {
   });
 
   it('should hide the button initially', () => {
-    expect(
-      element.querySelector('button')
-    ).toBeNull();
+    expect(element.querySelector('button')).toBeNull();
   });
 
   it('should display the button when enabled', () => {
@@ -96,9 +75,7 @@ describe('BackToTop', () => {
 
     fixture.detectChanges();
 
-    expect(
-      element.querySelector('.back-to-top')
-    ).toBeTruthy();
+    expect(element.querySelector('.back-to-top')).toBeTruthy();
   });
 
   it('should invoke the scroll service on click', () => {
@@ -106,15 +83,11 @@ describe('BackToTop', () => {
 
     fixture.detectChanges();
 
-    const button = element.querySelector(
-      '.back-to-top'
-    ) as HTMLButtonElement;
+    const button = element.querySelector('.back-to-top') as HTMLButtonElement;
 
     button.click();
 
-    expect(
-      scrollMock.scrollToTop
-    ).toHaveBeenCalledTimes(1);
+    expect(scrollMock.scrollToTop).toHaveBeenCalledTimes(1);
   });
 
   it('should translate the accessible label', () => {
@@ -124,9 +97,6 @@ describe('BackToTop', () => {
 
     fixture.detectChanges();
 
-    expect(
-      element.querySelector('button')
-        ?.getAttribute('aria-label')
-    ).toBe('Back to top');
+    expect(element.querySelector('button')?.getAttribute('aria-label')).toBe('Back to top');
   });
 });

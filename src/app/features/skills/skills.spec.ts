@@ -1,13 +1,8 @@
-import {
-  ComponentFixture,
-  TestBed
-} from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { Skills } from './skills';
 
-import {
-  Language
-} from '../../core/services/language';
+import { Language } from '../../core/services/language';
 
 describe('Skills', () => {
   let component: Skills;
@@ -19,7 +14,7 @@ describe('Skills', () => {
     localStorage.removeItem('portfolio-language');
 
     await TestBed.configureTestingModule({
-      imports: [Skills]
+      imports: [Skills],
     }).compileComponents();
 
     language = TestBed.inject(Language);
@@ -45,15 +40,11 @@ describe('Skills', () => {
   });
 
   it('should render the skills heading', () => {
-    expect(
-      element.querySelector('h3')?.textContent
-    ).toContain('Stack tecnológico');
+    expect(element.querySelector('h3')?.textContent).toContain('Stack tecnológico');
   });
 
   it('should render six technologies', () => {
-    expect(
-      element.querySelectorAll('.technology-item').length
-    ).toBe(6);
+    expect(element.querySelectorAll('.technology-item').length).toBe(6);
   });
 
   it('should display Angular and TypeScript', () => {
@@ -66,9 +57,7 @@ describe('Skills', () => {
 
     fixture.detectChanges();
 
-    expect(
-      element.querySelector('h3')?.textContent
-    ).toContain('Tech stack');
+    expect(element.querySelector('h3')?.textContent).toContain('Tech stack');
   });
 
   it('should translate technology categories', () => {
@@ -76,9 +65,9 @@ describe('Skills', () => {
 
     fixture.detectChanges();
 
-    const categories = Array.from(
-      element.querySelectorAll('.technology-category')
-    ).map(item => item.textContent?.trim());
+    const categories = Array.from(element.querySelectorAll('.technology-category')).map((item) =>
+      item.textContent?.trim()
+    );
 
     expect(categories).toContain('Language');
     expect(categories).toContain('Styling');
@@ -93,8 +82,6 @@ describe('Skills', () => {
     expect(element.textContent).toContain('Angular');
     expect(element.textContent).toContain('TypeScript');
 
-    expect(
-      element.querySelectorAll('.technology-item').length
-    ).toBe(6);
+    expect(element.querySelectorAll('.technology-item').length).toBe(6);
   });
 });

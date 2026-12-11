@@ -1,12 +1,6 @@
-import {
-  Component,
-  signal
-} from '@angular/core';
+import { Component, signal } from '@angular/core';
 
-import {
-  ComponentFixture,
-  TestBed
-} from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { vi } from 'vitest';
 
@@ -15,15 +9,7 @@ import { Reveal } from './reveal';
 @Component({
   standalone: true,
   imports: [Reveal],
-  template: `
-    <div
-      appReveal="up"
-      [revealDelay]="delay()"
-      class="test-element"
-    >
-      Test content
-    </div>
-  `
+  template: ` <div appReveal="up" [revealDelay]="delay()" class="test-element">Test content</div> `,
 })
 class TestHost {
   readonly delay = signal(100);
@@ -47,30 +33,24 @@ describe('Reveal', () => {
 
     fixture.detectChanges();
 
-    target = fixture.nativeElement.querySelector(
-      '.test-element'
-    );
+    target = fixture.nativeElement.querySelector('.test-element');
   }
 
-  function simulateIntersection(
-  isIntersecting: boolean
-): void {
-  const rect = target.getBoundingClientRect();
+  function simulateIntersection(isIntersecting: boolean): void {
+    const rect = target.getBoundingClientRect();
 
-  const entry: IntersectionObserverEntry = {
-    isIntersecting,
-    target,
-    boundingClientRect: rect,
-    intersectionRatio: isIntersecting ? 1 : 0,
-    intersectionRect: isIntersecting
-      ? rect
-      : new DOMRect(),
-    rootBounds: null,
-    time: performance.now()
-  };
+    const entry: IntersectionObserverEntry = {
+      isIntersecting,
+      target,
+      boundingClientRect: rect,
+      intersectionRatio: isIntersecting ? 1 : 0,
+      intersectionRect: isIntersecting ? rect : new DOMRect(),
+      rootBounds: null,
+      time: performance.now(),
+    };
 
-  callback([entry], observer);
-}
+    callback([entry], observer);
+  }
 
   beforeEach(() => {
     observe.mockClear();
@@ -78,13 +58,10 @@ describe('Reveal', () => {
     disconnect.mockClear();
 
     class ObserverMock {
-      constructor(
-        handler: IntersectionObserverCallback
-      ) {
+      constructor(handler: IntersectionObserverCallback) {
         callback = handler;
 
-        observer =
-          this as unknown as IntersectionObserver;
+        observer = this as unknown as IntersectionObserver;
       }
 
       observe = observe;
@@ -94,20 +71,17 @@ describe('Reveal', () => {
       unobserve = vi.fn();
     }
 
-    vi.stubGlobal(
-      'IntersectionObserver',
-      ObserverMock
-    );
+    vi.stubGlobal('IntersectionObserver', ObserverMock);
 
     vi.stubGlobal(
       'matchMedia',
       vi.fn().mockReturnValue({
-        matches: false
+        matches: false,
       })
     );
 
     TestBed.configureTestingModule({
-      imports: [TestHost]
+      imports: [TestHost],
     });
   });
 
@@ -124,20 +98,15 @@ describe('Reveal', () => {
 
     expect(target).toBeTruthy();
 
-    expect(observe).toHaveBeenCalledWith(
-      target
-    );
+    expect(observe).toHaveBeenCalledWith(target);
   });
 
   it('should keep content available before intersection', () => {
     createFixture();
 
-    expect(target.textContent)
-      .toContain('Test content');
+    expect(target.textContent).toContain('Test content');
 
-    expect(
-      target.classList.contains('reveal-animated')
-    ).toBe(false);
+    expect(target.classList.contains('reveal-animated')).toBe(false);
   });
 
   it('should animate when the element enters the viewport', () => {
@@ -145,13 +114,9 @@ describe('Reveal', () => {
 
     simulateIntersection(true);
 
-    expect(
-      target.classList.contains('reveal-animated')
-    ).toBe(true);
+    expect(target.classList.contains('reveal-animated')).toBe(true);
 
-    expect(
-      target.classList.contains('reveal-up')
-    ).toBe(true);
+    expect(target.classList.contains('reveal-up')).toBe(true);
   });
 
   it('should not animate outside the viewport', () => {
@@ -159,9 +124,7 @@ describe('Reveal', () => {
 
     simulateIntersection(false);
 
-    expect(
-      target.classList.contains('reveal-animated')
-    ).toBe(false);
+    expect(target.classList.contains('reveal-animated')).toBe(false);
   });
 
   it('should apply the configured delay', () => {
@@ -169,11 +132,7 @@ describe('Reveal', () => {
 
     simulateIntersection(true);
 
-    expect(
-      target.style.getPropertyValue(
-        '--reveal-delay'
-      )
-    ).toBe('100ms');
+    expect(target.style.getPropertyValue('--reveal-delay')).toBe('100ms');
   });
 
   it('should limit excessive animation delays', () => {
@@ -185,11 +144,7 @@ describe('Reveal', () => {
 
     simulateIntersection(true);
 
-    expect(
-      target.style.getPropertyValue(
-        '--reveal-delay'
-      )
-    ).toBe('500ms');
+    expect(target.style.getPropertyValue('--reveal-delay')).toBe('500ms');
   });
 
   it('should disconnect after animation', () => {
@@ -212,7 +167,7 @@ describe('Reveal', () => {
     vi.stubGlobal(
       'matchMedia',
       vi.fn().mockReturnValue({
-        matches: true
+        matches: true,
       })
     );
 
@@ -220,21 +175,15 @@ describe('Reveal', () => {
 
     expect(observe).not.toHaveBeenCalled();
 
-    expect(
-      target.classList.contains('reveal-animated')
-    ).toBe(false);
+    expect(target.classList.contains('reveal-animated')).toBe(false);
   });
 
   it('should work without IntersectionObserver', () => {
-    vi.stubGlobal(
-      'IntersectionObserver',
-      undefined
-    );
+    vi.stubGlobal('IntersectionObserver', undefined);
 
     createFixture();
 
-    expect(target.textContent)
-      .toContain('Test content');
+    expect(target.textContent).toContain('Test content');
 
     expect(observe).not.toHaveBeenCalled();
   });

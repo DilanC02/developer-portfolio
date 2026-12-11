@@ -1,52 +1,26 @@
-import {
-  TestBed
-} from '@angular/core/testing';
+import { TestBed } from '@angular/core/testing';
 
 import { vi } from 'vitest';
 
-import {
-  Scroll,
-  calculateScrollProgress
-} from './scroll';
+import { Scroll, calculateScrollProgress } from './scroll';
 
 describe('Scroll', () => {
   let service: Scroll;
 
   const sections: HTMLElement[] = [];
 
-  function simulateScroll(
-    position: number,
-    documentHeight = 2000,
-    viewportHeight = 800
-  ): void {
-    vi.spyOn(
-      window,
-      'scrollY',
-      'get'
-    ).mockReturnValue(position);
+  function simulateScroll(position: number, documentHeight = 2000, viewportHeight = 800): void {
+    vi.spyOn(window, 'scrollY', 'get').mockReturnValue(position);
 
-    vi.spyOn(
-      window,
-      'innerHeight',
-      'get'
-    ).mockReturnValue(viewportHeight);
+    vi.spyOn(window, 'innerHeight', 'get').mockReturnValue(viewportHeight);
 
-    vi.spyOn(
-      document.documentElement,
-      'scrollHeight',
-      'get'
-    ).mockReturnValue(documentHeight);
+    vi.spyOn(document.documentElement, 'scrollHeight', 'get').mockReturnValue(documentHeight);
 
     service.refresh();
   }
 
-  function createSection(
-    id: string,
-    top: number
-  ): HTMLElement {
-    const section = document.createElement(
-      'section'
-    );
+  function createSection(id: string, top: number): HTMLElement {
+    const section = document.createElement('section');
 
     section.id = id;
 
@@ -54,12 +28,7 @@ describe('Scroll', () => {
 
     sections.push(section);
 
-    vi.spyOn(
-      section,
-      'getBoundingClientRect'
-    ).mockReturnValue(
-      new DOMRect(0, top, 500, 400)
-    );
+    vi.spyOn(section, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, top, 500, 400));
 
     return section;
   }
@@ -71,65 +40,51 @@ describe('Scroll', () => {
   });
 
   afterEach(() => {
-  TestBed.resetTestingModule();
+    TestBed.resetTestingModule();
 
-  for (const section of sections) {
-    section.remove();
-  }
+    for (const section of sections) {
+      section.remove();
+    }
 
-  sections.length = 0;
+    sections.length = 0;
 
-  vi.restoreAllMocks();
+    vi.restoreAllMocks();
 
-  vi.unstubAllGlobals();
-});
+    vi.unstubAllGlobals();
+  });
 
   it('should create the service', () => {
     expect(service).toBeTruthy();
   });
 
   it('should use the home section initially', () => {
-    expect(
-      service.activeSection()
-    ).toBe('inicio');
+    expect(service.activeSection()).toBe('inicio');
   });
 
   it('should hide the back-to-top button initially', () => {
-    expect(
-      service.canGoToTop()
-    ).toBe(false);
+    expect(service.canGoToTop()).toBe(false);
   });
 
   it('should calculate the scroll percentage', () => {
-    expect(
-      calculateScrollProgress(500, 1000)
-    ).toBe(50);
+    expect(calculateScrollProgress(500, 1000)).toBe(50);
   });
 
   it('should keep progress within valid limits', () => {
-    expect(
-      calculateScrollProgress(-50, 1000)
-    ).toBe(0);
+    expect(calculateScrollProgress(-50, 1000)).toBe(0);
 
-    expect(
-      calculateScrollProgress(1200, 1000)
-    ).toBe(100);
+    expect(calculateScrollProgress(1200, 1000)).toBe(100);
 
-    expect(
-      calculateScrollProgress(0, 0)
-    ).toBe(0);
+    expect(calculateScrollProgress(0, 0)).toBe(0);
   });
 
   it('should scroll back to the top', () => {
-    const scrollSpy = vi
-      .spyOn(window, 'scrollTo')
-      .mockImplementation(() => {});
+    const scrollSpy = vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
 
     service.scrollToTop();
 
     expect(scrollSpy).toHaveBeenCalledWith(
       expect.objectContaining({
-        top: 0
+        top: 0,
       })
     );
   });
@@ -189,9 +144,7 @@ describe('Scroll', () => {
 
     simulateScroll(500);
 
-    expect(
-      service.activeSection()
-    ).toBe('sobre-mi');
+    expect(service.activeSection()).toBe('sobre-mi');
   });
 
   it('should detect the projects section', () => {
@@ -205,45 +158,31 @@ describe('Scroll', () => {
 
     simulateScroll(800);
 
-    expect(
-      service.activeSection()
-    ).toBe('proyectos');
+    expect(service.activeSection()).toBe('proyectos');
   });
 
   it('should activate contact at the bottom', () => {
     simulateScroll(1200, 2000, 800);
 
-    expect(
-      service.activeSection()
-    ).toBe('contacto');
+    expect(service.activeSection()).toBe('contacto');
   });
 
   it('should activate home when returning to the top', () => {
     simulateScroll(1200);
 
-    expect(
-      service.activeSection()
-    ).toBe('contacto');
+    expect(service.activeSection()).toBe('contacto');
 
     simulateScroll(0);
 
-    expect(
-      service.activeSection()
-    ).toBe('inicio');
+    expect(service.activeSection()).toBe('inicio');
   });
 
   it('should update progress on scroll events', () => {
     simulateScroll(300);
 
-    vi.spyOn(
-      window,
-      'scrollY',
-      'get'
-    ).mockReturnValue(600);
+    vi.spyOn(window, 'scrollY', 'get').mockReturnValue(600);
 
-    window.dispatchEvent(
-      new Event('scroll')
-    );
+    window.dispatchEvent(new Event('scroll'));
 
     expect(service.progress()).toBe(50);
   });
@@ -251,56 +190,46 @@ describe('Scroll', () => {
   it('should update progress on resize events', () => {
     simulateScroll(600, 2000, 800);
 
-    vi.spyOn(
-      window,
-      'innerHeight',
-      'get'
-    ).mockReturnValue(1000);
+    vi.spyOn(window, 'innerHeight', 'get').mockReturnValue(1000);
 
-    window.dispatchEvent(
-      new Event('resize')
-    );
+    window.dispatchEvent(new Event('resize'));
 
     expect(service.progress()).toBe(60);
   });
 
- it('should use smooth scrolling by default', () => {
-  vi.stubGlobal(
-    'matchMedia',
-    vi.fn().mockReturnValue({
-      matches: false
-    })
-  );
+  it('should use smooth scrolling by default', () => {
+    vi.stubGlobal(
+      'matchMedia',
+      vi.fn().mockReturnValue({
+        matches: false,
+      })
+    );
 
-  const scrollSpy = vi
-    .spyOn(window, 'scrollTo')
-    .mockImplementation(() => {});
+    const scrollSpy = vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
 
-  service.scrollToTop();
+    service.scrollToTop();
 
-  expect(scrollSpy).toHaveBeenCalledWith({
-    top: 0,
-    behavior: 'smooth'
+    expect(scrollSpy).toHaveBeenCalledWith({
+      top: 0,
+      behavior: 'smooth',
+    });
   });
-});
 
   it('should respect reduced motion preferences', () => {
-  vi.stubGlobal(
-    'matchMedia',
-    vi.fn().mockReturnValue({
-      matches: true
-    })
-  );
+    vi.stubGlobal(
+      'matchMedia',
+      vi.fn().mockReturnValue({
+        matches: true,
+      })
+    );
 
-  const scrollSpy = vi
-    .spyOn(window, 'scrollTo')
-    .mockImplementation(() => {});
+    const scrollSpy = vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
 
-  service.scrollToTop();
+    service.scrollToTop();
 
-  expect(scrollSpy).toHaveBeenCalledWith({
-    top: 0,
-    behavior: 'auto'
+    expect(scrollSpy).toHaveBeenCalledWith({
+      top: 0,
+      behavior: 'auto',
+    });
   });
-});
 });

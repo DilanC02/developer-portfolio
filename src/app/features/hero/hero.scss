@@ -6,11 +6,7 @@
   align-items: center;
   min-height: calc(100svh - var(--header-height));
   padding: 90px 0;
-  background: radial-gradient(
-    ellipse at 80% 45%,
-    rgba(37, 99, 235, 0.12),
-    transparent 55%
-  );
+  background: radial-gradient(ellipse at 80% 45%, rgba(37, 99, 235, 0.12), transparent 55%);
 }
 
 .hero-container {

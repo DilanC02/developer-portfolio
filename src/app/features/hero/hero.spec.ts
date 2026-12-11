@@ -1,13 +1,8 @@
-import {
-  ComponentFixture,
-  TestBed
-} from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { Hero } from './hero';
 
-import {
-  Language
-} from '../../core/services/language';
+import { Language } from '../../core/services/language';
 
 describe('Hero', () => {
   let fixture: ComponentFixture<Hero>;
@@ -16,12 +11,10 @@ describe('Hero', () => {
   let element: HTMLElement;
 
   beforeEach(async () => {
-    localStorage.removeItem(
-      'portfolio-language'
-    );
+    localStorage.removeItem('portfolio-language');
 
     await TestBed.configureTestingModule({
-      imports: [Hero]
+      imports: [Hero],
     }).compileComponents();
 
     language = TestBed.inject(Language);
@@ -38,9 +31,7 @@ describe('Hero', () => {
   afterEach(() => {
     TestBed.resetTestingModule();
 
-    localStorage.removeItem(
-      'portfolio-language'
-    );
+    localStorage.removeItem('portfolio-language');
 
     document.documentElement.lang = 'es';
   });
@@ -50,16 +41,11 @@ describe('Hero', () => {
   });
 
   it('should render the owner name', () => {
-    expect(
-      element.querySelector('h1')?.textContent
-    ).toContain('Dilan Calderón');
+    expect(element.querySelector('h1')?.textContent).toContain('Dilan Calderón');
   });
 
   it('should render Spanish by default', () => {
-    expect(
-      element.querySelector('.greeting')
-        ?.textContent
-    ).toContain('Hola, mi nombre es');
+    expect(element.querySelector('.greeting')?.textContent).toContain('Hola, mi nombre es');
   });
 
   it('should translate the hero to English', () => {
@@ -67,15 +53,9 @@ describe('Hero', () => {
 
     fixture.detectChanges();
 
-    expect(
-      element.querySelector('.greeting')
-        ?.textContent
-    ).toContain('Hello, my name is');
+    expect(element.querySelector('.greeting')?.textContent).toContain('Hello, my name is');
 
-    expect(
-      element.querySelector('.role')
-        ?.textContent
-    ).toContain('Computer Science Student');
+    expect(element.querySelector('.role')?.textContent).toContain('Computer Science Student');
   });
 
   it('should restore Spanish translations', () => {
@@ -84,9 +64,6 @@ describe('Hero', () => {
 
     fixture.detectChanges();
 
-    expect(
-      element.querySelector('.role')
-        ?.textContent
-    ).toContain('Estudiante de Computación');
+    expect(element.querySelector('.role')?.textContent).toContain('Estudiante de Computación');
   });
 });

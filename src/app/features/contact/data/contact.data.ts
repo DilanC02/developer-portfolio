@@ -13,5 +13,5 @@ export const CONTACT_PROFILE: ContactProfile = {
 
   cvUrl: null,
 
-  availability: 'Aprendizaje y crecimiento profesional'
+  availability: 'Aprendizaje y crecimiento profesional',
 };

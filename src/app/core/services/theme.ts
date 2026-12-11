@@ -5,25 +5,17 @@ import {
   computed,
   effect,
   DestroyRef,
-  PLATFORM_ID
+  PLATFORM_ID,
 } from '@angular/core';
 
-import {
-  DOCUMENT,
-  isPlatformBrowser
-} from '@angular/common';
+import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 
-export type ThemeMode =
-  | 'light'
-  | 'dark'
-  | 'system';
+export type ThemeMode = 'light' | 'dark' | 'system';
 
-export type ResolvedTheme =
-  | 'light'
-  | 'dark';
+export type ResolvedTheme = 'light' | 'dark';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class Theme {
   private readonly document = inject(DOCUMENT);
@@ -32,15 +24,13 @@ export class Theme {
 
   private readonly destroyRef = inject(DestroyRef);
 
-  private readonly isBrowser =
-    isPlatformBrowser(this.platformId);
+  private readonly isBrowser = isPlatformBrowser(this.platformId);
 
   private readonly storageKey = 'portfolio-theme';
 
   private readonly systemDark = signal(true);
 
-  private readonly selectedMode =
-    signal<ThemeMode>('dark');
+  private readonly selectedMode = signal<ThemeMode>('dark');
 
   readonly mode = this.selectedMode.asReadonly();
 
@@ -77,11 +67,7 @@ export class Theme {
   }
 
   toggleTheme(): void {
-    this.setMode(
-      this.resolvedTheme() === 'dark'
-        ? 'light'
-        : 'dark'
-    );
+    this.setMode(this.resolvedTheme() === 'dark' ? 'light' : 'dark');
   }
 
   private initializeTheme(): void {
@@ -90,28 +76,18 @@ export class Theme {
     this.selectedMode.set(savedTheme);
 
     if (typeof window.matchMedia === 'function') {
-      const mediaQuery = window.matchMedia(
-        '(prefers-color-scheme: dark)'
-      );
+      const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
 
       this.systemDark.set(mediaQuery.matches);
 
-      const listener = (
-        event: MediaQueryListEvent
-      ): void => {
+      const listener = (event: MediaQueryListEvent): void => {
         this.systemDark.set(event.matches);
       };
 
-      mediaQuery.addEventListener(
-        'change',
-        listener
-      );
+      mediaQuery.addEventListener('change', listener);
 
       this.destroyRef.onDestroy(() => {
-        mediaQuery.removeEventListener(
-          'change',
-          listener
-        );
+        mediaQuery.removeEventListener('change', listener);
       });
     }
 
@@ -125,29 +101,16 @@ export class Theme {
 
     root.style.colorScheme = theme;
 
-    const themeColor = this.document.querySelector(
-      'meta[name="theme-color"]'
-    );
+    const themeColor = this.document.querySelector('meta[name="theme-color"]');
 
-    themeColor?.setAttribute(
-      'content',
-      theme === 'dark'
-        ? '#080d17'
-        : '#f8fafc'
-    );
+    themeColor?.setAttribute('content', theme === 'dark' ? '#080d17' : '#f8fafc');
   }
 
   private loadPreference(): ThemeMode {
     try {
-      const saved = localStorage.getItem(
-        this.storageKey
-      );
+      const saved = localStorage.getItem(this.storageKey);
 
-      if (
-        saved === 'light' ||
-        saved === 'dark' ||
-        saved === 'system'
-      ) {
+      if (saved === 'light' || saved === 'dark' || saved === 'system') {
         return saved;
       }
     } catch {
@@ -159,10 +122,7 @@ export class Theme {
 
   private savePreference(mode: ThemeMode): void {
     try {
-      localStorage.setItem(
-        this.storageKey,
-        mode
-      );
+      localStorage.setItem(this.storageKey, mode);
     } catch {
       // La aplicación continúa funcionando.
     }

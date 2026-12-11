@@ -1,48 +1,30 @@
-import {
-  Injectable,
-  inject,
-  signal,
-  PLATFORM_ID
-} from '@angular/core';
+import { Injectable, inject, signal, PLATFORM_ID } from '@angular/core';
 
-import {
-  DOCUMENT,
-  isPlatformBrowser
-} from '@angular/common';
+import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 
-import {
-  LanguageCode
-} from '../i18n/language.model';
+import { LanguageCode } from '../i18n/language.model';
 
-import {
-  TRANSLATIONS,
-  TranslationKey
-} from '../i18n/translations';
+import { TRANSLATIONS, TranslationKey } from '../i18n/translations';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class Language {
   private readonly document = inject(DOCUMENT);
 
   private readonly platformId = inject(PLATFORM_ID);
 
-  private readonly isBrowser =
-    isPlatformBrowser(this.platformId);
+  private readonly isBrowser = isPlatformBrowser(this.platformId);
 
   private readonly storageKey = 'portfolio-language';
 
-  private readonly selectedLanguage =
-    signal<LanguageCode>('es');
+  private readonly selectedLanguage = signal<LanguageCode>('es');
 
-  readonly language =
-    this.selectedLanguage.asReadonly();
+  readonly language = this.selectedLanguage.asReadonly();
 
   constructor() {
     if (this.isBrowser) {
-      this.selectedLanguage.set(
-        this.loadPreference()
-      );
+      this.selectedLanguage.set(this.loadPreference());
     }
 
     this.applyLanguage();
@@ -59,11 +41,7 @@ export class Language {
   }
 
   toggleLanguage(): void {
-    this.setLanguage(
-      this.language() === 'es'
-        ? 'en'
-        : 'es'
-    );
+    this.setLanguage(this.language() === 'es' ? 'en' : 'es');
   }
 
   t(key: TranslationKey): string {
@@ -71,28 +49,20 @@ export class Language {
   }
 
   private applyLanguage(): void {
-    this.document.documentElement.lang =
-      this.language();
+    this.document.documentElement.lang = this.language();
 
     this.document.title = this.t('meta.title');
 
-    const description = this.document.querySelector(
-      'meta[name="description"]'
-    );
+    const description = this.document.querySelector('meta[name="description"]');
 
     if (description) {
-      description.setAttribute(
-        'content',
-        this.t('meta.description')
-      );
+      description.setAttribute('content', this.t('meta.description'));
     }
   }
 
   private loadPreference(): LanguageCode {
     try {
-      const saved = localStorage.getItem(
-        this.storageKey
-      );
+      const saved = localStorage.getItem(this.storageKey);
 
       if (saved === 'es' || saved === 'en') {
         return saved;
@@ -106,10 +76,7 @@ export class Language {
 
   private savePreference(language: LanguageCode): void {
     try {
-      localStorage.setItem(
-        this.storageKey,
-        language
-      );
+      localStorage.setItem(this.storageKey, language);
     } catch {
       // Continuar sin almacenamiento.
     }

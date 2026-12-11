@@ -1,15 +1,8 @@
-import {
-  ComponentFixture,
-  TestBed
-} from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import {
-  LanguageToggle
-} from './language-toggle';
+import { LanguageToggle } from './language-toggle';
 
-import {
-  Language
-} from '../../../core/services/language';
+import { Language } from '../../../core/services/language';
 
 describe('LanguageToggle', () => {
   let fixture: ComponentFixture<LanguageToggle>;
@@ -18,19 +11,15 @@ describe('LanguageToggle', () => {
   let element: HTMLElement;
 
   beforeEach(async () => {
-    localStorage.removeItem(
-      'portfolio-language'
-    );
+    localStorage.removeItem('portfolio-language');
 
     await TestBed.configureTestingModule({
-      imports: [LanguageToggle]
+      imports: [LanguageToggle],
     }).compileComponents();
 
     service = TestBed.inject(Language);
 
-    fixture = TestBed.createComponent(
-      LanguageToggle
-    );
+    fixture = TestBed.createComponent(LanguageToggle);
 
     component = fixture.componentInstance;
 
@@ -42,17 +31,13 @@ describe('LanguageToggle', () => {
   afterEach(() => {
     TestBed.resetTestingModule();
 
-    localStorage.removeItem(
-      'portfolio-language'
-    );
+    localStorage.removeItem('portfolio-language');
 
     document.documentElement.lang = 'es';
   });
 
   function clickLanguage(label: string): void {
-    const button = element.querySelector(
-      `button[aria-label="${label}"]`
-    ) as HTMLButtonElement;
+    const button = element.querySelector(`button[aria-label="${label}"]`) as HTMLButtonElement;
 
     button.click();
 
@@ -64,11 +49,7 @@ describe('LanguageToggle', () => {
   });
 
   it('should render two language options', () => {
-    expect(
-      element.querySelectorAll(
-        '.language-button'
-      ).length
-    ).toBe(2);
+    expect(element.querySelectorAll('.language-button').length).toBe(2);
   });
 
   it('should select English', () => {
@@ -87,16 +68,10 @@ describe('LanguageToggle', () => {
   it('should mark the selected language', () => {
     clickLanguage('English');
 
-    const selected = element.querySelector(
-      '.language-button.active'
-    );
+    const selected = element.querySelector('.language-button.active');
 
-    expect(
-      selected?.getAttribute('aria-label')
-    ).toBe('English');
+    expect(selected?.getAttribute('aria-label')).toBe('English');
 
-    expect(
-      selected?.getAttribute('aria-pressed')
-    ).toBe('true');
+    expect(selected?.getAttribute('aria-pressed')).toBe('true');
   });
 });

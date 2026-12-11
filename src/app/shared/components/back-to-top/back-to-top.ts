@@ -1,22 +1,15 @@
-import {
-  Component,
-  inject
-} from '@angular/core';
+import { Component, inject } from '@angular/core';
 
-import {
-  Scroll
-} from '../../../core/services/scroll';
+import { Scroll } from '../../../core/services/scroll';
 
-import {
-  Language
-} from '../../../core/services/language';
+import { Language } from '../../../core/services/language';
 
 @Component({
   selector: 'app-back-to-top',
   standalone: true,
   imports: [],
   templateUrl: './back-to-top.html',
-  styleUrl: './back-to-top.scss'
+  styleUrl: './back-to-top.scss',
 })
 export class BackToTop {
   protected readonly scroll = inject(Scroll);

@@ -60,15 +60,13 @@ describe('Language', () => {
   it('should update the document language', () => {
     service.setLanguage('en');
 
-    expect(document.documentElement.lang)
-      .toBe('en');
+    expect(document.documentElement.lang).toBe('en');
   });
 
   it('should save the language preference', () => {
     service.setLanguage('en');
 
-    expect(localStorage.getItem(storageKey))
-      .toBe('en');
+    expect(localStorage.getItem(storageKey)).toBe('en');
   });
 
   it('should restore a saved language', () => {
@@ -78,11 +76,9 @@ describe('Language', () => {
 
     TestBed.configureTestingModule({});
 
-    const restoredService =
-      TestBed.inject(Language);
+    const restoredService = TestBed.inject(Language);
 
-    expect(restoredService.language())
-      .toBe('en');
+    expect(restoredService.language()).toBe('en');
   });
 
   it('should ignore invalid saved preferences', () => {
@@ -92,34 +88,26 @@ describe('Language', () => {
 
     TestBed.configureTestingModule({});
 
-    const restoredService =
-      TestBed.inject(Language);
+    const restoredService = TestBed.inject(Language);
 
-    expect(restoredService.language())
-      .toBe('es');
+    expect(restoredService.language()).toBe('es');
   });
-    it('should translate project labels', () => {
+  it('should translate project labels', () => {
     service.setLanguage('en');
 
-    expect(
-      service.t('projects.title')
-    ).toBe('My projects');
+    expect(service.t('projects.title')).toBe('My projects');
   });
 
   it('should translate contact labels', () => {
     service.setLanguage('en');
 
-    expect(
-      service.t('form.name')
-    ).toBe('Full name');
+    expect(service.t('form.name')).toBe('Full name');
   });
 
   it('should update the page metadata', () => {
     const originalTitle = document.title;
 
-    let meta = document.querySelector<HTMLMetaElement>(
-      'meta[name="description"]'
-    );
+    let meta = document.querySelector<HTMLMetaElement>('meta[name="description"]');
 
     const created = !meta;
 
@@ -134,13 +122,9 @@ describe('Language', () => {
     try {
       service.setLanguage('en');
 
-      expect(meta.content).toContain(
-        'Personal portfolio of Dilan Calderón'
-      );
+      expect(meta.content).toContain('Personal portfolio of Dilan Calderón');
 
-      expect(document.title).toBe(
-        service.t('meta.title')
-      );
+      expect(document.title).toBe(service.t('meta.title'));
     } finally {
       document.title = originalTitle;
 

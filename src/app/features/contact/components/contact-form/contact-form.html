@@ -1,7 +1,5 @@
 <article class="form-card">
-
   <div class="form-heading">
-
     <div class="form-icon" aria-hidden="true">
       <svg
         viewBox="0 0 24 24"
@@ -11,28 +9,20 @@
         stroke-linecap="round"
         stroke-linejoin="round"
       >
-        <path d="m22 2-7 20-4-9-9-4Z"/>
-        <path d="M22 2 11 13"/>
+        <path d="m22 2-7 20-4-9-9-4Z" />
+        <path d="M22 2 11 13" />
       </svg>
     </div>
 
     <h3>{{ i18n.t('form.title') }}</h3>
 
     <p>{{ i18n.t('form.description') }}</p>
-
   </div>
 
-  <form
-    [formGroup]="contactForm"
-    (ngSubmit)="submit()"
-    novalidate
-  >
-
+  <form [formGroup]="contactForm" (ngSubmit)="submit()" novalidate>
     <div class="form-grid">
-
       <!-- Nombre -->
       <div class="form-field">
-
         <label for="contact-name">
           {{ i18n.t('form.name') }}
         </label>
@@ -48,19 +38,17 @@
           [attr.aria-invalid]="isInvalid('name')"
           aria-describedby="name-error"
           required
-        >
+        />
 
         <span id="name-error" class="field-error">
           @if (isInvalid('name')) {
             {{ i18n.t('form.nameError') }}
           }
         </span>
-
       </div>
 
       <!-- Correo -->
       <div class="form-field">
-
         <label for="contact-email">
           {{ i18n.t('form.email') }}
         </label>
@@ -76,19 +64,17 @@
           [attr.aria-invalid]="isInvalid('email')"
           aria-describedby="email-error"
           required
-        >
+        />
 
         <span id="email-error" class="field-error">
           @if (isInvalid('email')) {
             {{ i18n.t('form.emailError') }}
           }
         </span>
-
       </div>
 
       <!-- Asunto -->
       <div class="form-field full-width">
-
         <label for="contact-subject">
           {{ i18n.t('form.subject') }}
         </label>
@@ -103,19 +89,17 @@
           [attr.aria-invalid]="isInvalid('subject')"
           aria-describedby="subject-error"
           required
-        >
+        />
 
         <span id="subject-error" class="field-error">
           @if (isInvalid('subject')) {
             {{ i18n.t('form.subjectError') }}
           }
         </span>
-
       </div>
 
       <!-- Mensaje -->
       <div class="form-field full-width">
-
         <label for="contact-message">
           {{ i18n.t('form.message') }}
         </label>
@@ -133,7 +117,6 @@
         ></textarea>
 
         <div class="message-footer">
-
           <span id="message-error" class="field-error">
             @if (isInvalid('message')) {
               {{ i18n.t('form.messageError') }}
@@ -143,70 +126,42 @@
           <span id="message-count" class="character-count">
             {{ controls.message.value.length }}/1500
           </span>
-
         </div>
-
       </div>
-
     </div>
 
     <div class="form-actions">
-
-      <button
-        type="submit"
-        class="btn btn-primary"
-      >
-        {{ i18n.t(
-          profile.email
-            ? 'form.openEmail'
-            : 'form.prepare'
-        ) }}
+      <button type="submit" class="btn btn-primary">
+        {{ i18n.t(profile.email ? 'form.openEmail' : 'form.prepare') }}
 
         <span aria-hidden="true">↗</span>
       </button>
 
-      <button
-        type="button"
-        class="btn btn-outline"
-        (click)="resetForm()"
-      >
+      <button type="button" class="btn btn-outline" (click)="resetForm()">
         {{ i18n.t('form.clear') }}
       </button>
-
     </div>
 
     @if (feedback()) {
-
       <p class="form-feedback" role="status">
         {{ feedback() }}
       </p>
-
     }
 
     @if (preparedMessage()) {
-
       <div class="message-preview">
-
         <h4>{{ i18n.t('form.prepared') }}</h4>
 
         <pre>{{ preparedMessage() }}</pre>
 
-        <button
-          type="button"
-          class="btn btn-outline"
-          (click)="copyMessage()"
-        >
+        <button type="button" class="btn btn-outline" (click)="copyMessage()">
           {{ i18n.t('form.copy') }}
         </button>
-
       </div>
-
     }
 
     <p class="privacy-note">
       {{ i18n.t('form.privacy') }}
     </p>
-
   </form>
-
 </article>
